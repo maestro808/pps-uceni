@@ -348,11 +348,11 @@
       toolbar = `
         <div class="quiz-toolbar">
           <div class="filter-pills">
-            <button class="pill-btn ${quizFilter === 'all' ? 'active' : ''}" data-qfilter="all">Všechny (${s.total})</button>
-            <button class="pill-btn ${quizFilter === 'unseen' ? 'active' : ''}" data-qfilter="unseen">Neprobrané (${s.unseen})</button>
-            <button class="pill-btn ${quizFilter === 'wrong' ? 'active' : ''}" data-qfilter="wrong">Chyby k opravě (${s.wrong})</button>
+            <button class="pill-btn ${quizFilter === 'all' ? 'active' : ''}" data-qfilter="all">Vše (${s.total})</button>
+            <button class="pill-btn ${quizFilter === 'unseen' ? 'active' : ''}" data-qfilter="unseen">Zbývá (${s.unseen})</button>
+            <button class="pill-btn ${quizFilter === 'wrong' ? 'active' : ''}" data-qfilter="wrong">Chyby (${s.wrong})</button>
           </div>
-          <button class="btn-secondary btn-sm" id="shuffleQuizBtn">🔀 Zamíchat pořadí</button>
+          <button class="btn-secondary btn-sm shuffle-btn" id="shuffleQuizBtn" title="Zamíchat pořadí">🔀 <span class="shuffle-lbl">Zamíchat</span></button>
         </div>
       `;
     } else if (viewMode === 'mock') {
@@ -483,7 +483,7 @@
       `;
     }
 
-    const topicLabel = q._modTitle ? `${q._modTitle} · test #${q.origNum}` : `${q.subtopic} · test #${q.origNum}`;
+    const topicLabel = q._modTitle ? `${q._modTitle} · #${q.origNum}` : `Test #${q.origNum} · ${q.subtopic}`;
 
     return `
       ${toolbar}
