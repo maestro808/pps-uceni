@@ -24,6 +24,7 @@
   let cheatMasked = false;
   let fcIndex = 0;
   let fcFlipped = false;
+  let fcShowKnown = false;
   let quizFilter = 'all'; // all | unseen | wrong
   let quizQueue = [];
   let quizPos = 0;
@@ -220,20 +221,51 @@
     `;
   }
 
+  function getVisibleFlashcards(mod) {
+    return mod.flashcards
+      .map((card, origIdx) => ({ card, origIdx }))
+      .filter(({ origIdx }) => fcShowKnown || !state.fcKnown[`${mod.id}:${origIdx}`]);
+  }
+
   function renderFlashcardsTab(mod) {
     const cards = mod.flashcards;
     if (!cards.length) return '<div class="card">Žádné kartičky.</div>';
-    if (fcIndex >= cards.length) fcIndex = 0;
-    const card = cards[fcIndex];
-    const fcKey = `${mod.id}:${fcIndex}`;
     const knownCount = cards.filter((_, i) => state.fcKnown[`${mod.id}:${i}`]).length;
+    const visible = getVisibleFlashcards(mod);
+
+    const statusBar = `
+      <div class="fc-status">
+        <span>${visible.length ? `Kartička <strong>${Math.min(fcIndex + 1, visible.length)} / ${visible.length}</strong>` : 'Hotovo!'} · Umím: <strong style="color:var(--green)">${knownCount} / ${cards.length}</strong></span>
+        <label class="fc-toggle-label">
+          <input type="checkbox" id="fcShowKnownChk" ${fcShowKnown ? 'checked' : ''} />
+          <span>Zobrazit i zvládnuté (${knownCount})</span>
+        </label>
+      </div>
+    `;
+
+    if (!visible.length) {
+      return `
+        <div class="fc-wrap">
+          ${statusBar}
+          <div class="card" style="text-align:center;padding:32px 20px;">
+            <h2 style="justify-content:center;">🎉 Všechny kartičky v tomto modulu už umíš!</h2>
+            <p class="lead">Chceš si je zopakovat, nebo přejít na ostrý kvíz?</p>
+            <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+              <button class="btn-secondary" id="fcResetModBtn">↺ Procvičit znovu</button>
+              <button class="btn-primary" id="fcGoQuizBtn">🎯 Přejít na kvíz</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    if (fcIndex >= visible.length) fcIndex = 0;
+    const { card, origIdx } = visible[fcIndex];
+    const fcKey = `${mod.id}:${origIdx}`;
 
     return `
       <div class="fc-wrap">
-        <div class="fc-status">
-          <span>Kartička <strong>${fcIndex + 1} / ${cards.length}</strong></span>
-          <span>Umím: <strong style="color:var(--green)">${knownCount} / ${cards.length}</strong></span>
-        </div>
+        ${statusBar}
 
         <div class="flashcard" id="flashcardEl" tabindex="0">
           <div class="fc-tag">${card.tag}${state.fcKnown[fcKey] ? ' · ✓ Umím' : ''}</div>
@@ -247,14 +279,14 @@
         </div>
 
         <div class="fc-controls">
-          <button class="btn-secondary" id="fcPrevBtn">← Předchozí</button>
+          <button class="btn-secondary" id="fcPrevBtn" ${visible.length <= 1 ? 'disabled style="opacity:0.45"' : ''}>← Předchozí</button>
           ${fcFlipped ? `
             <button class="btn-secondary" id="fcAgainBtn" style="border-color:var(--amber);color:var(--amber)">↻ Ještě procvičit</button>
             <button class="btn-primary" id="fcKnownBtn" style="background:var(--green)">✓ Už umím</button>
           ` : `
             <button class="btn-primary" id="fcFlipBtn">Otočit kartičku</button>
           `}
-          <button class="btn-secondary" id="fcNextBtn">Další →</button>
+          <button class="btn-secondary" id="fcNextBtn" ${visible.length <= 1 ? 'disabled style="opacity:0.45"' : ''}>Další →</button>
         </div>
       </div>
     `;
@@ -617,30 +649,54 @@
       document.getElementById('goFcBtn')?.addEventListener('click', () => switchTab('flashcards'));
     } else if (currentTab === 'flashcards') {
       container.innerHTML = renderFlashcardsTab(mod);
+      document.getElementById('fcShowKnownChk')?.addEventListener('change', e => {
+        fcShowKnown = e.target.checked;
+        fcIndex = 0;
+        fcFlipped = false;
+        renderContent();
+      });
+      document.getElementById('fcResetModBtn')?.addEventListener('click', () => {
+        mod.flashcards.forEach((_, i) => delete state.fcKnown[`${mod.id}:${i}`]);
+        saveState();
+        fcIndex = 0;
+        fcFlipped = false;
+        renderContent();
+      });
+      document.getElementById('fcGoQuizBtn')?.addEventListener('click', () => switchTab('quiz'));
+
+      const visible = getVisibleFlashcards(mod);
+      if (!visible.length) return;
+      const curItem = visible[Math.min(fcIndex, visible.length - 1)];
+
       const flip = () => { fcFlipped = !fcFlipped; renderContent(); };
       document.getElementById('flashcardEl')?.addEventListener('click', flip);
       document.getElementById('fcFlipBtn')?.addEventListener('click', flip);
       document.getElementById('fcPrevBtn')?.addEventListener('click', () => {
-        fcIndex = (fcIndex - 1 + mod.flashcards.length) % mod.flashcards.length;
+        fcIndex = (fcIndex - 1 + visible.length) % visible.length;
         fcFlipped = false;
         renderContent();
       });
       document.getElementById('fcNextBtn')?.addEventListener('click', () => {
-        fcIndex = (fcIndex + 1) % mod.flashcards.length;
+        fcIndex = (fcIndex + 1) % visible.length;
         fcFlipped = false;
         renderContent();
       });
       document.getElementById('fcKnownBtn')?.addEventListener('click', () => {
-        state.fcKnown[`${mod.id}:${fcIndex}`] = true;
+        state.fcKnown[`${mod.id}:${curItem.origIdx}`] = true;
         saveState();
-        fcIndex = (fcIndex + 1) % mod.flashcards.length;
+        if (fcShowKnown) {
+          fcIndex = (fcIndex + 1) % visible.length;
+        } else {
+          const nextLen = visible.length - 1;
+          if (nextLen > 0 && fcIndex >= nextLen) fcIndex = 0;
+        }
         fcFlipped = false;
         renderContent();
       });
       document.getElementById('fcAgainBtn')?.addEventListener('click', () => {
-        delete state.fcKnown[`${mod.id}:${fcIndex}`];
+        delete state.fcKnown[`${mod.id}:${curItem.origIdx}`];
         saveState();
-        fcIndex = (fcIndex + 1) % mod.flashcards.length;
+        fcIndex = (fcIndex + 1) % visible.length;
         fcFlipped = false;
         renderContent();
       });
