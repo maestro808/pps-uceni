@@ -271,6 +271,20 @@ if os.path.isfile(exp_path):
                 if e.get('explanation'):
                     q_obj['explanation'] = e['explanation']
 
+mcq_path = os.path.join(OUT_DIR, 'data', 'mcq_overrides.json')
+if os.path.isfile(mcq_path):
+    with open(mcq_path, encoding='utf-8') as mf:
+        mcq_map = json.load(mf)
+    for qs_list in by_mod.values():
+        for q_obj in qs_list:
+            ov = mcq_map.get(q_obj['id'])
+            if ov:
+                q_obj['type'] = ov['type']
+                q_obj['options'] = ov['options']
+                q_obj['correct'] = ov['correct']
+                for old_k in ('accepted', 'displayAnswer', 'answers'):
+                    q_obj.pop(old_k, None)
+
 with open(OUT_JS, 'w', encoding='utf-8') as f:
     f.write('// Automaticky vygenerováno z testy/testy_komplet.md\n')
     f.write('window.STUDY_QUESTIONS_BY_MODULE = ')

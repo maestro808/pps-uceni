@@ -1,0 +1,2121 @@
+{
+  "q-6": {
+    "type": "single",
+    "options": [
+      "Časový úsek je rozdělen na pravidelně se opakující časové sloty",
+      "Každé koncové zařízení má přidělen jiný kódový klíč",
+      "Každé zařízení vysílá pouze tehdy, když detekuje volné médium bez kolize",
+      "Frekvenční pásmo je rozděleno na několik nepřekrývajících se kanálů"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-7": {
+    "type": "single",
+    "options": [
+      "Signály jsou odděleny různou polarizací antén v prostoru",
+      "Casovy usek je rozdelen na vice mensich casovych useku o stejne delce, ktere se pravidelne opakuji",
+      "Každé koncové zařízení má přidělen unikátní ortogonální kódový klíč",
+      "Přenosové pásmo je rozděleno na více různých frekvenčních kanálů"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-11": {
+    "type": "multi",
+    "options": [
+      "Překlad privátních IP adres na veřejné",
+      "Šifrování přenášených dat na aplikační vrstvě",
+      "Maximální přenosové zpoždění",
+      "Rozptyl přenosového zpoždění",
+      "Dostupnou přenosovou kapacitu",
+      "Automatické přidělování IP adres koncovým stanicím"
+    ],
+    "correct": [
+      2,
+      3,
+      4
+    ]
+  },
+  "q-12": {
+    "type": "single",
+    "options": [
+      "Rozdíl mezi rychlostí stahování (DL) a odesílání (UL) na asymetrické lince",
+      "Poměr mezi ztracenými a úspěšně doručenými pakety za sekundu",
+      "Poměr mezi očekávanou skutečnou zátěží a součtem teoretických maximálních zátěží, uvádí se jako poměr 1:X",
+      "Součet všech přenosových rychlostí aktivních uživatelů v jedné buňce"
+    ],
+    "correct": [
+      2
+    ]
+  },
+  "q-275": {
+    "type": "single",
+    "options": [
+      "maximální možný vysílací výkon všech mobilních stanic bez ohledu na vzdálenost",
+      "použití odlišných nosných frekvencí pro každou mobilní stanici",
+      "vysílání každé mobilní stanice v jiném časovém slotu TDMA",
+      "přibližně stejná intenzita signálu od všech mobilních stanic na základové stanici"
+    ],
+    "correct": [
+      3
+    ]
+  },
+  "q-20": {
+    "type": "single",
+    "options": [
+      "Jednotky",
+      "Desítky",
+      "Stovky",
+      "Tisíce"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-21": {
+    "type": "single",
+    "options": [
+      "Jednotky",
+      "Desítky",
+      "Stovky",
+      "Tisíce"
+    ],
+    "correct": [
+      0
+    ]
+  },
+  "q-22": {
+    "type": "single",
+    "options": [
+      "Desítky metrů",
+      "Stovky metrů",
+      "Kilometry",
+      "Desítky kilometrů"
+    ],
+    "correct": [
+      2
+    ]
+  },
+  "q-23": {
+    "type": "multi",
+    "options": [
+      "SDSL",
+      "ADSL2++",
+      "HDSL",
+      "ADSL2+",
+      "ADSL",
+      "SHDSL"
+    ],
+    "correct": [
+      1,
+      3,
+      4
+    ]
+  },
+  "q-24": {
+    "type": "single",
+    "options": [
+      "u DL",
+      "pouze v hlasovém pásmu PSTN",
+      "u UL",
+      "symetricky u DL i UL současně"
+    ],
+    "correct": [
+      0
+    ]
+  },
+  "q-277": {
+    "type": "single",
+    "options": [
+      "DSL DL, DSL UL a ISDN",
+      "ISDN, DSL UL a DSL DL",
+      "DSL UL, ISDN a DSL DL",
+      "ISDN, DSL DL a DSL UL"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-28": {
+    "type": "single",
+    "options": [
+      "Jednotky Mb/s",
+      "Desítky Mb/s",
+      "Stovky Mb/s",
+      "Desítky Gb/s"
+    ],
+    "correct": [
+      2
+    ]
+  },
+  "q-86": {
+    "type": "single",
+    "options": [
+      "Jednotky",
+      "Desítky",
+      "Stovky",
+      "Tisíce"
+    ],
+    "correct": [
+      3
+    ]
+  },
+  "q-87": {
+    "type": "multi",
+    "options": [
+      "NetBEUI",
+      "TCP/IP",
+      "ISDN Q.931",
+      "IPX/SPX",
+      "SS7 (signalizace mobilních sítí)"
+    ],
+    "correct": [
+      0,
+      1,
+      3
+    ]
+  },
+  "q-88": {
+    "type": "single",
+    "options": [
+      "Vždy šifrovaný",
+      "Šifrovaný pouze u třífázových průmyslových rozvodů",
+      "Šifrovaný pouze při použití protokolu HTTPS",
+      "Vždy nešifrovaný"
+    ],
+    "correct": [
+      0
+    ]
+  },
+  "q-313": {
+    "type": "single",
+    "options": [
+      "50 Hz – 4 kHz",
+      "88 – 108 MHz",
+      "4,3 – 20,9 MHz",
+      "2,4 – 2,4835 GHz"
+    ],
+    "correct": [
+      2
+    ]
+  },
+  "q-30": {
+    "type": "multi",
+    "options": [
+      "satelitního navigačního segmentu GPS",
+      "lokální televizní kabelové sítě CATV",
+      "operátorů",
+      "externích telekomunikačních sítí",
+      "celulárního systému GSM"
+    ],
+    "correct": [
+      2,
+      3,
+      4
+    ]
+  },
+  "q-48": {
+    "type": "single",
+    "options": [
+      "0,1",
+      "1",
+      "2",
+      "10"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-60": {
+    "type": "single",
+    "options": [
+      "QAM1 – QAM4",
+      "MCS1 – MCS9",
+      "CS1 – CS4",
+      "GMSK1 – GMSK8"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-61": {
+    "type": "single",
+    "options": [
+      "0,5",
+      "1",
+      "2",
+      "5"
+    ],
+    "correct": [
+      2
+    ]
+  },
+  "q-70": {
+    "type": "single",
+    "options": [
+      "V každém druhém rámci (dva HR hovory sdílí 1 TS střídáním po rámcích)",
+      "V každém TDMA rámci v plné délce časového slotu",
+      "Pouze v řídicím slotu TS0 na nosné frekvenci C0",
+      "Současně ve dvou sousedních časových slotech jednoho rámce"
+    ],
+    "correct": [
+      0
+    ]
+  },
+  "q-71": {
+    "type": "multi",
+    "options": [
+      "BTS",
+      "BSC",
+      "HLR",
+      "VLR",
+      "MSC"
+    ],
+    "correct": [
+      0,
+      1
+    ]
+  },
+  "q-72": {
+    "type": "single",
+    "options": [
+      "Global Standard for Multimedia Cellular",
+      "Group Service for Mobile Connectivity",
+      "General System for Multiplexed Communication",
+      "Global System for Mobile Communication"
+    ],
+    "correct": [
+      3
+    ]
+  },
+  "q-73": {
+    "type": "multi",
+    "options": [
+      "BSC",
+      "VLR",
+      "BTS",
+      "EiR",
+      "MSC",
+      "HLR",
+      "AuC",
+      "SMSC"
+    ],
+    "correct": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "q-74": {
+    "type": "multi",
+    "options": [
+      "HLR",
+      "SGSN",
+      "MSC",
+      "GGSN",
+      "BSC"
+    ],
+    "correct": [
+      1,
+      3
+    ]
+  },
+  "q-217": {
+    "type": "multi",
+    "options": [
+      "PS/2",
+      "USB",
+      "Bluetooth",
+      "IrDA",
+      "VGA",
+      "SATA"
+    ],
+    "correct": [
+      1,
+      2,
+      3
+    ]
+  },
+  "q-239": {
+    "type": "single",
+    "options": [
+      "Jednotky",
+      "Desítky",
+      "Stovky",
+      "Tisíce"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-245": {
+    "type": "multi",
+    "options": [
+      "3+2",
+      "4+1",
+      "1+4",
+      "2+3",
+      "5+1",
+      "4+2"
+    ],
+    "correct": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "q-246": {
+    "type": "single",
+    "options": [
+      "4+1",
+      "2+2",
+      "3+2",
+      "4+2"
+    ],
+    "correct": [
+      0
+    ]
+  },
+  "q-247": {
+    "type": "multi",
+    "options": [
+      "Přístupový burst",
+      "Konfigurační burst",
+      "Šifrovací burst",
+      "Burst pro kmitočtovou korekci",
+      "Normální burst",
+      "Synchronizační burst",
+      "Prázdný burst"
+    ],
+    "correct": [
+      0,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "q-248": {
+    "type": "multi",
+    "options": [
+      "TCH/H",
+      "SCH",
+      "BCCH",
+      "RACH",
+      "TCH/F"
+    ],
+    "correct": [
+      0,
+      4
+    ]
+  },
+  "q-262": {
+    "type": "single",
+    "options": [
+      "Global Protocol for Radio Switching",
+      "General Paket Radio Service",
+      "GSM Personal Routing System",
+      "Guided Packet Relay Standard"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-266": {
+    "type": "single",
+    "options": [
+      "Telefon umí přijímat hovory i SMS společně s daty GPRS",
+      "Telefon při příchozím hovoru datový přenos GPRS dočasně pozastaví",
+      "Telefon nepodporuje hlasové hovory a slouží výhradně jako datový modem",
+      "Telefon dokáže v daném okamžiku pracovat pouze v režimu GSM nebo pouze v režimu GPRS (ruční přepínání)"
+    ],
+    "correct": [
+      0
+    ]
+  },
+  "q-268": {
+    "type": "multi",
+    "options": [
+      "OMC",
+      "SGSN",
+      "HLR",
+      "ADC",
+      "NMC",
+      "BTS"
+    ],
+    "correct": [
+      0,
+      3,
+      4
+    ]
+  },
+  "q-285": {
+    "type": "single",
+    "options": [
+      "TCP/IP",
+      "NetBEUI",
+      "AppleTalk",
+      "IPX/SPX"
+    ],
+    "correct": [
+      0
+    ]
+  },
+  "q-290": {
+    "type": "single",
+    "options": [
+      "TCP/IP",
+      "DECnet",
+      "IPX/SPX",
+      "NetBEUI"
+    ],
+    "correct": [
+      0
+    ]
+  },
+  "q-292": {
+    "type": "single",
+    "options": [
+      "120",
+      "250",
+      "350",
+      "500"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-298": {
+    "type": "single",
+    "options": [
+      "TS0, RK C0",
+      "TS1, RK C0",
+      "TS0 až TS7 na všech nosných kanálech současně",
+      "TS7, RK C1"
+    ],
+    "correct": [
+      0
+    ]
+  },
+  "q-303": {
+    "type": "single",
+    "options": [
+      "Desetiny (0,2 W)",
+      "Jednotky (2 W)",
+      "Stovky (200 W)",
+      "Desítky (20 W)"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-304": {
+    "type": "single",
+    "options": [
+      "2",
+      "2 a ½",
+      "2 a ¾",
+      "3 a ½"
+    ],
+    "correct": [
+      2
+    ]
+  },
+  "q-366": {
+    "type": "multi",
+    "options": [
+      "12",
+      "4",
+      "8",
+      "2",
+      "10",
+      "18"
+    ],
+    "correct": [
+      0,
+      2,
+      4
+    ]
+  },
+  "q-77": {
+    "type": "single",
+    "options": [
+      "Jednotky",
+      "Desítky",
+      "Stovky",
+      "Tisíce"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-305": {
+    "type": "single",
+    "options": [
+      "TDMA / FDMA",
+      "WCDMA",
+      "OFDMA (DL) / SC-FDMA (UL)",
+      "CSMA/CA"
+    ],
+    "correct": [
+      2
+    ]
+  },
+  "q-306": {
+    "type": "multi",
+    "options": [
+      "UMTS",
+      "NMT 450",
+      "GPRS/EDGE",
+      "WiMax",
+      "Wi-Fi",
+      "Token Ring"
+    ],
+    "correct": [
+      0,
+      2,
+      3,
+      4
+    ]
+  },
+  "q-319": {
+    "type": "single",
+    "options": [
+      "WiMAX",
+      "UMTS (3G)",
+      "GSM / GPRS",
+      "LTE"
+    ],
+    "correct": [
+      3
+    ]
+  },
+  "q-89": {
+    "type": "single",
+    "options": [
+      "Autoritativní",
+      "Iterativní",
+      "Rekurzivní",
+      "Reverzní"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-216": {
+    "type": "single",
+    "options": [
+      "Netstat",
+      "Tracert",
+      "Nslookup",
+      "Ping"
+    ],
+    "correct": [
+      2
+    ]
+  },
+  "q-227": {
+    "type": "multi",
+    "options": [
+      "seznam všech otevřených TCP portů na serveru",
+      "délku intervalu, po kterém zruší sekundární server doménu, pokud se mu nepodařilo spojit s primárním serverem",
+      "délku intervalu, po kterém si má sekundární server zjistit na primárním, jestli nedošlo ke změnám v doméně",
+      "MAC adresu primárního DNS serveru",
+      "e-mailovou adresu správce domény",
+      "sériové číslo",
+      "délku intervalu, pro opakovaný pokus o kontakt s primárním serverem",
+      "délku intervalu, po kterém musí být údaj ze zónového souboru odstraněn z cache serverů",
+      "jméno primárního serveru pro doménu"
+    ],
+    "correct": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "q-317": {
+    "type": "single",
+    "options": [
+      "směrovací tabulky jádra systému",
+      "zónového souboru DNS serveru BIND",
+      "konfiguračního souboru DHCP serveru",
+      "konfiguračního souboru resolveru"
+    ],
+    "correct": [
+      3
+    ]
+  },
+  "q-108": {
+    "type": "single",
+    "options": [
+      "Pravda",
+      "Nepravda"
+    ],
+    "correct": [
+      0
+    ]
+  },
+  "q-111": {
+    "type": "single",
+    "options": [
+      "Pravda",
+      "Nepravda"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-272": {
+    "type": "multi",
+    "options": [
+      "IP adresu DNS serveru",
+      "Název domény",
+      "IP adresu",
+      "IP adresu NTP serveru",
+      "IP adresu brány",
+      "Síťovou masku / submasku"
+    ],
+    "correct": [
+      2,
+      4,
+      5
+    ]
+  },
+  "q-327": {
+    "type": "single",
+    "options": [
+      "Pravda",
+      "Nepravda"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-113": {
+    "type": "multi",
+    "options": [
+      "TFTP",
+      "Telnet",
+      "SMTP",
+      "IMAP4",
+      "POP3"
+    ],
+    "correct": [
+      2,
+      3,
+      4
+    ]
+  },
+  "q-114": {
+    "type": "single",
+    "options": [
+      "SNMP",
+      "POP3",
+      "SMTP",
+      "IMAP4"
+    ],
+    "correct": [
+      2
+    ]
+  },
+  "q-115": {
+    "type": "single",
+    "options": [
+      "Šifrování SMTP funguje výhradně uvnitř privátní sítě LAN",
+      "Musí být šifrované oba konce",
+      "Stačí, aby měl šifrování zapnuté pouze poštovní klient příjemce",
+      "Stačí, aby šifrování podporoval pouze odesílající server"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-218": {
+    "type": "multi",
+    "options": [
+      "cílový poštovní server pracuje pro doménu v cílové mailové adrese",
+      "cílová poštovní adresa je vedena v rozesílacím seznamu na cílovém poštovním serveru",
+      "adresát nemá plný účet na cílovém poštovním serveru",
+      "odesílatel je připojen ze stejné lokální sítě (LAN) jako cílový server",
+      "zpráva neobsahuje žádnou binární přílohu",
+      "adresát má na cílovém poštovním serveru účet roven jménu v cílové poštovní adrese"
+    ],
+    "correct": [
+      0,
+      1,
+      2,
+      5
+    ]
+  },
+  "q-220": {
+    "type": "single",
+    "options": [
+      "K překladu doménových jmen na IP adresy",
+      "K automatickému přidělování IP adres stanicím",
+      "K monitorování a správě síťových prvků",
+      "K přenosu elektronické pošty"
+    ],
+    "correct": [
+      3
+    ]
+  },
+  "q-124": {
+    "type": "multi",
+    "options": [
+      "poskytuje zabezpečení",
+      "NAT je součástí proxyserverů",
+      "šetří veřejné IP adresy",
+      "používá se na rozhraní mezi privátní sítí a veřejným internetem",
+      "pracuje výhradně na fyzické vrstvě modelu OSI",
+      "zvyšuje celkový počet veřejných IPv4 adres ve světě"
+    ],
+    "correct": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "q-237": {
+    "type": "multi",
+    "options": [
+      "Privátní adresy jsou dynamicky přiřazovány k vnějším adresám",
+      "Každá privátní adresa má trvale pevně přidělenou stejnou veřejnou IP adresu",
+      "Přepisuje zdrojové porty TCP/UDP pro sdílení jediné veřejné IP adresy",
+      "Privátní adresy nemohou být přístupné z vnější sítě",
+      "Může šetřit veřejné adresy",
+      "Čísla portů se nemění"
+    ],
+    "correct": [
+      0,
+      3,
+      4,
+      5
+    ]
+  },
+  "q-242": {
+    "type": "single",
+    "options": [
+      "Dočasným",
+      "Nefunkčním",
+      "Jediným možným",
+      "Trvalým"
+    ],
+    "correct": [
+      0
+    ]
+  },
+  "q-267": {
+    "type": "multi",
+    "options": [
+      "Proxy serveru",
+      "Bezdrátovém AP",
+      "Směrovači",
+      "Rozbočovači (hubu)",
+      "Opakovači (repeateru)"
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ]
+  },
+  "q-127": {
+    "type": "multi",
+    "options": [
+      "L2 přepínač napojený pomocí dvou netrankovaných linek na směrovač",
+      "L3 přepínač",
+      "L2 přepínač napojený trunkem na L3 přepínač",
+      "L2 přepínač napojený trunkem na směrovač",
+      "samotný L2 přepínač bez směrovače",
+      "rozbočovač (hub) připojený mezi dva porty přepínače"
+    ],
+    "correct": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "q-128": {
+    "type": "single",
+    "options": [
+      "K prodloužení maximální délky metalického kabelu nad 100 m",
+      "K překladu privátních IP adres na veřejné IP adresy",
+      "K šifrování bezdrátového přenosu v sítích Wi-Fi",
+      "K logickému rozdělení sítě nezávisle na fyzickém uspořádání sítě"
+    ],
+    "correct": [
+      3
+    ]
+  },
+  "q-129": {
+    "type": "single",
+    "options": [
+      "Tagu",
+      "Checksummu",
+      "TTL pole",
+      "ARP hlavičky"
+    ],
+    "correct": [
+      0
+    ]
+  },
+  "q-130": {
+    "type": "single",
+    "options": [
+      "Pravda",
+      "Nepravda"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-131": {
+    "type": "single",
+    "options": [
+      "Zvýší počet broadcastů",
+      "Sníží počet broadcastů",
+      "Zdvojnásobí maximální velikost MTU rámce",
+      "Zruší potřeba směrování mezi podsítěmi"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-132": {
+    "type": "single",
+    "options": [
+      "Pravda",
+      "Nepravda"
+    ],
+    "correct": [
+      0
+    ]
+  },
+  "q-263": {
+    "type": "multi",
+    "options": [
+      "Podle portu na přepínači",
+      "Podle protokolu (3. vrstva OSI), TCP/IP, IPX/SPX, AppleTalk, ...",
+      "Podle zdrojové MAC adresy",
+      "Podle autentizace – uživatel se ověří pomocí protokolu IEEE 802.1x (RADIUS server) a přiřadí do VLANy",
+      "Podle vytížení procesoru koncové stanice",
+      "Podle typu použitého metalického kabelu (UTP/STP)"
+    ],
+    "correct": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "q-135": {
+    "type": "multi",
+    "options": [
+      "GRE",
+      "PPTP",
+      "L2TP",
+      "SSL/TLS",
+      "IPsec",
+      "IPoverIP"
+    ],
+    "correct": [
+      0,
+      4,
+      5
+    ]
+  },
+  "q-136": {
+    "type": "single",
+    "options": [
+      "K urychlení překladu doménových jmen pomocí lokální cache",
+      "K logickému rozdělení jednoho přepínače do více broadcastových domén",
+      "K vzájemnému propojení počítačů nebo celých sítí pomocí veřejné sítě",
+      "K přidělování dynamických IP adres v lokální síti"
+    ],
+    "correct": [
+      2
+    ]
+  },
+  "q-137": {
+    "type": "single",
+    "options": [
+      "Nesmí být zapnuté kvůli latenci",
+      "Lze použít pouze v lokální síti LAN",
+      "Není potřeba, protože tunel data automaticky chrání před odposlechem",
+      "By mělo být"
+    ],
+    "correct": [
+      3
+    ]
+  },
+  "q-138": {
+    "type": "single",
+    "options": [
+      "Síťový tunel",
+      "Překlad adres (NAT)",
+      "Všesměrové vysílání (broadcast)",
+      "Kódový multiplex (CDM)"
+    ],
+    "correct": [
+      0
+    ]
+  },
+  "q-219": {
+    "type": "single",
+    "options": [
+      "Že přístup k tiskárnám a sdíleným diskům druhé pobočky není možný",
+      "Ze pracuji v jedné síti u všech síťových služeb",
+      "Že musím pro každou aplikaci ručně měnit IP adresu počítače",
+      "Že mohu používat pouze webový prohlížeč (HTTP/HTTPS)"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-139": {
+    "type": "multi",
+    "options": [
+      "Hardwarové",
+      "Softwarové",
+      "Analogové",
+      "Pasivní (kabelové)"
+    ],
+    "correct": [
+      0,
+      1
+    ]
+  },
+  "q-149": {
+    "type": "single",
+    "options": [
+      "Krátkodobého výpadku (blackoutu)",
+      "Frekvenčního rušení",
+      "Přepětí",
+      "Podpětí"
+    ],
+    "correct": [
+      3
+    ]
+  },
+  "q-150": {
+    "type": "single",
+    "options": [
+      "Zkratu na baterii",
+      "Podpětí",
+      "Harmonického zkreslení",
+      "Přepětí"
+    ],
+    "correct": [
+      3
+    ]
+  },
+  "q-151": {
+    "type": "single",
+    "options": [
+      "Automatické zvýšení napětí pomocí obvodu boost",
+      "Úplné vybití akumulátoru při výpadku sítě",
+      "Normální režim napájení z baterie",
+      "Přetížení UPS"
+    ],
+    "correct": [
+      3
+    ]
+  },
+  "q-152": {
+    "type": "single",
+    "options": [
+      "Nslookup",
+      "Route",
+      "Ping",
+      "Ipconfig"
+    ],
+    "correct": [
+      2
+    ]
+  },
+  "q-154": {
+    "type": "single",
+    "options": [
+      "Tracert",
+      "Nslookup",
+      "Ipconfig",
+      "Ping"
+    ],
+    "correct": [
+      2
+    ]
+  },
+  "q-155": {
+    "type": "single",
+    "options": [
+      "Nslookup",
+      "Ipconfig",
+      "Traceroute/tracert",
+      "Netstat"
+    ],
+    "correct": [
+      2
+    ]
+  },
+  "q-243": {
+    "type": "single",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-273": {
+    "type": "single",
+    "options": [
+      "Ni – Cd (nikl-kadmiový akumulátor)",
+      "Li – FePO4 (lithium-železo-fosfátový akumulátor)",
+      "Pb – PbO2 (akumulátor typu VRLA – Valve Regulated Lead Acid)",
+      "Zn – MnO2 (zinko-manganový primární článek)"
+    ],
+    "correct": [
+      2
+    ]
+  },
+  "q-157": {
+    "type": "multi",
+    "options": [
+      "jako obrana proti nekorektním směrovacím informacím",
+      "pro automatické zjišťování výpadků vzdálených linek v reálném čase",
+      "pro zavedení směrů, které nejsou inzerovány",
+      "pro definování tzv. implicitních cest",
+      "pro periodickou výměnu link-state databází mezi routery",
+      "pro implementaci speciálních směrovacích politik"
+    ],
+    "correct": [
+      0,
+      2,
+      3,
+      5
+    ]
+  },
+  "q-159": {
+    "type": "multi",
+    "options": [
+      "MAC adresu cílového počítače ve vzdálené síti",
+      "adresu cílové sítě",
+      "adresu cílového počítače",
+      "adresu nejbližšího směrovače",
+      "číslo TCP/UDP portu cílové aplikace",
+      "adresu sítě, na kterou je router přímo připojen"
+    ],
+    "correct": [
+      1,
+      2,
+      3,
+      5
+    ]
+  },
+  "q-168": {
+    "type": "single",
+    "options": [
+      "Time Exceeded",
+      "Redirect",
+      "Destination Unreachable",
+      "Echo Reply"
+    ],
+    "correct": [
+      2
+    ]
+  },
+  "q-215": {
+    "type": "single",
+    "options": [
+      "Ručně administrátorem u všech směrovačů v Internetu",
+      "Dynamicky pomocí routovacího protokolu",
+      "Pomocí protokolu ARP při každém odeslání paketu",
+      "Stahováním tabulek ze serverů DNS"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-232": {
+    "type": "single",
+    "options": [
+      "Pravda",
+      "Nepravda"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-236": {
+    "type": "single",
+    "options": [
+      "Paket okamžitě zahodí a odešle zprávu ICMP Destination Unreachable",
+      "Data přepošle jinému vhodnějšímu směrovači a upozorní odesílatele, aby příště posílal data přes jiný router",
+      "Paket vrátí zpět odesílateli beze změny a požádá o nové odeslání",
+      "Paket rozešle všesměrově (broadcastem) do celé lokální sítě"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-238": {
+    "type": "single",
+    "options": [
+      "Stromová",
+      "Kruhová",
+      "Neomezená",
+      "Sběrnicová"
+    ],
+    "correct": [
+      2
+    ]
+  },
+  "q-254": {
+    "type": "multi",
+    "options": [
+      "Výchozí brána (směrovač)",
+      "Odesílající počítač",
+      "Směrovač v cílové síti",
+      "Přijímající počítač, který je na stejné LAN jako odesílající počítač",
+      "DNS server"
+    ],
+    "correct": [
+      1,
+      3
+    ]
+  },
+  "q-265": {
+    "type": "multi",
+    "options": [
+      "Směrovače (routeru)",
+      "Rozbočovače (hubu)",
+      "L3 přepínače s aktivovaným směrováním",
+      "L2 přepínače bez směrovacích funkcí",
+      "L3 přepínače s aktivovaným směrováním nad L2 přepínači připojenými do TRUNKu",
+      "Opakovače (repeateru)"
+    ],
+    "correct": [
+      0,
+      2,
+      4
+    ]
+  },
+  "q-318": {
+    "type": "single",
+    "options": [
+      "v moderním Internetu s protokolem BGP",
+      "v raném Internetu",
+      "v lokální síti s protokolem STP",
+      "v mobilní síti UMTS"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-174": {
+    "type": "single",
+    "options": [
+      "Každý směrovač zná kompletní topologii celé sítě a počítá nejkratší cesty Dijkstrovým algoritmem",
+      "Jen sousední směrovače si předávají celé své směrovací tabulky (obsahující \"vzdálenostní vektory\")",
+      "Směrovací tabulky se aktualizují pouze ručně administrátorem",
+      "Směrovače si vyměňují informace pouze při změně stavu linky v rámci jedné oblasti Area 0"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-271": {
+    "type": "single",
+    "options": [
+      "Ano",
+      "Ne"
+    ],
+    "correct": [
+      0
+    ]
+  },
+  "q-321": {
+    "type": "single",
+    "options": [
+      "Pravda",
+      "Nepravda"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-184": {
+    "type": "single",
+    "options": [
+      "BSC",
+      "RNC",
+      "MSC",
+      "Node B"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-185": {
+    "type": "single",
+    "options": [
+      "TDMA",
+      "OFDMA",
+      "WCDMA",
+      "CSMA/CA"
+    ],
+    "correct": [
+      2
+    ]
+  },
+  "q-187": {
+    "type": "single",
+    "options": [
+      "5",
+      "10",
+      "25",
+      "50"
+    ],
+    "correct": [
+      2
+    ]
+  },
+  "q-188": {
+    "type": "single",
+    "options": [
+      "NSS",
+      "OSS",
+      "BSS",
+      "GGSN"
+    ],
+    "correct": [
+      2
+    ]
+  },
+  "q-189": {
+    "type": "multi",
+    "options": [
+      "FDMA",
+      "FDD",
+      "OFDMA",
+      "TDD",
+      "TDMA"
+    ],
+    "correct": [
+      1,
+      3
+    ]
+  },
+  "q-190": {
+    "type": "single",
+    "options": [
+      "60",
+      "120",
+      "350",
+      "500"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-191": {
+    "type": "single",
+    "options": [
+      "Střídavě vysílání a příjem na stejné frekvenci v nepárovém pásmu",
+      "Vysílání a příjem na odlišných frekvencích, párové pásmo",
+      "Přidělování časových slotů jednotlivým uživatelům na jediné nosné",
+      "Frekvenční přeskakování mezi 200kHz kanály podle klíče SIM"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-192": {
+    "type": "single",
+    "options": [
+      "Výhradně k přenosu analogového hlasu",
+      "K náhradě lokálních ethernetových sítí v budovách",
+      "K rychlým datovým přenosům",
+      "K jednosměrnému televiznímu vysílání"
+    ],
+    "correct": [
+      2
+    ]
+  },
+  "q-194": {
+    "type": "single",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-195": {
+    "type": "single",
+    "options": [
+      "0,2",
+      "1,25",
+      "5",
+      "20"
+    ],
+    "correct": [
+      2
+    ]
+  },
+  "q-202": {
+    "type": "single",
+    "options": [
+      "Pravda",
+      "Nepravda"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-211": {
+    "type": "multi",
+    "options": [
+      "16",
+      "32",
+      "64",
+      "128",
+      "256"
+    ],
+    "correct": [
+      0,
+      2
+    ]
+  },
+  "q-212": {
+    "type": "single",
+    "options": [
+      "2xB a 1D",
+      "15xB a 1D",
+      "30xB a 1D",
+      "64xB a 2D"
+    ],
+    "correct": [
+      2
+    ]
+  },
+  "q-240": {
+    "type": "single",
+    "options": [
+      "Jednotky",
+      "Desítky",
+      "Stovky",
+      "Tisíce"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-241": {
+    "type": "single",
+    "options": [
+      "Jednotky",
+      "Desítky",
+      "Stovky",
+      "Tisíce"
+    ],
+    "correct": [
+      0
+    ]
+  },
+  "q-244": {
+    "type": "multi",
+    "options": [
+      "GGSN",
+      "BSS",
+      "OSS",
+      "SGSN",
+      "BTS",
+      "NSS"
+    ],
+    "correct": [
+      0,
+      2,
+      3,
+      5
+    ]
+  },
+  "q-264": {
+    "type": "single",
+    "options": [
+      "2",
+      "4",
+      "5",
+      "10"
+    ],
+    "correct": [
+      2
+    ]
+  },
+  "q-270": {
+    "type": "single",
+    "options": [
+      "GMSK (používaná v GSM)",
+      "QPSK / 16-QAM / 64-QAM (přístupová metoda WCDMA)",
+      "8-PSK (používaná v EDGE)",
+      "DBPSK / DQPSK (používaná v IEEE 802.11b)"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-276": {
+    "type": "single",
+    "options": [
+      "vysílání a příjem na odlišných frekvencích, párové pásmo",
+      "střídavě vysílání a příjem na stejné frekvenci, nepárové pásmo",
+      "současné vysílání na dvou odlišných polarizacích téže antény",
+      "oddělení směru přenosu pouze pomocí různých rozprostíracích kódů"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-278": {
+    "type": "multi",
+    "options": [
+      "Telefonní linku",
+      "ADSL splitter",
+      "Ukončovací zařízení NT-I",
+      "Kabelový modem DOCSIS",
+      "ISDN modem",
+      "Optický převodník ONT"
+    ],
+    "correct": [
+      0,
+      2,
+      4
+    ]
+  },
+  "q-279": {
+    "type": "single",
+    "options": [
+      "současně telefonovat i přenášet data rychlostí 128 kb/s",
+      "buď jen přenášet data do PC nebo jen telefonovat",
+      "vést dva nezávislé telefonní hovory současně",
+      "přenášet data po samostatném signalizačním D-kanálu"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-282": {
+    "type": "single",
+    "options": [
+      "Jednotky",
+      "Desítky",
+      "Stovky",
+      "Tisíce"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-283": {
+    "type": "single",
+    "options": [
+      "Jednotky",
+      "Desítky",
+      "Stovky",
+      "Tisíce"
+    ],
+    "correct": [
+      2
+    ]
+  },
+  "q-284": {
+    "type": "single",
+    "options": [
+      "IPX/SPX",
+      "TCP/IP",
+      "AppleTalk",
+      "NetBEUI"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-286": {
+    "type": "single",
+    "options": [
+      "60",
+      "100",
+      "220",
+      "500"
+    ],
+    "correct": [
+      2
+    ]
+  },
+  "q-287": {
+    "type": "single",
+    "options": [
+      "Jednotky",
+      "Desítky",
+      "Stovky",
+      "Tisíce"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-288": {
+    "type": "single",
+    "options": [
+      "TDD",
+      "FDD",
+      "HDX",
+      "CSMA"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-289": {
+    "type": "single",
+    "options": [
+      "BTS",
+      "eNodeB",
+      "Node B",
+      "RNC"
+    ],
+    "correct": [
+      2
+    ]
+  },
+  "q-291": {
+    "type": "single",
+    "options": [
+      "Desítky metrů",
+      "Stovky metrů",
+      "Kilometry",
+      "Desítky kilometrů"
+    ],
+    "correct": [
+      3
+    ]
+  },
+  "q-296": {
+    "type": "single",
+    "options": [
+      "HSDPA",
+      "HSUPA",
+      "EDGE",
+      "LTE"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-297": {
+    "type": "single",
+    "options": [
+      "GPRS",
+      "EDGE",
+      "HSDPA",
+      "HSUPA"
+    ],
+    "correct": [
+      2
+    ]
+  },
+  "q-301": {
+    "type": "single",
+    "options": [
+      "450",
+      "900",
+      "1800",
+      "2100"
+    ],
+    "correct": [
+      3
+    ]
+  },
+  "q-307": {
+    "type": "single",
+    "options": [
+      "Pravda",
+      "Nepravda"
+    ],
+    "correct": [
+      0
+    ]
+  },
+  "q-308": {
+    "type": "single",
+    "options": [
+      "Pravda",
+      "Nepravda"
+    ],
+    "correct": [
+      0
+    ]
+  },
+  "q-309": {
+    "type": "single",
+    "options": [
+      "Jednotky",
+      "Desítky",
+      "Stovky",
+      "Tisíce"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-310": {
+    "type": "single",
+    "options": [
+      "Desítky metrů",
+      "Stovky metrů",
+      "Kilometry",
+      "Desítky kilometrů"
+    ],
+    "correct": [
+      3
+    ]
+  },
+  "q-311": {
+    "type": "single",
+    "options": [
+      "Desítky metrů",
+      "Stovky metrů",
+      "Kilometry",
+      "Desítky kilometrů"
+    ],
+    "correct": [
+      2
+    ]
+  },
+  "q-250": {
+    "type": "single",
+    "options": [
+      "X.25",
+      "X.400",
+      "X.500",
+      "X.509"
+    ],
+    "correct": [
+      2
+    ]
+  },
+  "q-256": {
+    "type": "single",
+    "options": [
+      "Organizace",
+      "Organizační jednotka",
+      "Server",
+      "Skupina"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-257": {
+    "type": "single",
+    "options": [
+      "Organizační jednotka",
+      "Logický disk",
+      "Server",
+      "Tiskový server"
+    ],
+    "correct": [
+      2
+    ]
+  },
+  "q-258": {
+    "type": "single",
+    "options": [
+      "Server",
+      "Logický disk",
+      "Organizační jednotka",
+      "Skupina"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-259": {
+    "type": "single",
+    "options": [
+      "Uživatelská licence",
+      "Serverová licence",
+      "Certifikační autorita",
+      "Logický disk"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-260": {
+    "type": "single",
+    "options": [
+      "Serverová licence",
+      "Skupinová politika",
+      "Uživatelská licence",
+      "Tisková fronta"
+    ],
+    "correct": [
+      2
+    ]
+  },
+  "q-261": {
+    "type": "single",
+    "options": [
+      "Země",
+      "Organizační jednotka",
+      "Organizace",
+      "Root"
+    ],
+    "correct": [
+      2
+    ]
+  },
+  "q-330": {
+    "type": "single",
+    "options": [
+      "KERNEL.NLM",
+      "NETWARE.SYS",
+      "SERVER.EXE",
+      "NDS.EXE"
+    ],
+    "correct": [
+      2
+    ]
+  },
+  "q-331": {
+    "type": "multi",
+    "options": [
+      "Je nutná pro časové značky u událostí v NDS",
+      "Vyžaduje, aby všechny servery ležely ve stejném časovém pásmu",
+      "Udržuje stejný čas na stanicích i přes časová pásma",
+      "Udržuje stejný čas na serverech i přes časová pásma",
+      "Slouží pouze k zobrazení času na spořiči obrazovky serveru",
+      "Je nutná pro služby NDS a některé síťové aplikace"
+    ],
+    "correct": [
+      0,
+      2,
+      3,
+      5
+    ]
+  },
+  "q-332": {
+    "type": "multi",
+    "options": [
+      "Systémové konzoly: řádkovými příkazy a dialogovými utilitami",
+      "Rozhraní PowerShell integrovaného v jádru NetWare",
+      "Grafické konzoly (X Server): ConsoleOne, NetWare Remote Manager",
+      "Správce služeb Active Directory (ADUC)",
+      "Konfiguračního nástroje systemd-ctl"
+    ],
+    "correct": [
+      0,
+      2
+    ]
+  },
+  "q-333": {
+    "type": "single",
+    "options": [
+      "Pravda",
+      "Nepravda"
+    ],
+    "correct": [
+      0
+    ]
+  },
+  "q-334": {
+    "type": "multi",
+    "options": [
+      "CONFIG.SYS",
+      "AUTOEXEC.NCF",
+      "SYSTEM.INI",
+      "STARTUP.NCF",
+      "AUTOEXEC.BAT"
+    ],
+    "correct": [
+      1,
+      3
+    ]
+  },
+  "q-335": {
+    "type": "single",
+    "options": [
+      "přímo z BIOSu bez dalšího operačního systému",
+      "z DOSu",
+      "z jádra Linuxu",
+      "z Windows NT"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-336": {
+    "type": "multi",
+    "options": [
+      "Root",
+      "Uživatel",
+      "Země",
+      "Organizace",
+      "Logický disk",
+      "Organizační jednotka"
+    ],
+    "correct": [
+      0,
+      2,
+      3,
+      5
+    ]
+  },
+  "q-337": {
+    "type": "single",
+    "options": [
+      "U všech souborů na svazku bez rozdílu",
+      "U souborů větších jak 64 AB",
+      "U souborů menších jak 4 KB",
+      "Pouze u spustitelných souborů .NLM"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-338": {
+    "type": "single",
+    "options": [
+      "Pravda",
+      "Nepravda"
+    ],
+    "correct": [
+      0
+    ]
+  },
+  "q-339": {
+    "type": "single",
+    "options": [
+      "Bindery",
+      "Active Directory",
+      "eDirectory",
+      "OpenLDAP"
+    ],
+    "correct": [
+      2
+    ]
+  },
+  "q-340": {
+    "type": "single",
+    "options": [
+      "NTFS, MFT a žurnálování",
+      "DET, FAT a turbo FAT",
+      "Inode, superblok a ext3",
+      "NSS, paměťové fondy a svazky"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-341": {
+    "type": "multi",
+    "options": [
+      "DLL",
+      "NCF",
+      "INI",
+      "EXE",
+      "CFG"
+    ],
+    "correct": [
+      1,
+      3
+    ]
+  },
+  "q-342": {
+    "type": "single",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "6"
+    ],
+    "correct": [
+      2
+    ]
+  },
+  "q-344": {
+    "type": "single",
+    "options": [
+      "Pravda",
+      "Nepravda"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-345": {
+    "type": "single",
+    "options": [
+      "Binární vyhledávání",
+      "Hashovací",
+      "Bublinkové řazení",
+      "Sekvenční průchod"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-346": {
+    "type": "multi",
+    "options": [
+      "Tiskárna",
+      "Organizační jednotka",
+      "Logický disk",
+      "Skupina",
+      "Tisková fronta",
+      "Šablona",
+      "Organizace",
+      "Tiskový server",
+      "Server",
+      "Uživatel"
+    ],
+    "correct": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9
+    ]
+  },
+  "q-347": {
+    "type": "multi",
+    "options": [
+      "Integrace se službami NDS",
+      "Jednoduchá centralizovaná správa tiskových prostředků",
+      "Vyžaduje ruční instalaci ovladačů na každé klientské stanici",
+      "Automatická instalace ovladačů tiskáren",
+      "Nové volby pro konfiguraci tiskáren a tiskových úloh",
+      "Podporuje výhradně jednosměrný tisk přes paralelní port LPT",
+      "Obousměrná výměna informací mezi klienty a tiskárnami",
+      "Nezávislost na komunikačním protokolu"
+    ],
+    "correct": [
+      0,
+      1,
+      3,
+      4,
+      6,
+      7
+    ]
+  },
+  "q-348": {
+    "type": "single",
+    "options": [
+      "Fyzické disky – paměťové fondy – diskové oblasti NSS – logické disky",
+      "Fyzické disky – diskové oblasti NSS – paměťové fondy – logické disky",
+      "Diskové oblasti NSS – fyzické disky – logické disky – paměťové fondy",
+      "Logické disky – paměťové fondy – diskové oblasti NSS – fyzické disky"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-349": {
+    "type": "multi",
+    "options": [
+      "Link Support Layer",
+      "NDIS wrapper pro Windows",
+      "VLM moduly",
+      "Bindery emulátor",
+      "Samostatný ovladač síťové karty"
+    ],
+    "correct": [
+      0,
+      2,
+      4
+    ]
+  },
+  "q-350": {
+    "type": "single",
+    "options": [
+      "NDS",
+      "NDPS",
+      "NCP",
+      "NWFS"
+    ],
+    "correct": [
+      1
+    ]
+  },
+  "q-351": {
+    "type": "multi",
+    "options": [
+      "Musí být namapovaný na DOSovské písmeno",
+      "Musí být naformátován souborovým systémem NTFS",
+      "Musím mít k němu odpovídající přístupová práva",
+      "Musí být namontovaný",
+      "Musí být sdílen výhradně přes protokol FTP"
+    ],
+    "correct": [
+      0,
+      2,
+      3
+    ]
+  },
+  "q-352": {
+    "type": "multi",
+    "options": [
+      "Nezávislost velikosti RAM na velikosti logických disků",
+      "Rychlý přístup k datům bez ohledu na velikost souboru",
+      "Přímá podpora dalších souborových systémů",
+      "Omezení maximální velikosti svazku na 4 GB",
+      "Podpora nových generací paměťových médií",
+      "Výrazné zvýšení maximálních limitů",
+      "Velmi rychlé montování, odmontování a oprava",
+      "Nutnost načítat celou tabulku FAT do operační paměti",
+      "Možnost využít veškerý nevyužitý diskový prostor"
+    ],
+    "correct": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      6,
+      8
+    ]
+  },
+  "q-353": {
+    "type": "single",
+    "options": [
+      "Pravda",
+      "Nepravda"
+    ],
+    "correct": [
+      1
+    ]
+  }
+}

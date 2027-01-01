@@ -1,4 +1,4 @@
-// Automaticky vygenerováno z testy/testy_komplet.md + data/explanations.json
+// Automaticky vygenerováno z testy/testy_komplet.md + explanations.json + mcq_overrides.json
 window.STUDY_QUESTIONS_BY_MODULE = {
   "multiplex": [
     {
@@ -82,24 +82,36 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "6",
       "subtopic": "1. Pristupove metody TDM, FDM, CDM a duplexni kanaly",
       "question": "CDM (Code Division Multiplex) můžeme popsat takto",
-      "type": "selfcheck",
-      "answers": [
-        "Každé koncové zařízení má přidělen jiný kódový klíč"
-      ],
+      "type": "single",
       "hint": "Představ si místnost plnou lidí mluvících najednou, kde každý pár používá jiný jazyk.",
-      "explanation": "Při kódovém multiplexu (CDM) sdílejí všechna zařízení stejnou frekvenci i stejný čas a jejich signály se rozlišují pomocí unikátního ortogonálního kódového klíče. Přijímač si z přijaté směsi vybere jen data zakódovaná příslušným klíčem."
+      "explanation": "Při kódovém multiplexu (CDM) sdílejí všechna zařízení stejnou frekvenci i stejný čas a jejich signály se rozlišují pomocí unikátního ortogonálního kódového klíče. Přijímač si z přijaté směsi vybere jen data zakódovaná příslušným klíčem.",
+      "options": [
+        "Časový úsek je rozdělen na pravidelně se opakující časové sloty",
+        "Každé koncové zařízení má přidělen jiný kódový klíč",
+        "Každé zařízení vysílá pouze tehdy, když detekuje volné médium bez kolize",
+        "Frekvenční pásmo je rozděleno na několik nepřekrývajících se kanálů"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-7",
       "origNum": "7",
       "subtopic": "1. Pristupove metody TDM, FDM, CDM a duplexni kanaly",
       "question": "TDM (Time Division Multiplex) muzeme popsat takto:",
-      "type": "selfcheck",
-      "answers": [
-        "Casovy usek je rozdelen na vice mensich casovych useku o stejne delce, ktere se pravidelne opakuji"
-      ],
+      "type": "single",
       "hint": "Přemýšlej nad tím, jak se více stanic střídá na jednom kanálu v pravidelných časových okénkách.",
-      "explanation": "Časový multiplex (TDM) dělí časovou osu na pevné rámce složené ze stejně dlouhých časových úseků (slotů), které se cyklicky opakují. Každému zařízení je přidělen jeho slot, takže linku využívá vždy jen po vymezený zlomek času."
+      "explanation": "Časový multiplex (TDM) dělí časovou osu na pevné rámce složené ze stejně dlouhých časových úseků (slotů), které se cyklicky opakují. Každému zařízení je přidělen jeho slot, takže linku využívá vždy jen po vymezený zlomek času.",
+      "options": [
+        "Signály jsou odděleny různou polarizací antén v prostoru",
+        "Casovy usek je rozdelen na vice mensich casovych useku o stejne delce, ktere se pravidelne opakuji",
+        "Každé koncové zařízení má přidělen unikátní ortogonální kódový klíč",
+        "Přenosové pásmo je rozděleno na více různých frekvenčních kanálů"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-8",
@@ -164,37 +176,58 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "11",
       "subtopic": "2. Agregace, FUP a QoS",
       "question": "QoS garantuje",
-      "type": "selfcheck",
-      "answers": [
-        "Maximální přenosové zpoždění + Rozptyl přenosového zpoždění",
-        "Dostupnou přenosovou kapacitu"
-      ],
+      "type": "multi",
       "hint": "Zamysli se, co hlavně potřebují živé přenosy hlasu a videa kromě samotné šířky pásma.",
-      "explanation": "QoS (Quality of Service) zaručuje klíčové parametry přenosu: dostupnou přenosovou kapacitu, maximální zpoždění (latenci) a rozptyl zpoždění (jitter), který je nejcitlivější pro VoIP a video. Na 3. vrstvě k tomu směrovače využívají pole ToS v hlavičce paketu."
+      "explanation": "QoS (Quality of Service) zaručuje klíčové parametry přenosu: dostupnou přenosovou kapacitu, maximální zpoždění (latenci) a rozptyl zpoždění (jitter), který je nejcitlivější pro VoIP a video. Na 3. vrstvě k tomu směrovače využívají pole ToS v hlavičce paketu.",
+      "options": [
+        "Překlad privátních IP adres na veřejné",
+        "Šifrování přenášených dat na aplikační vrstvě",
+        "Maximální přenosové zpoždění",
+        "Rozptyl přenosového zpoždění",
+        "Dostupnou přenosovou kapacitu",
+        "Automatické přidělování IP adres koncovým stanicím"
+      ],
+      "correct": [
+        2,
+        3,
+        4
+      ]
     },
     {
       "id": "q-12",
       "origNum": "12",
       "subtopic": "2. Agregace, FUP a QoS",
       "question": "Definuj agregaci",
-      "type": "selfcheck",
-      "answers": [
-        "Poměr mezi očekávanou skutečnou zátěží a součtem teoretických maximálních zátěží, uvádí se jako poměr 1:X"
-      ],
+      "type": "single",
       "hint": "Jde o poměr mezi tím, kolik síť reálně unese, a součtem všech nasmlouvaných maxim uživatelů.",
-      "explanation": "Agregace (overbooking) vyjadřuje poměr mezi očekávanou skutečnou zátěží (kapacitou sdílené linky) a součtem teoretických maximálních rychlostí všech připojených uživatelů. Zapisuje se jako 1:X (kde X ≥ 1) a využívá toho, že všichni nestahují naplno ve stejný okamžik."
+      "explanation": "Agregace (overbooking) vyjadřuje poměr mezi očekávanou skutečnou zátěží (kapacitou sdílené linky) a součtem teoretických maximálních rychlostí všech připojených uživatelů. Zapisuje se jako 1:X (kde X ≥ 1) a využívá toho, že všichni nestahují naplno ve stejný okamžik.",
+      "options": [
+        "Rozdíl mezi rychlostí stahování (DL) a odesílání (UL) na asymetrické lince",
+        "Poměr mezi ztracenými a úspěšně doručenými pakety za sekundu",
+        "Poměr mezi očekávanou skutečnou zátěží a součtem teoretických maximálních zátěží, uvádí se jako poměr 1:X",
+        "Součet všech přenosových rychlostí aktivních uživatelů v jedné buňce"
+      ],
+      "correct": [
+        2
+      ]
     },
     {
       "id": "q-275",
       "origNum": "275",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Nutnou podmínkou rozkódovatelnosti signálu z více mobilních stanic vysílaných ve stejný okamžik na základové stanici je:",
-      "type": "selfcheck",
-      "answers": [
+      "type": "single",
+      "hint": "Vzpomeň si na efekt „near-far“ u CDMA – co se stane, když jeden telefon blízko vysílače „překřičí“ vzdálenější?",
+      "explanation": "U kódového dělení (CDMA) se signály všech stanic na základnové stanici sčítají na stejné frekvenci. Pokud by blízký telefon vysílal mnohem silněji než vzdálený, slabší signál by zanikl v šumu, proto základnová stanice průběžně řídí vysílací výkon mobilů tak, aby k ní dorazily s přibližně stejnou intenzitou.",
+      "options": [
+        "maximální možný vysílací výkon všech mobilních stanic bez ohledu na vzdálenost",
+        "použití odlišných nosných frekvencí pro každou mobilní stanici",
+        "vysílání každé mobilní stanice v jiném časovém slotu TDMA",
         "přibližně stejná intenzita signálu od všech mobilních stanic na základové stanici"
       ],
-      "hint": "Vzpomeň si na efekt „near-far“ u CDMA – co se stane, když jeden telefon blízko vysílače „překřičí“ vzdálenější?",
-      "explanation": "U kódového dělení (CDMA) se signály všech stanic na základnové stanici sčítají na stejné frekvenci. Pokud by blízký telefon vysílal mnohem silněji než vzdálený, slabší signál by zanikl v šumu, proto základnová stanice průběžně řídí vysílací výkon mobilů tak, aby k ní dorazily s přibližně stejnou intenzitou."
+      "correct": [
+        3
+      ]
     },
     {
       "id": "q-324",
@@ -342,77 +375,112 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "20",
       "subtopic": "3. DSL",
       "question": "Jaká je maximální přenosová rychlost ADSL2++ pro DL řádově v Mb/s",
-      "type": "input",
-      "accepted": [
-        "Desítky"
-      ],
-      "displayAnswer": "Desítky",
+      "type": "single",
       "hint": "Připomeň si konkrétní maximum ADSL2++ (40 Mb/s) a zařaď ho do řádu.",
-      "explanation": "Maximální rychlost ADSL2++ dosahuje zhruba 40 Mb/s, což spadá do řádu desítek Mb/s. Řád stovek Mb/s přinesly až novější generace VDSL2."
+      "explanation": "Maximální rychlost ADSL2++ dosahuje zhruba 40 Mb/s, což spadá do řádu desítek Mb/s. Řád stovek Mb/s přinesly až novější generace VDSL2.",
+      "options": [
+        "Jednotky",
+        "Desítky",
+        "Stovky",
+        "Tisíce"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-21",
       "origNum": "21",
       "subtopic": "3. DSL",
       "question": "Jaká je maximální přenosová rychlost základní verze ADSL pro DL řádově v Mb/s",
-      "type": "input",
-      "accepted": [
-        "Jednotky"
-      ],
-      "displayAnswer": "Jednotky",
+      "type": "single",
       "hint": "Původní základní ADSL mělo teoretický strop kolem 8 Mb/s.",
-      "explanation": "Základní (první) verze ADSL dosahovala pro download maximálně kolem 8 Mb/s, tedy řádově jednotek Mb/s. Až nástupci ADSL2+ a ADSL2++ posunuli rychlost do desítek Mb/s."
+      "explanation": "Základní (první) verze ADSL dosahovala pro download maximálně kolem 8 Mb/s, tedy řádově jednotek Mb/s. Až nástupci ADSL2+ a ADSL2++ posunuli rychlost do desítek Mb/s.",
+      "options": [
+        "Jednotky",
+        "Desítky",
+        "Stovky",
+        "Tisíce"
+      ],
+      "correct": [
+        0
+      ]
     },
     {
       "id": "q-22",
       "origNum": "22",
       "subtopic": "3. DSL",
       "question": "Jaká je řádově maximální vzdálenost ADSL přípojky od ústředny s DSLAM u základní verze ADSL",
-      "type": "input",
-      "accepted": [
-        "Kilometry"
-      ],
-      "displayAnswer": "Kilometry",
+      "type": "single",
       "hint": "Telefonní vedení z ústředny k účastníkovi vede přes celé čtvrti či vesnice, ne jen stovky metrů.",
-      "explanation": "Základní ADSL pracuje na nižších frekvencích s menším útlumem, takže spolehlivě funguje na vzdálenosti v řádu kilometrů od ústředny s DSLAMem (prakticky přibližně do 3,5–5 km podle kvality vedení)."
+      "explanation": "Základní ADSL pracuje na nižších frekvencích s menším útlumem, takže spolehlivě funguje na vzdálenosti v řádu kilometrů od ústředny s DSLAMem (prakticky přibližně do 3,5–5 km podle kvality vedení).",
+      "options": [
+        "Desítky metrů",
+        "Stovky metrů",
+        "Kilometry",
+        "Desítky kilometrů"
+      ],
+      "correct": [
+        2
+      ]
     },
     {
       "id": "q-23",
       "origNum": "23",
       "subtopic": "3. DSL",
       "question": "Které verze ADSL mohou být provozovány současně s jiným typem digitálního přenosu dat na jedné telefonní lince:",
-      "type": "selfcheck",
-      "answers": [
-        "ADSL, ADSL2+, ADSL2++"
-      ],
+      "type": "multi",
       "hint": "Uvažuj běžné generace asymetrického DSL, které mají varianty určené pro souběh s ISDN (Annex B).",
-      "explanation": "Rodina standardů ADSL, ADSL2+ a ADSL2++ počítá s provozem souběžně s jiným digitálním přenosem (typicky ISDN) na jedné metalické lince – ve variantě Annex B nechávají spodní část spektra volnou právě pro ISDN."
+      "explanation": "Rodina standardů ADSL, ADSL2+ a ADSL2++ počítá s provozem souběžně s jiným digitálním přenosem (typicky ISDN) na jedné metalické lince – ve variantě Annex B nechávají spodní část spektra volnou právě pro ISDN.",
+      "options": [
+        "SDSL",
+        "ADSL2++",
+        "HDSL",
+        "ADSL2+",
+        "ADSL",
+        "SHDSL"
+      ],
+      "correct": [
+        1,
+        3,
+        4
+      ]
     },
     {
       "id": "q-24",
       "origNum": "24",
       "subtopic": "3. DSL",
       "question": "Typicky je zvyšována výrazně rychlost u novějších verzí ADSL",
-      "type": "input",
-      "accepted": [
-        "u DL"
-      ],
-      "displayAnswer": "u DL",
+      "type": "single",
       "hint": "Běžní uživatelé mnohem víc stahují data ze sítě, než kolik jich odesílají.",
-      "explanation": "Asymetrické DSL (ADSL) alokuje drtivou většinu nově přidaného frekvenčního spektra pro směr k uživateli (downlink, DL), protože domácí provoz je silně asymetrický ve prospěch stahování."
+      "explanation": "Asymetrické DSL (ADSL) alokuje drtivou většinu nově přidaného frekvenčního spektra pro směr k uživateli (downlink, DL), protože domácí provoz je silně asymetrický ve prospěch stahování.",
+      "options": [
+        "u DL",
+        "pouze v hlasovém pásmu PSTN",
+        "u UL",
+        "symetricky u DL i UL současně"
+      ],
+      "correct": [
+        0
+      ]
     },
     {
       "id": "q-277",
       "origNum": "277",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Seřaďte metody připojení do Internetu dle frekvencí použitých u těchto metod - od nejnižších frekvencí k nejvyšším:",
-      "type": "input",
-      "accepted": [
-        "ISDN, DSL UL a DSL DL"
-      ],
-      "displayAnswer": "ISDN, DSL UL a DSL DL",
+      "type": "single",
       "hint": "Úplně dole je analogový hlas (PSTN), hned nad ním digitální telefonie a nejvýš je stahování dat.",
-      "explanation": "Na telefonní lince je spektrum rozděleno od nejnižších frekvencí k nejvyšším v pořadí: PSTN (hlas) → ISDN → DSL uplink (UL) → DSL downlink (DL). Downlink potřebuje nejširší pásmo, proto leží na nejvyšších frekvencích."
+      "explanation": "Na telefonní lince je spektrum rozděleno od nejnižších frekvencí k nejvyšším v pořadí: PSTN (hlas) → ISDN → DSL uplink (UL) → DSL downlink (DL). Downlink potřebuje nejširší pásmo, proto leží na nejvyšších frekvencích.",
+      "options": [
+        "DSL DL, DSL UL a ISDN",
+        "ISDN, DSL UL a DSL DL",
+        "DSL UL, ISDN a DSL DL",
+        "ISDN, DSL DL a DSL UL"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-380",
@@ -497,13 +565,18 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "28",
       "subtopic": "5. CATV",
       "question": "Jaká maximální přenosová rychlost DL (nabízená poskytovateli připojení) u CATV v ČR",
-      "type": "input",
-      "accepted": [
-        "Stovky Mb/s"
-      ],
-      "displayAnswer": "Stovky Mb/s",
+      "type": "single",
       "hint": "Kabelovka (např. dříve UPC, dnes Vodafone) patří mezi nejrychlejší domácí přípojky a běžně se pohybuje kolem půl gigabitu až gigabitu.",
-      "explanation": "Koaxiální kabel má velkou šířku pásma a moderní standard DOCSIS umožňuje v ČR nabízet rychlosti downloadu v řádu stovek Mb/s (dnes až kolem 1000 Mb/s)."
+      "explanation": "Koaxiální kabel má velkou šířku pásma a moderní standard DOCSIS umožňuje v ČR nabízet rychlosti downloadu v řádu stovek Mb/s (dnes až kolem 1000 Mb/s).",
+      "options": [
+        "Jednotky Mb/s",
+        "Desítky Mb/s",
+        "Stovky Mb/s",
+        "Desítky Gb/s"
+      ],
+      "correct": [
+        2
+      ]
     },
     {
       "id": "q-81",
@@ -598,53 +671,75 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "86",
       "subtopic": "9. Ethernet pres rozvody 230 V",
       "question": "Jaká je maximální přenosová rychlost u přípojky pomocí 230V pro DL řádově v Mb/s",
-      "type": "input",
-      "accepted": [
+      "type": "single",
+      "hint": "Když je maximum 1,2 Gb/s (1200 Mb/s), do jakého řádu v Mb/s to spadá?",
+      "explanation": "Při maximální rychlosti 1,2 Gb/s (1200 Mb/s) se dnešní adaptéry pro rozvody 230 V dostávají do řádu tisíců Mb/s.",
+      "options": [
+        "Jednotky",
+        "Desítky",
+        "Stovky",
         "Tisíce"
       ],
-      "displayAnswer": "Tisíce",
-      "hint": "Když je maximum 1,2 Gb/s (1200 Mb/s), do jakého řádu v Mb/s to spadá?",
-      "explanation": "Při maximální rychlosti 1,2 Gb/s (1200 Mb/s) se dnešní adaptéry pro rozvody 230 V dostávají do řádu tisíců Mb/s."
+      "correct": [
+        3
+      ]
     },
     {
       "id": "q-87",
       "origNum": "87",
       "subtopic": "9. Ethernet pres rozvody 230 V",
       "question": "Které síťové protokoly podporuje zařízení pro připojení přes rozvod přes 230V",
-      "type": "selfcheck",
-      "answers": [
-        "TCP/IP + NetBEUI + IPX/SPX"
-      ],
+      "type": "multi",
       "hint": "Powerline funguje na 1. a 2. vrstvě OSI, takže přenese libovolný běžný síťový protokol – včetně dvou historických ze sítí Windows a Novell.",
-      "explanation": "Zařízení pro přenos přes 230 V pracuje na fyzické a linkové vrstvě (L1/L2 OSI) jako rozšíření Ethernetu, takže je nezávislé na vyšších vrstvách a podporuje TCP/IP, ale i starší protokoly NetBEUI a IPX/SPX."
+      "explanation": "Zařízení pro přenos přes 230 V pracuje na fyzické a linkové vrstvě (L1/L2 OSI) jako rozšíření Ethernetu, takže je nezávislé na vyšších vrstvách a podporuje TCP/IP, ale i starší protokoly NetBEUI a IPX/SPX.",
+      "options": [
+        "NetBEUI",
+        "TCP/IP",
+        "ISDN Q.931",
+        "IPX/SPX",
+        "SS7 (signalizace mobilních sítí)"
+      ],
+      "correct": [
+        0,
+        1,
+        3
+      ]
     },
     {
       "id": "q-88",
       "origNum": "88",
       "subtopic": "9. Ethernet pres rozvody 230 V",
       "question": "U přenosu síťových dat přes síťové rozvody 230V je přenos",
-      "type": "input",
-      "accepted": [
-        "Vždy šifrovaný"
-      ],
-      "displayAnswer": "Vždy šifrovaný",
+      "type": "single",
       "hint": "Elektrické rozvody mohou být sdílené v rámci domu – jak je zajištěno, aby soused neodposlouchával tvůj provoz?",
-      "explanation": "Protože elektrické vedení je sdílené médium a signál by mohl proniknout k sousedům na stejné fázi, je přenos přes rozvody 230 V vždy šifrovaný (dříve 56bitovým DES, dnes 128bitovým AES)."
+      "explanation": "Protože elektrické vedení je sdílené médium a signál by mohl proniknout k sousedům na stejné fázi, je přenos přes rozvody 230 V vždy šifrovaný (dříve 56bitovým DES, dnes 128bitovým AES).",
+      "options": [
+        "Vždy šifrovaný",
+        "Šifrovaný pouze u třífázových průmyslových rozvodů",
+        "Šifrovaný pouze při použití protokolu HTTPS",
+        "Vždy nešifrovaný"
+      ],
+      "correct": [
+        0
+      ]
     },
     {
       "id": "q-313",
       "origNum": "313",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Jaké frekvenční pásmo používá připojení pomocí rozvodů 230V:",
-      "type": "input",
-      "accepted": [
-        "4,3 – 20,9 MHz",
-        "4,3",
-        "4.3"
-      ],
-      "displayAnswer": "4,3 – 20,9 MHz",
+      "type": "single",
       "hint": "Síťové napětí má 50 Hz, ale data běží na desítkách nosných v řádu jednotek až zhruba dvaceti megahertzů.",
-      "explanation": "Technologie HomePlug/Powerline pro rozvody 230 V využívá 84 nosných ve vysokofrekvenčním pásmu 4,3 – 20,9 MHz, které je bezpečně oddělené od silového kmitočtu 50 Hz."
+      "explanation": "Technologie HomePlug/Powerline pro rozvody 230 V využívá 84 nosných ve vysokofrekvenčním pásmu 4,3 – 20,9 MHz, které je bezpečně oddělené od silového kmitočtu 50 Hz.",
+      "options": [
+        "50 Hz – 4 kHz",
+        "88 – 108 MHz",
+        "4,3 – 20,9 MHz",
+        "2,4 – 2,4835 GHz"
+      ],
+      "correct": [
+        2
+      ]
     }
   ],
   "gsm": [
@@ -666,14 +761,21 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "30",
       "subtopic": "6. GSM, GPRS, EDGE",
       "question": "Z kterých částí se skládá systém GSM: (+)",
-      "type": "selfcheck",
-      "answers": [
-        "externích telekomunikačních sítí",
+      "type": "multi",
+      "hint": "Podívej se na systém z nejvyššího pohledu: samotná mobilní síť buněk, její provozovatelé a okolní sítě, se kterými se propojuje.",
+      "explanation": "Na nejvyšší úrovni se systém GSM skládá z vlastního celulárního systému GSM, operátorů, kteří jej spravují a provozují, a externích telekomunikačních sítí (např. pevná síť PSTN, ISDN nebo Internet), s nimiž je propojen.",
+      "options": [
+        "satelitního navigačního segmentu GPS",
+        "lokální televizní kabelové sítě CATV",
         "operátorů",
+        "externích telekomunikačních sítí",
         "celulárního systému GSM"
       ],
-      "hint": "Podívej se na systém z nejvyššího pohledu: samotná mobilní síť buněk, její provozovatelé a okolní sítě, se kterými se propojuje.",
-      "explanation": "Na nejvyšší úrovni se systém GSM skládá z vlastního celulárního systému GSM, operátorů, kteří jej spravují a provozují, a externích telekomunikačních sítí (např. pevná síť PSTN, ISDN nebo Internet), s nimiž je propojen."
+      "correct": [
+        2,
+        3,
+        4
+      ]
     },
     {
       "id": "q-31",
@@ -972,13 +1074,18 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "48",
       "subtopic": "6. GSM, GPRS, EDGE",
       "question": "Jaký je maximální vysílací výkon mobilní stanice v pásmu 1800 MHz ve W?",
-      "type": "input",
-      "accepted": [
-        "1"
-      ],
-      "displayAnswer": "1",
+      "type": "single",
       "hint": "Na 1800 MHz je povolený maximální výkon přesně poloviční oproti pásmu 900 MHz (kde jsou 2 W).",
-      "explanation": "V pásmu GSM 1800 MHz je maximální vysílací výkon mobilní stanice omezen na 1 W (30 dBm), což je polovina oproti 2 W v pásmu 900 MHz a souvisí i s menšími buňkami v tomto pásmu. (Ve starších testových podkladech se někdy uváděla hodnota 0,8 W.)"
+      "explanation": "V pásmu GSM 1800 MHz je maximální vysílací výkon mobilní stanice omezen na 1 W (30 dBm), což je polovina oproti 2 W v pásmu 900 MHz a souvisí i s menšími buňkami v tomto pásmu. (Ve starších testových podkladech se někdy uváděla hodnota 0,8 W.)",
+      "options": [
+        "0,1",
+        "1",
+        "2",
+        "10"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-49",
@@ -1154,26 +1261,36 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "60",
       "subtopic": "6. GSM, GPRS, EDGE",
       "question": "Jaká kódovací schémata používá GSM EDGE",
-      "type": "input",
-      "accepted": [
-        "MCS1 – MCS9"
-      ],
-      "displayAnswer": "MCS1 – MCS9",
+      "type": "single",
       "hint": "Oproti GPRS (CS1–CS4) přibylo na začátku M (Modulation) a schémat je celkem devět.",
-      "explanation": "EDGE používá devět modulačně-kódovacích schémat MCS1 až MCS9 (Modulation and Coding Scheme). Schémata MCS1–MCS4 využívají modulaci GMSK a MCS5–MCS9 přepínají na rychlejší 8-PSK."
+      "explanation": "EDGE používá devět modulačně-kódovacích schémat MCS1 až MCS9 (Modulation and Coding Scheme). Schémata MCS1–MCS4 využívají modulaci GMSK a MCS5–MCS9 přepínají na rychlejší 8-PSK.",
+      "options": [
+        "QAM1 – QAM4",
+        "MCS1 – MCS9",
+        "CS1 – CS4",
+        "GMSK1 – GMSK8"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-61",
       "origNum": "61",
       "subtopic": "6. GSM, GPRS, EDGE",
       "question": "Jaký je maximální vysílací výkon mobilní stanice v pásmu 900 MHz ve W",
-      "type": "input",
-      "accepted": [
-        "2"
-      ],
-      "displayAnswer": "2",
+      "type": "single",
       "hint": "V pásmu 900 MHz smí telefon vysílat dvojnásobným výkonem oproti pásmu 1800 MHz (1 W).",
-      "explanation": "Maximální vysílací výkon mobilní stanice v pásmu GSM 900 MHz jsou 2 W (33 dBm). Vyšší povolený výkon a nižší útlum v tomto pásmu umožňují dosah buňky až 35 km."
+      "explanation": "Maximální vysílací výkon mobilní stanice v pásmu GSM 900 MHz jsou 2 W (33 dBm). Vyšší povolený výkon a nižší útlum v tomto pásmu umožňují dosah buňky až 35 km.",
+      "options": [
+        "0,5",
+        "1",
+        "2",
+        "5"
+      ],
+      "correct": [
+        2
+      ]
     },
     {
       "id": "q-62",
@@ -1284,144 +1401,229 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "70",
       "subtopic": "6. GSM, GPRS, EDGE",
       "question": "U HR GSM je hovor přenášen",
-      "type": "selfcheck",
-      "answers": [
-        "V každém druhém rámci (dva HR hovory sdílí 1 TS střídáním po rámcích)"
-      ],
+      "type": "single",
       "hint": "Half Rate využívá jen polovinu kapacity slotu – jak se tedy v čase střídají dva hovory na stejném TS?",
-      "explanation": "U Half Rate (HR) GSM zabírá každý hovor jen poloviční datový tok, takže se jeho data posílají v každém druhém TDMA rámci. Dva HR hovory tak sdílejí stejný časový slot (TS) střídáním po rámcích, čímž se zdvojnásobí hlasová kapacita buňky."
+      "explanation": "U Half Rate (HR) GSM zabírá každý hovor jen poloviční datový tok, takže se jeho data posílají v každém druhém TDMA rámci. Dva HR hovory tak sdílejí stejný časový slot (TS) střídáním po rámcích, čímž se zdvojnásobí hlasová kapacita buňky.",
+      "options": [
+        "V každém druhém rámci (dva HR hovory sdílí 1 TS střídáním po rámcích)",
+        "V každém TDMA rámci v plné délce časového slotu",
+        "Pouze v řídicím slotu TS0 na nosné frekvenci C0",
+        "Současně ve dvou sousedních časových slotech jednoho rámce"
+      ],
+      "correct": [
+        0
+      ]
     },
     {
       "id": "q-71",
       "origNum": "71",
       "subtopic": "6. GSM, GPRS, EDGE",
       "question": "Z kterých bloků se skládá GSM BSS",
-      "type": "selfcheck",
-      "answers": [
-        "BTS + BSC"
-      ],
+      "type": "multi",
       "hint": "BSS je rádiová (základnová) část sítě: samotné vysílače a jejich řídicí jednotka.",
-      "explanation": "Podsystém základnových stanic BSS (Base Station Subsystem) tvoří základnové stanice BTS (vlastní rádiové vysílače/přijímače v buňkách) a jejich řídicí jednotka BSC (Base Station Controller), která spravuje rádiové kanály a handovery."
+      "explanation": "Podsystém základnových stanic BSS (Base Station Subsystem) tvoří základnové stanice BTS (vlastní rádiové vysílače/přijímače v buňkách) a jejich řídicí jednotka BSC (Base Station Controller), která spravuje rádiové kanály a handovery.",
+      "options": [
+        "BTS",
+        "BSC",
+        "HLR",
+        "VLR",
+        "MSC"
+      ],
+      "correct": [
+        0,
+        1
+      ]
     },
     {
       "id": "q-72",
       "origNum": "72",
       "subtopic": "6. GSM, GPRS, EDGE",
       "question": "Zkratka GSM znamená",
-      "type": "selfcheck",
-      "answers": [
+      "type": "single",
+      "hint": "Původně francouzská Groupe Spécial Mobile byla přejmenována na anglický „globální systém pro mobilní komunikaci“.",
+      "explanation": "Zkratka GSM znamená Global System for Mobile Communication (původně Groupe Spécial Mobile) – celosvětově nejrozšířenější standard 2. generace digitálních mobilních sítí.",
+      "options": [
+        "Global Standard for Multimedia Cellular",
+        "Group Service for Mobile Connectivity",
+        "General System for Multiplexed Communication",
         "Global System for Mobile Communication"
       ],
-      "hint": "Původně francouzská Groupe Spécial Mobile byla přejmenována na anglický „globální systém pro mobilní komunikaci“.",
-      "explanation": "Zkratka GSM znamená Global System for Mobile Communication (původně Groupe Spécial Mobile) – celosvětově nejrozšířenější standard 2. generace digitálních mobilních sítí."
+      "correct": [
+        3
+      ]
     },
     {
       "id": "q-73",
       "origNum": "73",
       "subtopic": "6. GSM, GPRS, EDGE",
       "question": "Z kterých bloků se skládá GSM NSS:",
-      "type": "selfcheck",
-      "answers": [
-        "SMSC",
-        "HLR",
-        "AuC",
+      "type": "multi",
+      "hint": "Patří sem hlavní spojovací ústředna, čtyři databáze/registry (domovský, návštěvnický, autentizační, registr zařízení) a centrum pro textovky.",
+      "explanation": "Síťový a spojovací podsystém NSS (Network and Switching Subsystem) tvoří ústředna MSC, domovský registr HLR, návštěvnický registr VLR, autentizační centrum AuC, registr IMEI zařízení EiR a středisko pro SMS zprávy SMSC.",
+      "options": [
+        "BSC",
+        "VLR",
+        "BTS",
         "EiR",
         "MSC",
-        "VLR"
+        "HLR",
+        "AuC",
+        "SMSC"
       ],
-      "hint": "Patří sem hlavní spojovací ústředna, čtyři databáze/registry (domovský, návštěvnický, autentizační, registr zařízení) a centrum pro textovky.",
-      "explanation": "Síťový a spojovací podsystém NSS (Network and Switching Subsystem) tvoří ústředna MSC, domovský registr HLR, návštěvnický registr VLR, autentizační centrum AuC, registr IMEI zařízení EiR a středisko pro SMS zprávy SMSC."
+      "correct": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
     },
     {
       "id": "q-74",
       "origNum": "74",
       "subtopic": "6. GSM, GPRS, EDGE",
       "question": "O které uzly je třeba rozšířit GSM pro paketové přenosy:",
-      "type": "selfcheck",
-      "answers": [
-        "GGSN",
-        "SGSN"
-      ],
+      "type": "multi",
       "hint": "Jde o dva „podpůrné uzly GPRS“ – jeden obsluhující (Serving) a druhý bránový (Gateway).",
-      "explanation": "Klasické GSM je okruhově přepínané, proto pro paketové přenosy (GPRS/EDGE) potřebuje dva nové uzly: SGSN (Serving GPRS Support Node – sleduje polohu a doručuje pakety mobilům) a GGSN (Gateway GPRS Support Node – slouží jako brána do externích IP sítí/Internetu)."
+      "explanation": "Klasické GSM je okruhově přepínané, proto pro paketové přenosy (GPRS/EDGE) potřebuje dva nové uzly: SGSN (Serving GPRS Support Node – sleduje polohu a doručuje pakety mobilům) a GGSN (Gateway GPRS Support Node – slouží jako brána do externích IP sítí/Internetu).",
+      "options": [
+        "HLR",
+        "SGSN",
+        "MSC",
+        "GGSN",
+        "BSC"
+      ],
+      "correct": [
+        1,
+        3
+      ]
     },
     {
       "id": "q-217",
       "origNum": "217",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Které typy rozhraní se používají pro komunikaci mezi mobilním telefonem a PC: (+)",
-      "type": "selfcheck",
-      "answers": [
-        "IrDA",
-        "Bluetooth",
-        "USB"
-      ],
+      "type": "multi",
       "hint": "Vzpomeň si na tři klasické cesty, jak připojit mobil k PC: drátem, bezdrátově rádiem a dříve i infračerveným paprskem.",
-      "explanation": "Pro propojení mobilního telefonu s počítačem (např. při použití telefonu jako modemu nebo přenosu dat) se používá kabelové rozhraní USB, bezdrátový Bluetooth a u starších telefonů i optické infračervené rozhraní IrDA."
+      "explanation": "Pro propojení mobilního telefonu s počítačem (např. při použití telefonu jako modemu nebo přenosu dat) se používá kabelové rozhraní USB, bezdrátový Bluetooth a u starších telefonů i optické infračervené rozhraní IrDA.",
+      "options": [
+        "PS/2",
+        "USB",
+        "Bluetooth",
+        "IrDA",
+        "VGA",
+        "SATA"
+      ],
+      "correct": [
+        1,
+        2,
+        3
+      ]
     },
     {
       "id": "q-239",
       "origNum": "239",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Jaká je maximální přenosová rychlost HSCSD pro DL řádově v kb/s",
-      "type": "input",
-      "accepted": [
-        "Desítky"
-      ],
-      "displayAnswer": "Desítky",
+      "type": "single",
       "hint": "Jeden slot HSCSD dá 14,4 kb/s a běžně se spojovaly 2 až 4 sloty – jaký je to řád v kb/s?",
-      "explanation": "HSCSD spojuje více časových slotů po 14,4 kb/s (typicky 3–4 TS, tj. 43,2 až 57,6 kb/s), takže maximální rychlost downloadu se pohybuje v řádu desítek kb/s."
+      "explanation": "HSCSD spojuje více časových slotů po 14,4 kb/s (typicky 3–4 TS, tj. 43,2 až 57,6 kb/s), takže maximální rychlost downloadu se pohybuje v řádu desítek kb/s.",
+      "options": [
+        "Jednotky",
+        "Desítky",
+        "Stovky",
+        "Tisíce"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-245",
       "origNum": "245",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Které konfigurace slotů patří k multislot třídě 12 GPRS/EDGE",
-      "type": "selfcheck",
-      "answers": [
-        "4+1, 3+2, 2+3, 1+4"
-      ],
+      "type": "multi",
       "hint": "Třída 12 umí max. 4 sloty pro DL, max. 4 pro UL a součet DL + UL nejvýše 5 – vypiš všechny kombinace dávající 5.",
-      "explanation": "Multislot třída 12 umožňuje využít až 4 TS pro download i pro upload při celkovém limitu 5 TS v rámci. Proto zahrnuje všechny čtyři maximální konfigurace: 4+1, 3+2, 2+3 a 1+4."
+      "explanation": "Multislot třída 12 umožňuje využít až 4 TS pro download i pro upload při celkovém limitu 5 TS v rámci. Proto zahrnuje všechny čtyři maximální konfigurace: 4+1, 3+2, 2+3 a 1+4.",
+      "options": [
+        "3+2",
+        "4+1",
+        "1+4",
+        "2+3",
+        "5+1",
+        "4+2"
+      ],
+      "correct": [
+        0,
+        1,
+        2,
+        3
+      ]
     },
     {
       "id": "q-246",
       "origNum": "246",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Které konfigurace slotů patří k multislot třídě 8 GPRS/EDGE",
-      "type": "selfcheck",
-      "answers": [
-        "4+1"
-      ],
+      "type": "single",
       "hint": "Třída 8 je čistě asymetrická: pro stahování povolí maximum 4 sloty, pro odesílání jen 1.",
-      "explanation": "Multislot třída 8 má limity max. 4 TS pro download, max. 1 TS pro upload a max. 5 TS celkem. Její jedinou maximální konfigurací je proto 4+1."
+      "explanation": "Multislot třída 8 má limity max. 4 TS pro download, max. 1 TS pro upload a max. 5 TS celkem. Její jedinou maximální konfigurací je proto 4+1.",
+      "options": [
+        "4+1",
+        "2+2",
+        "3+2",
+        "4+2"
+      ],
+      "correct": [
+        0
+      ]
     },
     {
       "id": "q-247",
       "origNum": "247",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Které typy burstů v GSM sítích znáte",
-      "type": "selfcheck",
-      "answers": [
-        "Synchronizační burst",
+      "type": "multi",
+      "hint": "Je jich pět: jeden na běžná data, dva na naladění času a frekvence, jeden na první zaklepání do sítě a jeden výplňový.",
+      "explanation": "V GSM existuje 5 typů burstů: normální burst (uživatelská data a signalizace), synchronizační burst (časová synchronizace), burst pro kmitočtovou korekci (naladění frekvence), přístupový burst (první požadavek telefonu na BTS) a prázdný burst (výplň nevyužitých slotů).",
+      "options": [
+        "Přístupový burst",
+        "Konfigurační burst",
+        "Šifrovací burst",
+        "Burst pro kmitočtovou korekci",
         "Normální burst",
-        "Burst pro kmitočtovou korekci + Přístupový burst",
+        "Synchronizační burst",
         "Prázdný burst"
       ],
-      "hint": "Je jich pět: jeden na běžná data, dva na naladění času a frekvence, jeden na první zaklepání do sítě a jeden výplňový.",
-      "explanation": "V GSM existuje 5 typů burstů: normální burst (uživatelská data a signalizace), synchronizační burst (časová synchronizace), burst pro kmitočtovou korekci (naladění frekvence), přístupový burst (první požadavek telefonu na BTS) a prázdný burst (výplň nevyužitých slotů)."
+      "correct": [
+        0,
+        3,
+        4,
+        5,
+        6
+      ]
     },
     {
       "id": "q-248",
       "origNum": "248",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Které typy GSM provozních kanálů znáte",
-      "type": "selfcheck",
-      "answers": [
-        "TCH/F + TCH/H"
-      ],
+      "type": "multi",
       "hint": "Provozní kanály (TCH) se dělí podle rychlosti přenosu hlasu na plnou (Full) a poloviční (Half).",
-      "explanation": "Provozní kanály (Traffic Channels) se dělí na TCH/F (Full Rate – plná rychlost, 1 hovor na 1 TS) a TCH/H (Half Rate – poloviční rychlost, 2 hovory sdílejí 1 TS střídáním ob rámec)."
+      "explanation": "Provozní kanály (Traffic Channels) se dělí na TCH/F (Full Rate – plná rychlost, 1 hovor na 1 TS) a TCH/H (Half Rate – poloviční rychlost, 2 hovory sdílejí 1 TS střídáním ob rámec).",
+      "options": [
+        "TCH/H",
+        "SCH",
+        "BCCH",
+        "RACH",
+        "TCH/F"
+      ],
+      "correct": [
+        0,
+        4
+      ]
     },
     {
       "id": "q-251",
@@ -1480,36 +1682,58 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "262",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Plné znění zkratky GPRS je",
-      "type": "selfcheck",
-      "answers": [
-        "General Paket Radio Service"
-      ],
+      "type": "single",
       "hint": "Zkratka popisuje „obecnou paketovou rádiovou službu“ nad sítí GSM.",
-      "explanation": "GPRS znamená General Packet Radio Service (v testovém podkladu psáno „Paket“) — přineslo do hlasové sítě GSM přepojování paketů, díky čemuž se platí za přenesená data místo času spojení."
+      "explanation": "GPRS znamená General Packet Radio Service (v testovém podkladu psáno „Paket“) — přineslo do hlasové sítě GSM přepojování paketů, díky čemuž se platí za přenesená data místo času spojení.",
+      "options": [
+        "Global Protocol for Radio Switching",
+        "General Paket Radio Service",
+        "GSM Personal Routing System",
+        "Guided Packet Relay Standard"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-266",
       "origNum": "266",
       "subtopic": "Doplňková ze zkoušky",
       "question": "U sítí GSM s GPRS je skupina zařízení A charakterizována",
-      "type": "selfcheck",
-      "answers": [
-        "Telefon umí přijímat hovory i SMS společně s daty GPRS"
-      ],
+      "type": "single",
       "hint": "Třídy mobilů pro GPRS jsou A, B a C — áčko je ta nejvyšší a nejkomfortnější, co zvládá všechno naráz.",
-      "explanation": "Zařízení třídy A (Class A) podporují současný provoz hlasových hovorů/SMS (GSM) i paketových dat (GPRS) v jeden okamžik, zatímco běžnější třída B data při hovoru pozastaví a třída C umí v danou chvíli jen jedno z toho."
+      "explanation": "Zařízení třídy A (Class A) podporují současný provoz hlasových hovorů/SMS (GSM) i paketových dat (GPRS) v jeden okamžik, zatímco běžnější třída B data při hovoru pozastaví a třída C umí v danou chvíli jen jedno z toho.",
+      "options": [
+        "Telefon umí přijímat hovory i SMS společně s daty GPRS",
+        "Telefon při příchozím hovoru datový přenos GPRS dočasně pozastaví",
+        "Telefon nepodporuje hlasové hovory a slouží výhradně jako datový modem",
+        "Telefon dokáže v daném okamžiku pracovat pouze v režimu GSM nebo pouze v režimu GPRS (ruční přepínání)"
+      ],
+      "correct": [
+        0
+      ]
     },
     {
       "id": "q-268",
       "origNum": "268",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Z kterých bloků se skládá GSM OSS",
-      "type": "selfcheck",
-      "answers": [
-        "OMC + ADC + NMC"
-      ],
+      "type": "multi",
       "hint": "Podpůrný subsystém (OSS) zastřešuje tři centra končící na „C“: provoz a údržbu, administraci a řízení celé sítě.",
-      "explanation": "GSM OSS (Operation and Support Subsystem) sdružuje bloky OMC (Operation and Maintenance Center), ADC (Administration Center) a NMC (Network Management Center), které společně zajišťují dohled, konfiguraci a správu sítě."
+      "explanation": "GSM OSS (Operation and Support Subsystem) sdružuje bloky OMC (Operation and Maintenance Center), ADC (Administration Center) a NMC (Network Management Center), které společně zajišťují dohled, konfiguraci a správu sítě.",
+      "options": [
+        "OMC",
+        "SGSN",
+        "HLR",
+        "ADC",
+        "NMC",
+        "BTS"
+      ],
+      "correct": [
+        0,
+        3,
+        4
+      ]
     },
     {
       "id": "q-274",
@@ -1548,39 +1772,54 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "285",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Který síťový protokol přenáší síť GSM/GPRS?",
-      "type": "input",
-      "accepted": [
-        "TCP/IP"
-      ],
-      "displayAnswer": "TCP/IP",
+      "type": "single",
       "hint": "GPRS propojuje mobil přímo s internetem, takže přenáší stejnou rodinu protokolů jako běžný počítač.",
-      "explanation": "Paketová nadstavba GPRS nad GSM byla navržena pro přímé propojení s veřejným internetem, a proto přenáší standardní síťové pakety rodiny TCP/IP (případně X.25)."
+      "explanation": "Paketová nadstavba GPRS nad GSM byla navržena pro přímé propojení s veřejným internetem, a proto přenáší standardní síťové pakety rodiny TCP/IP (případně X.25).",
+      "options": [
+        "TCP/IP",
+        "NetBEUI",
+        "AppleTalk",
+        "IPX/SPX"
+      ],
+      "correct": [
+        0
+      ]
     },
     {
       "id": "q-290",
       "origNum": "290",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Který síťový protokol přenáší síť GSM/EDGE?",
-      "type": "input",
-      "accepted": [
-        "TCP/IP"
-      ],
-      "displayAnswer": "TCP/IP",
+      "type": "single",
       "hint": "EDGE mění jen modulaci na rádiové vrstvě, síťový protokol pro přístup k internetu zůstává stejný jako u GPRS.",
-      "explanation": "EDGE (Enhanced Data Rates for GSM Evolution) pouze zrychluje rádiový přenos pomocí modulace 8-PSK, ale na síťové vrstvě nadále přenáší standardní pakety TCP/IP."
+      "explanation": "EDGE (Enhanced Data Rates for GSM Evolution) pouze zrychluje rádiový přenos pomocí modulace 8-PSK, ale na síťové vrstvě nadále přenáší standardní pakety TCP/IP.",
+      "options": [
+        "TCP/IP",
+        "DECnet",
+        "IPX/SPX",
+        "NetBEUI"
+      ],
+      "correct": [
+        0
+      ]
     },
     {
       "id": "q-292",
       "origNum": "292",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Jaká je maximální rychlost pohybující se stanice u sítě GPRS/EDGE v km/h?",
-      "type": "input",
-      "accepted": [
-        "250"
-      ],
-      "displayAnswer": "250",
+      "type": "single",
       "hint": "Představ si rychlost vysokorychlostního vlaku — přesně na tu byla mobilita GSM/GPRS/EDGE navržena.",
-      "explanation": "Kvůli Dopplerovu posuvu a nutnosti předávat spojení mezi buňkami (handover) je maximální podporovaná rychlost pohybu stanice v sítích GSM/GPRS/EDGE stanovena na 250 km/h."
+      "explanation": "Kvůli Dopplerovu posuvu a nutnosti předávat spojení mezi buňkami (handover) je maximální podporovaná rychlost pohybu stanice v sítích GSM/GPRS/EDGE stanovena na 250 km/h.",
+      "options": [
+        "120",
+        "250",
+        "350",
+        "500"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-293",
@@ -1626,13 +1865,18 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "298",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Signalizační kanál GSM je vysílán v rámci:",
-      "type": "input",
-      "accepted": [
-        "TS0, RK C0"
-      ],
-      "displayAnswer": "TS0, RK C0",
+      "type": "single",
       "hint": "Signalizace má v GSM pevně vyhrazený úplně první časový slot na úplně prvním (majákovém) rádiovém kanálu.",
-      "explanation": "Základní společné signalizační a řídicí kanály GSM (např. BCCH, FCCH, SCH) se vysílají v nultém časovém slotu (TS0) na základním majákovém rádiovém kanálu C0 (RK C0), který mobil po zapnutí vyhledává jako první."
+      "explanation": "Základní společné signalizační a řídicí kanály GSM (např. BCCH, FCCH, SCH) se vysílají v nultém časovém slotu (TS0) na základním majákovém rádiovém kanálu C0 (RK C0), který mobil po zapnutí vyhledává jako první.",
+      "options": [
+        "TS0, RK C0",
+        "TS1, RK C0",
+        "TS0 až TS7 na všech nosných kanálech současně",
+        "TS7, RK C1"
+      ],
+      "correct": [
+        0
+      ]
     },
     {
       "id": "q-300",
@@ -1652,28 +1896,36 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "303",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Jaký je maximální vysílací výkon mobilní stanice v pásmu 900 MHz ve W řádově?",
-      "type": "input",
-      "accepted": [
-        "Jednotky (2 W)",
-        "Jednotky"
-      ],
-      "displayAnswer": "Jednotky (2 W)",
+      "type": "single",
       "hint": "U mobilu do kapsy v pásmu 900 MHz určitě nejde o desítky ani stovky wattů, ale ani o setiny.",
-      "explanation": "Ruční mobilní stanice v pásmu GSM 900 MHz mají maximální vysílací výkon řádově v jednotkách wattů (konkrétně 2 W, v pásmu 1800 MHz 1 W). (Poznámka: v jednom ze starších studijních zdrojů bylo chybně uvedeno 10.)"
+      "explanation": "Ruční mobilní stanice v pásmu GSM 900 MHz mají maximální vysílací výkon řádově v jednotkách wattů (konkrétně 2 W, v pásmu 1800 MHz 1 W). (Poznámka: v jednom ze starších studijních zdrojů bylo chybně uvedeno 10.)",
+      "options": [
+        "Desetiny (0,2 W)",
+        "Jednotky (2 W)",
+        "Stovky (200 W)",
+        "Desítky (20 W)"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-304",
       "origNum": "304",
       "subtopic": "Doplňková ze zkoušky",
       "question": "V jaké fázi vývoje se nachází současná síť GSM (TDMA + FDMA) v ČR:",
-      "type": "input",
-      "accepted": [
-        "2 a ¾",
-        "2"
-      ],
-      "displayAnswer": "2 a ¾",
+      "type": "single",
       "hint": "Klasické GSM je 2G, GPRS je 2,5G — a s nadstavbou EDGE jsme ještě o čtvrt generace dál.",
-      "explanation": "Současné sítě GSM v ČR podporují technologii EDGE (EGPRS), která se označuje jako 2,75G (2 a ¾ generace) — tedy mezistupeň mezi GPRS (2,5G) a UMTS (3G)."
+      "explanation": "Současné sítě GSM v ČR podporují technologii EDGE (EGPRS), která se označuje jako 2,75G (2 a ¾ generace) — tedy mezistupeň mezi GPRS (2,5G) a UMTS (3G).",
+      "options": [
+        "2",
+        "2 a ½",
+        "2 a ¾",
+        "3 a ½"
+      ],
+      "correct": [
+        2
+      ]
     },
     {
       "id": "q-354",
@@ -1744,14 +1996,22 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "366",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Která třídy (multiclass) se běžně používají u mobilních telefonů pro přenos dat pomocí EDGE: (+)",
-      "type": "selfcheck",
-      "answers": [
-        "12",
-        "10",
-        "8"
-      ],
+      "type": "multi",
       "hint": "Jde o trojici po sobě jdoucích sudých čísel kolem desítky, které dominovaly běžným EDGE telefonům.",
-      "explanation": "U běžných mobilních telefonů s EDGE se nejčastěji nasazovaly multislot třídy 8 (4+1), 10 (4+2, max. 5) a 12 (4+4, max. 5), které nabízely dobrý kompromis mezi rychlostí a cenou čipsetu."
+      "explanation": "U běžných mobilních telefonů s EDGE se nejčastěji nasazovaly multislot třídy 8 (4+1), 10 (4+2, max. 5) a 12 (4+4, max. 5), které nabízely dobrý kompromis mezi rychlostí a cenou čipsetu.",
+      "options": [
+        "12",
+        "4",
+        "8",
+        "2",
+        "10",
+        "18"
+      ],
+      "correct": [
+        0,
+        2,
+        4
+      ]
     },
     {
       "id": "q-369",
@@ -1882,13 +2142,18 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "77",
       "subtopic": "7. LTE a 5G",
       "question": "Řádově maximální rychlost DL u 5G sítě v Gb/s",
-      "type": "input",
-      "accepted": [
-        "Desítky"
-      ],
-      "displayAnswer": "Desítky",
+      "type": "single",
       "hint": "Teoretické maximum 5G pro stahování se uvádí až 20 Gb/s — v jakém řádu Gb/s se tedy pohybujeme?",
-      "explanation": "Teoretická maximální rychlost stahování (DL) v sítích 5G dosahuje až 20 Gb/s (v reálném provozu 1–10 Gb/s), tedy řádově desítek Gb/s."
+      "explanation": "Teoretická maximální rychlost stahování (DL) v sítích 5G dosahuje až 20 Gb/s (v reálném provozu 1–10 Gb/s), tedy řádově desítek Gb/s.",
+      "options": [
+        "Jednotky",
+        "Desítky",
+        "Stovky",
+        "Tisíce"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-78",
@@ -1946,40 +2211,59 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "305",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Jakou přístupovou metodu používá mobilní síť skutečné 4. generace (neuvažujte nesprávně označenou síť 4. generací u operátora T-Mobile):",
-      "type": "selfcheck",
-      "answers": [
-        "OFDMA (DL) / SC-FDMA (UL)"
-      ],
+      "type": "single",
       "hint": "4G (LTE) opustilo kódové dělení z 3G a přešlo na ortogonální frekvenční multiplex — s úspornější variantou pro baterii mobilu na uplinku.",
-      "explanation": "Skutečná 4. generace (LTE) využívá OFDMA pro downlink (vysoká spektrální účinnost) a SC-FDMA pro uplink (nižší poměr špičkového a středního výkonu šetří baterii telefonu). (Poznámka: ve starších testových podkladech bylo chybně uvedeno WCDMA, které patří k 3G/UMTS.)"
+      "explanation": "Skutečná 4. generace (LTE) využívá OFDMA pro downlink (vysoká spektrální účinnost) a SC-FDMA pro uplink (nižší poměr špičkového a středního výkonu šetří baterii telefonu). (Poznámka: ve starších testových podkladech bylo chybně uvedeno WCDMA, které patří k 3G/UMTS.)",
+      "options": [
+        "TDMA / FDMA",
+        "WCDMA",
+        "OFDMA (DL) / SC-FDMA (UL)",
+        "CSMA/CA"
+      ],
+      "correct": [
+        2
+      ]
     },
     {
       "id": "q-306",
       "origNum": "306",
       "subtopic": "Doplňková ze zkoušky",
       "question": "S kterými sítěmi je síť LTE připravena nebo schopna spolupracovat?",
-      "type": "selfcheck",
-      "answers": [
-        "Wi-Fi",
-        "GPRS/EDGE",
-        "UMTS",
-        "WiMax"
-      ],
+      "type": "multi",
       "hint": "LTE bylo od počátku navrženo pro plynulou koexistenci se staršími 2G/3G sítěmi i bezdrátovými sítěmi standardů IEEE 802.11 a 802.16.",
-      "explanation": "Architektura LTE (3GPP) podporuje spolupráci a předávání provozu (interworking/handover) se staršími mobilními sítěmi GPRS/EDGE (2G) a UMTS (3G) i s ne-3GPP bezdrátovými technologiemi Wi-Fi a WiMAX."
+      "explanation": "Architektura LTE (3GPP) podporuje spolupráci a předávání provozu (interworking/handover) se staršími mobilními sítěmi GPRS/EDGE (2G) a UMTS (3G) i s ne-3GPP bezdrátovými technologiemi Wi-Fi a WiMAX.",
+      "options": [
+        "UMTS",
+        "NMT 450",
+        "GPRS/EDGE",
+        "WiMax",
+        "Wi-Fi",
+        "Token Ring"
+      ],
+      "correct": [
+        0,
+        2,
+        3,
+        4
+      ]
     },
     {
       "id": "q-319",
       "origNum": "319",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Na obrázku je struktura sítě: (3 věže na oranžovém podstavci a asi se dívej po Packet switched EPC nahoře)",
-      "type": "input",
-      "accepted": [
+      "type": "single",
+      "hint": "Zkratka EPC (Evolved Packet Core) je klíčový poznávací znak čistě paketového jádra 4. generace.",
+      "explanation": "Jádro sítě označené jako EPC (Evolved Packet Core) je charakteristickou součástí architektury 4G sítě LTE, která na rozdíl od 2G/3G opustila okruhové přepojování a vše přenáší paketově.",
+      "options": [
+        "WiMAX",
+        "UMTS (3G)",
+        "GSM / GPRS",
         "LTE"
       ],
-      "displayAnswer": "LTE",
-      "hint": "Zkratka EPC (Evolved Packet Core) je klíčový poznávací znak čistě paketového jádra 4. generace.",
-      "explanation": "Jádro sítě označené jako EPC (Evolved Packet Core) je charakteristickou součástí architektury 4G sítě LTE, která na rozdíl od 2G/3G opustila okruhové přepojování a vše přenáší paketově."
+      "correct": [
+        3
+      ]
     },
     {
       "id": "q-379",
@@ -2009,13 +2293,18 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "89",
       "subtopic": "10. DNS: adresace a vyrizovani dotazu",
       "question": "Pokud DNS server sám nezná odpověď na DNS dotaz a klientovi posílá odkaz na další DNS server, jedná se o ...",
-      "type": "input",
-      "accepted": [
-        "Iterativní"
-      ],
-      "displayAnswer": "Iterativní",
+      "type": "single",
       "hint": "Server ti jen „ukáže prstem“ na dalšího a práci nechá na tobě — postupuješ krok za krokem (iterace).",
-      "explanation": "Při iterativním dotazu DNS server sám neodpovídá za cizí doménu, ale vrátí tazateli odkaz (referral) na nejbližší známý nadřazený či autoritativní server, kterého se klient musí zeptat sám."
+      "explanation": "Při iterativním dotazu DNS server sám neodpovídá za cizí doménu, ale vrátí tazateli odkaz (referral) na nejbližší známý nadřazený či autoritativní server, kterého se klient musí zeptat sám.",
+      "options": [
+        "Autoritativní",
+        "Iterativní",
+        "Rekurzivní",
+        "Reverzní"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-90",
@@ -2374,13 +2663,18 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "216",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Který příkaz slouží k identifikaci DNS serveru, jež je dotazován Vaším resolverem",
-      "type": "input",
-      "accepted": [
-        "Nslookup"
-      ],
-      "displayAnswer": "Nslookup",
+      "type": "single",
       "hint": "Klasický řádkový nástroj (Name Server Lookup) dostupný ve Windows i v Linuxu.",
-      "explanation": "Příkaz nslookup vypíše výchozí DNS server dotazovaný tvým resolverem a umožňuje ručně testovat přímé i reverzní překlady doménových jmen a IP adres."
+      "explanation": "Příkaz nslookup vypíše výchozí DNS server dotazovaný tvým resolverem a umožňuje ručně testovat přímé i reverzní překlady doménových jmen a IP adres.",
+      "options": [
+        "Netstat",
+        "Tracert",
+        "Nslookup",
+        "Ping"
+      ],
+      "correct": [
+        2
+      ]
     },
     {
       "id": "q-223",
@@ -2405,18 +2699,29 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "227",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Které typy informací obsahuje hlavička (SOA) zónového souboru služby BIND na Linuxu (+)",
-      "type": "selfcheck",
-      "answers": [
-        "sériové číslo",
-        "délku intervalu, po kterém musí být údaj ze zónového souboru odstraněn z cache serverů",
+      "type": "multi",
+      "hint": "Hlavička SOA má přesně 7 údajů: kdo zónu spravuje (server + e-mail), verzi (serial) a čtveřici časovačů (refresh, retry, expiry, minimum).",
+      "explanation": "Záznam SOA obsahuje 7 polí: jméno primárního serveru (mname), e-mail správce (rname), sériové číslo (serial) a časovače refresh (kontrola změn), retry (opakování pokusu), expiry (zrušení zóny při výpadku) a minimum (TTL v cache).",
+      "options": [
+        "seznam všech otevřených TCP portů na serveru",
         "délku intervalu, po kterém zruší sekundární server doménu, pokud se mu nepodařilo spojit s primárním serverem",
-        "délku intervalu, pro opakovaný pokus o kontakt s primárním serverem",
         "délku intervalu, po kterém si má sekundární server zjistit na primárním, jestli nedošlo ke změnám v doméně",
+        "MAC adresu primárního DNS serveru",
         "e-mailovou adresu správce domény",
+        "sériové číslo",
+        "délku intervalu, pro opakovaný pokus o kontakt s primárním serverem",
+        "délku intervalu, po kterém musí být údaj ze zónového souboru odstraněn z cache serverů",
         "jméno primárního serveru pro doménu"
       ],
-      "hint": "Hlavička SOA má přesně 7 údajů: kdo zónu spravuje (server + e-mail), verzi (serial) a čtveřici časovačů (refresh, retry, expiry, minimum).",
-      "explanation": "Záznam SOA obsahuje 7 polí: jméno primárního serveru (mname), e-mail správce (rname), sériové číslo (serial) a časovače refresh (kontrola změn), retry (opakování pokusu), expiry (zrušení zóny při výpadku) a minimum (TTL v cache)."
+      "correct": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
     },
     {
       "id": "q-235",
@@ -2479,12 +2784,18 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "317",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Níže uvedené řádky patří do: (hledej: order bind hosts a order hosts bind)",
-      "type": "selfcheck",
-      "answers": [
+      "type": "single",
+      "hint": "Klíčové slovo `order hosts bind` určuje pořadí, v jakém klientská část DNS hledá překlad (soubor `/etc/host.conf`).",
+      "explanation": "Direktiva `order hosts bind` (či `order bind hosts`) patří do souboru `/etc/host.conf`, který je jedním ze tří konfiguračních souborů klientského resolveru na Linuxu.",
+      "options": [
+        "směrovací tabulky jádra systému",
+        "zónového souboru DNS serveru BIND",
+        "konfiguračního souboru DHCP serveru",
         "konfiguračního souboru resolveru"
       ],
-      "hint": "Klíčové slovo `order hosts bind` určuje pořadí, v jakém klientská část DNS hledá překlad (soubor `/etc/host.conf`).",
-      "explanation": "Direktiva `order hosts bind` (či `order bind hosts`) patří do souboru `/etc/host.conf`, který je jedním ze tří konfiguračních souborů klientského resolveru na Linuxu."
+      "correct": [
+        3
+      ]
     },
     {
       "id": "q-320",
@@ -2646,13 +2957,16 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "108",
       "subtopic": "14. DHCP",
       "question": "DHCP je zpětně kompatibilní s BootP?",
-      "type": "input",
-      "accepted": [
-        "Pravda"
-      ],
-      "displayAnswer": "Pravda",
+      "type": "single",
       "hint": "DHCP v roce 1993 přímo navázalo na starší BootP a rozšířilo ho o dynamické výpůjčky.",
-      "explanation": "DHCP (RFC 1531) vzniklo jako přímý nástupce protokolu BootP, používá stejné UDP porty (67/68) i formát hlavičky a je s ním plně zpětně kompatibilní."
+      "explanation": "DHCP (RFC 1531) vzniklo jako přímý nástupce protokolu BootP, používá stejné UDP porty (67/68) i formát hlavičky a je s ním plně zpětně kompatibilní.",
+      "options": [
+        "Pravda",
+        "Nepravda"
+      ],
+      "correct": [
+        0
+      ]
     },
     {
       "id": "q-109",
@@ -2699,13 +3013,16 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "111",
       "subtopic": "14. DHCP",
       "question": "DHCP server nemůže pracovat pro více LAN",
-      "type": "input",
-      "accepted": [
+      "type": "single",
+      "hint": "Vzpomeň si na DHCP Relay (převod broadcastu na unicast na směrovači) — musí být v každé podsíti vlastní DHCP server?",
+      "explanation": "Jeden DHCP server dokáže obsluhovat více různých LAN najednou — buď běží přímo na směrovači pro více rozhraní, nebo směrovač přeposílá DHCP broadcasty jako unicast na centrální DHCP server (DHCP Relay / ip helper-address).",
+      "options": [
+        "Pravda",
         "Nepravda"
       ],
-      "displayAnswer": "Nepravda",
-      "hint": "Vzpomeň si na DHCP Relay (převod broadcastu na unicast na směrovači) — musí být v každé podsíti vlastní DHCP server?",
-      "explanation": "Jeden DHCP server dokáže obsluhovat více různých LAN najednou — buď běží přímo na směrovači pro více rozhraní, nebo směrovač přeposílá DHCP broadcasty jako unicast na centrální DHCP server (DHCP Relay / ip helper-address)."
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-112",
@@ -2730,27 +3047,38 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "272",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Které parametry musí přidělit DHCP server koncovému zařízení, aby mohlo pracovat ve více LAN pod protokolem TCP/IP bez připojení do internetu, bez využití jmenné služby a časové synchronizace?",
-      "type": "selfcheck",
-      "answers": [
+      "type": "multi",
+      "hint": "Potřebuješ komunikovat mezi více LAN (takže potřebuješ směrovač), ale zadání výslovně škrtá DNS (jmennou službu) i NTP (čas).",
+      "explanation": "Pro komunikaci napříč více LAN bez DNS a NTP stačí trojice základních parametrů TCP/IP: IP adresa, maska sítě (pro rozlišení lokální podsítě) a IP adresa výchozí brány (pro odeslání paketů do jiných LAN).",
+      "options": [
+        "IP adresu DNS serveru",
+        "Název domény",
         "IP adresu",
+        "IP adresu NTP serveru",
         "IP adresu brány",
         "Síťovou masku / submasku"
       ],
-      "hint": "Potřebuješ komunikovat mezi více LAN (takže potřebuješ směrovač), ale zadání výslovně škrtá DNS (jmennou službu) i NTP (čas).",
-      "explanation": "Pro komunikaci napříč více LAN bez DNS a NTP stačí trojice základních parametrů TCP/IP: IP adresa, maska sítě (pro rozlišení lokální podsítě) a IP adresa výchozí brány (pro odeslání paketů do jiných LAN)."
+      "correct": [
+        2,
+        4,
+        5
+      ]
     },
     {
       "id": "q-327",
       "origNum": "327",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Pomocí DHCP systému není možné předat doménové jméno pro LAN:",
-      "type": "input",
-      "accepted": [
+      "type": "single",
+      "hint": "Vzpomeň si na seznam volitelných parametrů DHCP z přednášky — umí předat třeba `fai.utb.cz`?",
+      "explanation": "DHCP běžně předává klientům i název domény pro danou LAN (např. `fai.utb.cz`, DHCP option 15), stejně jako adresy DNS, NTP nebo WINS serverů, takže tvrzení v zadání je nepravdivé.",
+      "options": [
+        "Pravda",
         "Nepravda"
       ],
-      "displayAnswer": "Nepravda",
-      "hint": "Vzpomeň si na seznam volitelných parametrů DHCP z přednášky — umí předat třeba `fai.utb.cz`?",
-      "explanation": "DHCP běžně předává klientům i název domény pro danou LAN (např. `fai.utb.cz`, DHCP option 15), stejně jako adresy DNS, NTP nebo WINS serverů, takže tvrzení v zadání je nepravdivé."
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-328",
@@ -2797,39 +3125,57 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "113",
       "subtopic": "15. Elektronicka posta",
       "question": "Které poštovní protokoly umožňují šifrovaný přenos dat",
-      "type": "selfcheck",
-      "answers": [
-        "SMTP",
-        "POP3",
-        "IMAP4"
-      ],
+      "type": "multi",
       "hint": "Všechny tři hlavní e-mailové protokoly (jeden pro odesílání a dva pro příjem) dnes existují i v zabezpečené šifrované variantě.",
-      "explanation": "Všechny tři standardní poštovní protokoly podporují šifrovaný přenos (TLS/SSL): SMTP (port 465 nebo STARTTLS na portu 25/587), POP3 (port 995) i IMAP4 (port 993)."
+      "explanation": "Všechny tři standardní poštovní protokoly podporují šifrovaný přenos (TLS/SSL): SMTP (port 465 nebo STARTTLS na portu 25/587), POP3 (port 995) i IMAP4 (port 993).",
+      "options": [
+        "TFTP",
+        "Telnet",
+        "SMTP",
+        "IMAP4",
+        "POP3"
+      ],
+      "correct": [
+        2,
+        3,
+        4
+      ]
     },
     {
       "id": "q-114",
       "origNum": "114",
       "subtopic": "15. Elektronicka posta",
       "question": "Které poštovní protokoly jsou určeny k přenosu pošty mezi poštovními servery",
-      "type": "input",
-      "accepted": [
-        "SMTP"
-      ],
-      "displayAnswer": "SMTP",
+      "type": "single",
       "hint": "Simple Mail Transfer Protocol — jediný z trojice, který poštu neposílá jen z klienta, ale přeposílá ji i mezi servery.",
-      "explanation": "K přenosu elektronické pošty mezi poštovními servery (a také k odesílání z klienta na server) slouží protokol SMTP (Simple Mail Transfer Protocol), primárně na portu 25."
+      "explanation": "K přenosu elektronické pošty mezi poštovními servery (a také k odesílání z klienta na server) slouží protokol SMTP (Simple Mail Transfer Protocol), primárně na portu 25.",
+      "options": [
+        "SNMP",
+        "POP3",
+        "SMTP",
+        "IMAP4"
+      ],
+      "correct": [
+        2
+      ]
     },
     {
       "id": "q-115",
       "origNum": "115",
       "subtopic": "15. Elektronicka posta",
       "question": "Za jakých podmínek může fungovat SMTP šifrování",
-      "type": "selfcheck",
-      "answers": [
-        "Musí být šifrované oba konce"
-      ],
+      "type": "single",
       "hint": "Zvláště u STARTTLS na portu 25 nestačí, že šifrování zapne jen odesílatel — co musí podporovat druhá strana?",
-      "explanation": "Šifrovaný přenos přes SMTP (zejména oportunistický STARTTLS na portu 25 mezi servery) funguje pouze tehdy, pokud šifrování podporují a mají povolené oba konce komunikace."
+      "explanation": "Šifrovaný přenos přes SMTP (zejména oportunistický STARTTLS na portu 25 mezi servery) funguje pouze tehdy, pokud šifrování podporují a mají povolené oba konce komunikace.",
+      "options": [
+        "Šifrování SMTP funguje výhradně uvnitř privátní sítě LAN",
+        "Musí být šifrované oba konce",
+        "Stačí, aby měl šifrování zapnuté pouze poštovní klient příjemce",
+        "Stačí, aby šifrování podporoval pouze odesílající server"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-116",
@@ -2873,27 +3219,41 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "218",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Při přeposílání e-mailu mezi poštovními servery, cílový poštovní server přijme mail za těchto podmínek:",
-      "type": "selfcheck",
-      "answers": [
-        "adresát má na cílovém poštovním serveru účet roven jménu v cílové poštovní adrese",
+      "type": "multi",
+      "hint": "Server musí být pro cílovou doménu určený, adresát (nebo rozesílací seznam) musí existovat a schránka nesmí být plná.",
+      "explanation": "Cílový SMTP server přijme zprávu jen tehdy, když obsluhuje danou doménu, příjemce má na serveru odpovídající účet (nebo je veden v rozesílacím seznamu) a jeho schránka nemá překročenou kvótu (není plná).",
+      "options": [
         "cílový poštovní server pracuje pro doménu v cílové mailové adrese",
         "cílová poštovní adresa je vedena v rozesílacím seznamu na cílovém poštovním serveru",
-        "adresát nemá plný účet na cílovém poštovním serveru"
+        "adresát nemá plný účet na cílovém poštovním serveru",
+        "odesílatel je připojen ze stejné lokální sítě (LAN) jako cílový server",
+        "zpráva neobsahuje žádnou binární přílohu",
+        "adresát má na cílovém poštovním serveru účet roven jménu v cílové poštovní adrese"
       ],
-      "hint": "Server musí být pro cílovou doménu určený, adresát (nebo rozesílací seznam) musí existovat a schránka nesmí být plná.",
-      "explanation": "Cílový SMTP server přijme zprávu jen tehdy, když obsluhuje danou doménu, příjemce má na serveru odpovídající účet (nebo je veden v rozesílacím seznamu) a jeho schránka nemá překročenou kvótu (není plná)."
+      "correct": [
+        0,
+        1,
+        2,
+        5
+      ]
     },
     {
       "id": "q-220",
       "origNum": "220",
       "subtopic": "Doplňková ze zkoušky",
       "question": "K čemu slouží IMAP4",
-      "type": "selfcheck",
-      "answers": [
+      "type": "single",
+      "hint": "Internet Message Access Protocol patří do stejné rodiny aplikací jako POP3 a SMTP.",
+      "explanation": "IMAP4 (Internet Message Access Protocol verze 4) je aplikační protokol sloužící k přenosu a přístupu k elektronické poště ze schránky na poštovním serveru.",
+      "options": [
+        "K překladu doménových jmen na IP adresy",
+        "K automatickému přidělování IP adres stanicím",
+        "K monitorování a správě síťových prvků",
         "K přenosu elektronické pošty"
       ],
-      "hint": "Internet Message Access Protocol patří do stejné rodiny aplikací jako POP3 a SMTP.",
-      "explanation": "IMAP4 (Internet Message Access Protocol verze 4) je aplikační protokol sloužící k přenosu a přístupu k elektronické poště ze schránky na poštovním serveru."
+      "correct": [
+        3
+      ]
     },
     {
       "id": "q-234",
@@ -3064,15 +3424,23 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "124",
       "subtopic": "16. NAT a PAT",
       "question": "NAT můžeme charakterizovat následujícími vlastnostmi: (+)",
-      "type": "selfcheck",
-      "answers": [
-        "poskytuje zabezpečení",
-        "šetří veřejné IP adresy",
-        "NAT je součástí proxyserverů",
-        "používá se na rozhraní mezi privátní sítí a veřejným internetem"
-      ],
+      "type": "multi",
       "hint": "Vzpomeň si na čtyři základní odrážky ze slidu o NATu: kde leží, co šetří, jak skryje vnitřní síť a čeho bývá součástí.",
-      "explanation": "NAT pracuje na rozhraní mezi privátní sítí (RFC 1918) a veřejným internetem, šetří veřejné IP adresy, zvyšuje zabezpečení skrytím vnitřní adresace a bývá součástí proxy serverů, routerů či AP."
+      "explanation": "NAT pracuje na rozhraní mezi privátní sítí (RFC 1918) a veřejným internetem, šetří veřejné IP adresy, zvyšuje zabezpečení skrytím vnitřní adresace a bývá součástí proxy serverů, routerů či AP.",
+      "options": [
+        "poskytuje zabezpečení",
+        "NAT je součástí proxyserverů",
+        "šetří veřejné IP adresy",
+        "používá se na rozhraní mezi privátní sítí a veřejným internetem",
+        "pracuje výhradně na fyzické vrstvě modelu OSI",
+        "zvyšuje celkový počet veřejných IPv4 adres ve světě"
+      ],
+      "correct": [
+        0,
+        1,
+        2,
+        3
+      ]
     },
     {
       "id": "q-125",
@@ -3128,40 +3496,62 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "237",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Dynamický NAT 1:1 můžeme popsat takto",
-      "type": "selfcheck",
-      "answers": [
-        "Privátní adresy jsou dynamicky přiřazovány k vnějším adresám + Může šetřit veřejné adresy",
-        "Čísla portů se nemění",
-        "Privátní adresy nemohou být přístupné z vnější sítě"
-      ],
+      "type": "multi",
       "hint": "Představ si bazén veřejných IP adres, ze kterého si privátní stanice půjčují vždy celou jednu adresu jen po dobu komunikace.",
-      "explanation": "Dynamický NAT 1:1 přiřazuje privátním zařízením volné veřejné IP adresy ze sdíleného fondu, takže šetří veřejné adresy oproti statickému 1:1 a přitom nepotřebuje přepisovat porty. Protože mapování vzniká až při odchozím spojení, privátní stanice nejsou zvenčí přímo dostupné."
+      "explanation": "Dynamický NAT 1:1 přiřazuje privátním zařízením volné veřejné IP adresy ze sdíleného fondu, takže šetří veřejné adresy oproti statickému 1:1 a přitom nepotřebuje přepisovat porty. Protože mapování vzniká až při odchozím spojení, privátní stanice nejsou zvenčí přímo dostupné.",
+      "options": [
+        "Privátní adresy jsou dynamicky přiřazovány k vnějším adresám",
+        "Každá privátní adresa má trvale pevně přidělenou stejnou veřejnou IP adresu",
+        "Přepisuje zdrojové porty TCP/UDP pro sdílení jediné veřejné IP adresy",
+        "Privátní adresy nemohou být přístupné z vnější sítě",
+        "Může šetřit veřejné adresy",
+        "Čísla portů se nemění"
+      ],
+      "correct": [
+        0,
+        3,
+        4,
+        5
+      ]
     },
     {
       "id": "q-242",
       "origNum": "242",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Je NAT 1:N řešením v nedostatku IP veřejných adres ve verzi 4",
-      "type": "input",
-      "accepted": [
-        "Dočasným"
-      ],
-      "displayAnswer": "Dočasným",
+      "type": "single",
       "hint": "Zamysli se, jestli překlad adres opravdu rozšiřuje adresní prostor IPv4, nebo jen kupuje čas před přechodem na IPv6.",
-      "explanation": "NAT 1:N (PAT) sice výrazně zpomalil vyčerpání veřejných IPv4 adres, ale neodstraňuje samotný limit 32bitového adresního prostoru a komplikuje end-to-end komunikaci. Trvalým řešením nedostatku adres je až přechod na IPv6."
+      "explanation": "NAT 1:N (PAT) sice výrazně zpomalil vyčerpání veřejných IPv4 adres, ale neodstraňuje samotný limit 32bitového adresního prostoru a komplikuje end-to-end komunikaci. Trvalým řešením nedostatku adres je až přechod na IPv6.",
+      "options": [
+        "Dočasným",
+        "Nefunkčním",
+        "Jediným možným",
+        "Trvalým"
+      ],
+      "correct": [
+        0
+      ]
     },
     {
       "id": "q-267",
       "origNum": "267",
       "subtopic": "Doplňková ze zkoušky",
       "question": "V kterých zařízeních můžete najít NAT nebo PAT",
-      "type": "selfcheck",
-      "answers": [
-        "Proxy serveru",
-        "Bezdrátovém AP + Směrovači"
-      ],
+      "type": "multi",
       "hint": "Přemýšlej, která síťová zařízení typicky sedí na hranici mezi privátní LAN a vnějším internetem.",
-      "explanation": "Překlad adres (NAT/PAT) se nasazuje na rozhraní privátní a veřejné sítě, proto je běžnou součástí směrovačů (routerů), bezdrátových AP/routerů i proxy serverů."
+      "explanation": "Překlad adres (NAT/PAT) se nasazuje na rozhraní privátní a veřejné sítě, proto je běžnou součástí směrovačů (routerů), bezdrátových AP/routerů i proxy serverů.",
+      "options": [
+        "Proxy serveru",
+        "Bezdrátovém AP",
+        "Směrovači",
+        "Rozbočovači (hubu)",
+        "Opakovači (repeateru)"
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ]
     }
   ],
   "vlan": [
@@ -3170,94 +3560,132 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "127",
       "subtopic": "17. VLAN",
       "question": "Pokud budu chtít směřovat data mezi dvěmi VLAN na jednom přepínači, musím použít:",
-      "type": "selfcheck",
-      "answers": [
-        "L2 přepínač napojený trunkem na směrovač",
+      "type": "multi",
+      "hint": "Vzpomeň si, jaká síťová vrstva je potřeba k přeposílání paketů mezi dvěma oddělenými podsítěmi.",
+      "explanation": "Každá VLAN tvoří samostatnou logickou síť (broadcastovou doménu), takže komunikace mezi nimi vyžaduje směrování na 3. vrstvě OSI. To zajistí buď samotný L3 přepínač, nebo L2 přepínač připojený k routeru či L3 switchi přes trunk (případně pro každou VLAN zvlášť netagovanou linkou).",
+      "options": [
+        "L2 přepínač napojený pomocí dvou netrankovaných linek na směrovač",
         "L3 přepínač",
         "L2 přepínač napojený trunkem na L3 přepínač",
-        "L2 přepínač napojený pomocí dvou netrankovaných linek na směrovač"
+        "L2 přepínač napojený trunkem na směrovač",
+        "samotný L2 přepínač bez směrovače",
+        "rozbočovač (hub) připojený mezi dva porty přepínače"
       ],
-      "hint": "Vzpomeň si, jaká síťová vrstva je potřeba k přeposílání paketů mezi dvěma oddělenými podsítěmi.",
-      "explanation": "Každá VLAN tvoří samostatnou logickou síť (broadcastovou doménu), takže komunikace mezi nimi vyžaduje směrování na 3. vrstvě OSI. To zajistí buď samotný L3 přepínač, nebo L2 přepínač připojený k routeru či L3 switchi přes trunk (případně pro každou VLAN zvlášť netagovanou linkou)."
+      "correct": [
+        0,
+        1,
+        2,
+        3
+      ]
     },
     {
       "id": "q-128",
       "origNum": "128",
       "subtopic": "17. VLAN",
       "question": "K čemu slouží VLAN",
-      "type": "selfcheck",
-      "answers": [
+      "type": "single",
+      "hint": "Přemýšlej, jak můžeš oddělit oddělení firmy na stejném switchi bez tahání nových kabelů.",
+      "explanation": "Virtuální LAN (VLAN) umožňuje vytvářet oddělené logické sítě nad jednou fyzickou infrastrukturou přepínačů. Díky tomu lze seskupovat uživatele podle oddělení či služeb bez ohledu na to, kde fyzicky sedí.",
+      "options": [
+        "K prodloužení maximální délky metalického kabelu nad 100 m",
+        "K překladu privátních IP adres na veřejné IP adresy",
+        "K šifrování bezdrátového přenosu v sítích Wi-Fi",
         "K logickému rozdělení sítě nezávisle na fyzickém uspořádání sítě"
       ],
-      "hint": "Přemýšlej, jak můžeš oddělit oddělení firmy na stejném switchi bez tahání nových kabelů.",
-      "explanation": "Virtuální LAN (VLAN) umožňuje vytvářet oddělené logické sítě nad jednou fyzickou infrastrukturou přepínačů. Díky tomu lze seskupovat uživatele podle oddělení či služeb bez ohledu na to, kde fyzicky sedí."
+      "correct": [
+        3
+      ]
     },
     {
       "id": "q-129",
       "origNum": "129",
       "subtopic": "17. VLAN",
       "question": "Informace o VLAN se přenáší pomocí",
-      "type": "input",
-      "accepted": [
-        "Tagu"
-      ],
-      "displayAnswer": "Tagu",
+      "type": "single",
       "hint": "Když rámec cestuje po trunku, musí mít v hlavičce podle 802.1Q přilepenou 4bajtovou „jmenovku“.",
-      "explanation": "Standard IEEE 802.1Q vkládá do ethernetového rámce za zdrojovou MAC adresu 4bajtový tag obsahující 12bitový identifikátor VLAN (VID). Přepínače díky němu na trunkových portech poznají, do které VLAN rámec patří."
+      "explanation": "Standard IEEE 802.1Q vkládá do ethernetového rámce za zdrojovou MAC adresu 4bajtový tag obsahující 12bitový identifikátor VLAN (VID). Přepínače díky němu na trunkových portech poznají, do které VLAN rámec patří.",
+      "options": [
+        "Tagu",
+        "Checksummu",
+        "TTL pole",
+        "ARP hlavičky"
+      ],
+      "correct": [
+        0
+      ]
     },
     {
       "id": "q-130",
       "origNum": "130",
       "subtopic": "17. VLAN",
       "question": "Na přepínači L2 mohu směrovat data mezi VLAN:",
-      "type": "input",
-      "accepted": [
+      "type": "single",
+      "hint": "Zamysli se, na které vrstvě modelu OSI pracuje čistě L2 switch a jestli umí číst IP adresy.",
+      "explanation": "L2 přepínač pracuje jen na linkové vrstvě s MAC adresami a drží provoz striktně uvnitř každé VLAN. Ke směrování mezi různými VLAN je nutná 3. vrstva (router nebo L3 přepínač).",
+      "options": [
+        "Pravda",
         "Nepravda"
       ],
-      "displayAnswer": "Nepravda",
-      "hint": "Zamysli se, na které vrstvě modelu OSI pracuje čistě L2 switch a jestli umí číst IP adresy.",
-      "explanation": "L2 přepínač pracuje jen na linkové vrstvě s MAC adresami a drží provoz striktně uvnitř každé VLAN. Ke směrování mezi různými VLAN je nutná 3. vrstva (router nebo L3 přepínač)."
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-131",
       "origNum": "131",
       "subtopic": "17. VLAN",
       "question": "Zavedením VLAN se",
-      "type": "input",
-      "accepted": [
-        "Sníží počet broadcastů"
-      ],
-      "displayAnswer": "Sníží počet broadcastů",
+      "type": "single",
       "hint": "Představ si, co se stane s rozsahem jedné velké společné domény, když ji rozsekáš na menší izolované celky.",
-      "explanation": "Každá VLAN tvoří vlastní izolovanou broadcastovou doménu, takže všesměrové rámce (např. ARP) se šíří jen uvnitř dané VLAN. Tím se v síti výrazně sníží celkový objem broadcastového provozu."
+      "explanation": "Každá VLAN tvoří vlastní izolovanou broadcastovou doménu, takže všesměrové rámce (např. ARP) se šíří jen uvnitř dané VLAN. Tím se v síti výrazně sníží celkový objem broadcastového provozu.",
+      "options": [
+        "Zvýší počet broadcastů",
+        "Sníží počet broadcastů",
+        "Zdvojnásobí maximální velikost MTU rámce",
+        "Zruší potřeba směrování mezi podsítěmi"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-132",
       "origNum": "132",
       "subtopic": "17. VLAN",
       "question": "Na přepínači L3 mohu data směřovat mezi VLAN",
-      "type": "input",
-      "accepted": [
-        "Pravda"
-      ],
-      "displayAnswer": "Pravda",
+      "type": "single",
       "hint": "Podívej se na číslo vrstvy v názvu přepínače — co všechno na této vrstvě zařízení zvládá?",
-      "explanation": "L3 přepínač kombinuje funkce přepínače a směrovače, takže umí pracovat s IP adresami a směrovacími tabulkami. Díky tomu dokáže přímo směrovat provoz mezi jednotlivými VLAN bez externího routeru."
+      "explanation": "L3 přepínač kombinuje funkce přepínače a směrovače, takže umí pracovat s IP adresami a směrovacími tabulkami. Díky tomu dokáže přímo směrovat provoz mezi jednotlivými VLAN bez externího routeru.",
+      "options": [
+        "Pravda",
+        "Nepravda"
+      ],
+      "correct": [
+        0
+      ]
     },
     {
       "id": "q-263",
       "origNum": "263",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Podle jakých kritérií zařazujeme komunikaci do VLAN",
-      "type": "selfcheck",
-      "answers": [
-        "Podle portu na přepínači",
-        "Podle zdrojové MAC adresy",
-        "Podle protokolu (3. vrstva OSI), TCP/IP, IPX/SPX, AppleTalk, ...",
-        "Podle autentizace – uživatel se ověří pomocí protokolu IEEE 802.1x (RADIUS server) a přiřadí do VLANy"
-      ],
+      "type": "multi",
       "hint": "Vzpomeň si na čtyři způsoby, jak může switch rozhodnout, do které virtuální sítě zařízení zařadí — od pevného portu až po ověření uživatele.",
-      "explanation": "Zařazení do VLAN může být statické podle fyzického portu přepínače, nebo dynamické podle zdrojové MAC adresy, protokolu 3. vrstvy (IP, IPX…) či na základě ověření uživatele přes IEEE 802.1X a RADIUS server."
+      "explanation": "Zařazení do VLAN může být statické podle fyzického portu přepínače, nebo dynamické podle zdrojové MAC adresy, protokolu 3. vrstvy (IP, IPX…) či na základě ověření uživatele přes IEEE 802.1X a RADIUS server.",
+      "options": [
+        "Podle portu na přepínači",
+        "Podle protokolu (3. vrstva OSI), TCP/IP, IPX/SPX, AppleTalk, ...",
+        "Podle zdrojové MAC adresy",
+        "Podle autentizace – uživatel se ověří pomocí protokolu IEEE 802.1x (RADIUS server) a přiřadí do VLANy",
+        "Podle vytížení procesoru koncové stanice",
+        "Podle typu použitého metalického kabelu (UTP/STP)"
+      ],
+      "correct": [
+        0,
+        1,
+        2,
+        3
+      ]
     },
     {
       "id": "q-325",
@@ -3346,63 +3774,94 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "135",
       "subtopic": "18. VPN",
       "question": "Jaké protokoly se používají u VPN na 3. vrstvě 5-ti vrstvého modelu TCP/IP:",
-      "type": "input",
-      "accepted": [
-        "IPoverIP, IPsec, GRE"
-      ],
-      "displayAnswer": "IPoverIP, IPsec, GRE",
+      "type": "multi",
       "hint": "Hledej trojici protokolů z přednášky, která zapouzdřuje nebo šifruje přímo IP pakety (jeden vymyslelo Cisco).",
-      "explanation": "Na 3. (internetové) vrstvě modelu TCP/IP pracují VPN protokoly IPoverIP (prosté zapouzdření IP do IP), GRE (Generic Routing Encapsulation od Cisca) a IPsec, který navíc přidává kryptografické šifrování a autentizaci paketů."
+      "explanation": "Na 3. (internetové) vrstvě modelu TCP/IP pracují VPN protokoly IPoverIP (prosté zapouzdření IP do IP), GRE (Generic Routing Encapsulation od Cisca) a IPsec, který navíc přidává kryptografické šifrování a autentizaci paketů.",
+      "options": [
+        "GRE",
+        "PPTP",
+        "L2TP",
+        "SSL/TLS",
+        "IPsec",
+        "IPoverIP"
+      ],
+      "correct": [
+        0,
+        4,
+        5
+      ]
     },
     {
       "id": "q-136",
       "origNum": "136",
       "subtopic": "18. VPN",
       "question": "VPN slouží",
-      "type": "selfcheck",
-      "answers": [
-        "K vzájemnému propojení počítačů nebo celých sítí pomocí veřejné sítě"
-      ],
+      "type": "single",
       "hint": "Rozlož si zkratku Virtual Private Network — jakou síť využívá jako přenosové médium pro soukromé spojení?",
-      "explanation": "VPN umožňuje bezpečně propojit jednotlivé počítače nebo celé firemní sítě prostřednictvím veřejné nedůvěryhodné sítě (typicky Internetu). Připojené uzly pak komunikují, jako by byly v jediné uzavřené privátní síti."
+      "explanation": "VPN umožňuje bezpečně propojit jednotlivé počítače nebo celé firemní sítě prostřednictvím veřejné nedůvěryhodné sítě (typicky Internetu). Připojené uzly pak komunikují, jako by byly v jediné uzavřené privátní síti.",
+      "options": [
+        "K urychlení překladu doménových jmen pomocí lokální cache",
+        "K logickému rozdělení jednoho přepínače do více broadcastových domén",
+        "K vzájemnému propojení počítačů nebo celých sítí pomocí veřejné sítě",
+        "K přidělování dynamických IP adres v lokální síti"
+      ],
+      "correct": [
+        2
+      ]
     },
     {
       "id": "q-137",
       "origNum": "137",
       "subtopic": "18. VPN",
       "question": "Když používáme VPN k posílání citlivých firemních dat, tak šifrování",
-      "type": "input",
-      "accepted": [
+      "type": "single",
+      "hint": "Zvaž, jestli samotný tunel přes veřejný Internet chrání citlivá data před odposlechem, nebo je potřeba přidat kryptografii.",
+      "explanation": "Samotný síťový tunel (např. čistý GRE) data jen zapouzdřuje a před odposlechem ve veřejné síti je nechrání. Při přenosu citlivých firemních dat by proto mělo být šifrování vždy zapnuté.",
+      "options": [
+        "Nesmí být zapnuté kvůli latenci",
+        "Lze použít pouze v lokální síti LAN",
+        "Není potřeba, protože tunel data automaticky chrání před odposlechem",
         "By mělo být"
       ],
-      "displayAnswer": "By mělo být",
-      "hint": "Zvaž, jestli samotný tunel přes veřejný Internet chrání citlivá data před odposlechem, nebo je potřeba přidat kryptografii.",
-      "explanation": "Samotný síťový tunel (např. čistý GRE) data jen zapouzdřuje a před odposlechem ve veřejné síti je nechrání. Při přenosu citlivých firemních dat by proto mělo být šifrování vždy zapnuté."
+      "correct": [
+        3
+      ]
     },
     {
       "id": "q-138",
       "origNum": "138",
       "subtopic": "18. VPN",
       "question": "VPN vytvářím prostřednictvím technologie",
-      "type": "input",
-      "accepted": [
-        "Síťový tunel"
-      ],
-      "displayAnswer": "Síťový tunel",
+      "type": "single",
       "hint": "Představ si virtuální „trubku“ vedoucí skrz veřejný Internet, uvnitř které prochází tvá privátní data.",
-      "explanation": "VPN funguje na principu síťového tunelu — nad běžným síťovým spojením vytvoří virtuální linku zapouzdřením původních paketů do vnějších paketů, čímž izoluje soukromý provoz od okolní veřejné sítě."
+      "explanation": "VPN funguje na principu síťového tunelu — nad běžným síťovým spojením vytvoří virtuální linku zapouzdřením původních paketů do vnějších paketů, čímž izoluje soukromý provoz od okolní veřejné sítě.",
+      "options": [
+        "Síťový tunel",
+        "Překlad adres (NAT)",
+        "Všesměrové vysílání (broadcast)",
+        "Kódový multiplex (CDM)"
+      ],
+      "correct": [
+        0
+      ]
     },
     {
       "id": "q-219",
       "origNum": "219",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Pokud spojím pomocí VPN dvě sítě v odlehlých pobočkách firmy, budu mít v obojích sítích pocit",
-      "type": "selfcheck",
-      "answers": [
-        "Ze pracuji v jedné síti u všech síťových služeb"
-      ],
+      "type": "single",
       "hint": "Přemýšlej o cíli VPN: má uživatel v pobočce poznat, že komunikuje přes veřejný Internet, nebo má mít komfort místní sítě?",
-      "explanation": "Správně nakonfigurovaná site-to-site VPN transparentně propojí obě pobočky tak, že uživatelé přistupují ke sdíleným diskům, tiskárnám i interním serverům stejně, jako by pracovali v jedné společné lokální síti."
+      "explanation": "Správně nakonfigurovaná site-to-site VPN transparentně propojí obě pobočky tak, že uživatelé přistupují ke sdíleným diskům, tiskárnám i interním serverům stejně, jako by pracovali v jedné společné lokální síti.",
+      "options": [
+        "Že přístup k tiskárnám a sdíleným diskům druhé pobočky není možný",
+        "Ze pracuji v jedné síti u všech síťových služeb",
+        "Že musím pro každou aplikaci ručně měnit IP adresu počítače",
+        "Že mohu používat pouze webový prohlížeč (HTTP/HTTPS)"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-316",
@@ -3461,12 +3920,19 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "139",
       "subtopic": "19. Firewally",
       "question": "Firewally dělíme na",
-      "type": "selfcheck",
-      "answers": [
-        "Hardwarové + Softwarové"
-      ],
+      "type": "multi",
       "hint": "Podívej se na základní rozdělení podle toho, jestli firewall běží jako samostatná krabička v racku, nebo jako program v operačním systému.",
-      "explanation": "Z hlediska realizace se firewally dělí na hardwarové (jednoúčelová síťová zařízení na okraji sítě) a softwarové (programy běžící přímo na operačním systému koncové stanice nebo serveru)."
+      "explanation": "Z hlediska realizace se firewally dělí na hardwarové (jednoúčelová síťová zařízení na okraji sítě) a softwarové (programy běžící přímo na operačním systému koncové stanice nebo serveru).",
+      "options": [
+        "Hardwarové",
+        "Softwarové",
+        "Analogové",
+        "Pasivní (kabelové)"
+      ],
+      "correct": [
+        0,
+        1
+      ]
     },
     {
       "id": "q-140",
@@ -3657,52 +4123,72 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "149",
       "subtopic": "20. UPS",
       "question": "Obvod boost slouží ke korekci",
-      "type": "input",
-      "accepted": [
+      "type": "single",
+      "hint": "Anglické slovo „boost“ znamená zesílit nebo zvednout — kdy potřebuješ síťové napětí zvednout nahoru?",
+      "explanation": "Obvod boost v systému AVR zvyšuje příliš nízké vstupní napětí zpět na jmenovitou hodnotu, takže koriguje podpětí bez nutnosti vybíjet akumulátor.",
+      "options": [
+        "Krátkodobého výpadku (blackoutu)",
+        "Frekvenčního rušení",
+        "Přepětí",
         "Podpětí"
       ],
-      "displayAnswer": "Podpětí",
-      "hint": "Anglické slovo „boost“ znamená zesílit nebo zvednout — kdy potřebuješ síťové napětí zvednout nahoru?",
-      "explanation": "Obvod boost v systému AVR zvyšuje příliš nízké vstupní napětí zpět na jmenovitou hodnotu, takže koriguje podpětí bez nutnosti vybíjet akumulátor."
+      "correct": [
+        3
+      ]
     },
     {
       "id": "q-150",
       "origNum": "150",
       "subtopic": "20. UPS",
       "question": "Obvod buck u UPS slouží ke korekci",
-      "type": "input",
-      "accepted": [
+      "type": "single",
+      "hint": "Anglické „buck“ (případně buck converter) snižuje napětí dolů — jakou poruchu v síti tím napravuje?",
+      "explanation": "Obvod buck v systému AVR snižuje příliš vysoké vstupní napětí na bezpečnou úroveň, čímž koriguje přepětí v napájecí síti.",
+      "options": [
+        "Zkratu na baterii",
+        "Podpětí",
+        "Harmonického zkreslení",
         "Přepětí"
       ],
-      "displayAnswer": "Přepětí",
-      "hint": "Anglické „buck“ (případně buck converter) snižuje napětí dolů — jakou poruchu v síti tím napravuje?",
-      "explanation": "Obvod buck v systému AVR snižuje příliš vysoké vstupní napětí na bezpečnou úroveň, čímž koriguje přepětí v napájecí síti."
+      "correct": [
+        3
+      ]
     },
     {
       "id": "q-151",
       "origNum": "151",
       "subtopic": "20. UPS",
       "question": "Pokud se u UPS aktivuje bypass, znamená to",
-      "type": "input",
-      "accepted": [
+      "type": "single",
+      "hint": "Bypass znamená „obchvat“ — proč by UPS najednou přepojila zátěž přímo na síť kolem svého měniče?",
+      "explanation": "Bypass přemostí vnitřní elektroniku (střídač) UPS a připojí zátěž přímo na rozvodnou síť, aby ochránil měnič před poškozením při přetížení UPS (případně při poruše měniče).",
+      "options": [
+        "Automatické zvýšení napětí pomocí obvodu boost",
+        "Úplné vybití akumulátoru při výpadku sítě",
+        "Normální režim napájení z baterie",
         "Přetížení UPS"
       ],
-      "displayAnswer": "Přetížení UPS",
-      "hint": "Bypass znamená „obchvat“ — proč by UPS najednou přepojila zátěž přímo na síť kolem svého měniče?",
-      "explanation": "Bypass přemostí vnitřní elektroniku (střídač) UPS a připojí zátěž přímo na rozvodnou síť, aby ochránil měnič před poškozením při přetížení UPS (případně při poruše měniče)."
+      "correct": [
+        3
+      ]
     },
     {
       "id": "q-152",
       "origNum": "152",
       "subtopic": "21. Zakladni prikazy pro overeni sitovych funkci",
       "question": "Který příkaz slouží k ověření aktivity vzdáleného síťového rozhraní",
-      "type": "input",
-      "accepted": [
-        "Ping"
-      ],
-      "displayAnswer": "Ping",
+      "type": "single",
       "hint": "Nejznámější diagnostický příkaz, který pošle ICMP Echo Request a čeká na ozvěnu jako sonar.",
-      "explanation": "Příkaz ping odesílá pakety ICMP Echo Request na cílovou adresu a měří čas odpovědi, čímž ověřuje dostupnost a aktivitu vzdáleného (i lokálního) síťového rozhraní."
+      "explanation": "Příkaz ping odesílá pakety ICMP Echo Request na cílovou adresu a měří čas odpovědi, čímž ověřuje dostupnost a aktivitu vzdáleného (i lokálního) síťového rozhraní.",
+      "options": [
+        "Nslookup",
+        "Route",
+        "Ping",
+        "Ipconfig"
+      ],
+      "correct": [
+        2
+      ]
     },
     {
       "id": "q-153",
@@ -3727,26 +4213,36 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "154",
       "subtopic": "21. Zakladni prikazy pro overeni sitovych funkci",
       "question": "Který příkaz slouží k výpisu konfigurace síťových rozhraní",
-      "type": "input",
-      "accepted": [
-        "Ipconfig"
-      ],
-      "displayAnswer": "Ipconfig",
+      "type": "single",
       "hint": "Ve Windows ti tenhle příkaz okamžitě vypíše IP adresu, masku, bránu i DNS server tvé síťovky.",
-      "explanation": "Příkaz ipconfig (ve Windows; v Linuxu obdoba ifconfig/ip) zobrazuje aktuální IP konfiguraci lokálních síťových rozhraní, včetně adres, masek, výchozí brány a případně i DNS cache."
+      "explanation": "Příkaz ipconfig (ve Windows; v Linuxu obdoba ifconfig/ip) zobrazuje aktuální IP konfiguraci lokálních síťových rozhraní, včetně adres, masek, výchozí brány a případně i DNS cache.",
+      "options": [
+        "Tracert",
+        "Nslookup",
+        "Ipconfig",
+        "Ping"
+      ],
+      "correct": [
+        2
+      ]
     },
     {
       "id": "q-155",
       "origNum": "155",
       "subtopic": "21. Zakladni prikazy pro overeni sitovych funkci",
       "question": "Který příkaz slouží k výpisu routerů, přes které jdou data k cílovému počítači",
-      "type": "input",
-      "accepted": [
-        "Traceroute/tracert"
-      ],
-      "displayAnswer": "Traceroute/tracert",
+      "type": "single",
       "hint": "Hledej příkaz, který postupně zvyšuje TTL, aby „vystopoval trasu“ (trace route) po jednotlivých skocích.",
-      "explanation": "Příkaz traceroute (v Linuxu) / tracert (ve Windows) postupně odesílá pakety se zvyšující se hodnotou TTL (1, 2, 3…), takže každý router po cestě vrátí ICMP Time Exceeded a odhalí svou IP adresu."
+      "explanation": "Příkaz traceroute (v Linuxu) / tracert (ve Windows) postupně odesílá pakety se zvyšující se hodnotou TTL (1, 2, 3…), takže každý router po cestě vrátí ICMP Time Exceeded a odhalí svou IP adresu.",
+      "options": [
+        "Nslookup",
+        "Ipconfig",
+        "Traceroute/tracert",
+        "Netstat"
+      ],
+      "correct": [
+        2
+      ]
     },
     {
       "id": "q-214",
@@ -3774,25 +4270,36 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "243",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Kolik transformátorů má UPS se systémem AVR",
-      "type": "input",
-      "accepted": [
-        "1"
-      ],
-      "displayAnswer": "1",
+      "type": "single",
       "hint": "Korekci podpětí (boost) i přepětí (buck) zvládá společný autotransformátor s odbočkami — kolik kusů tedy stačí?",
-      "explanation": "UPS se systémem AVR (Automatic Voltage Regulator) používá pouze 1 (auto)transformátor s přepínatelnými odbočkami, který dokáže napětí podle potřeby jak zvyšovat (boost), tak snižovat (buck)."
+      "explanation": "UPS se systémem AVR (Automatic Voltage Regulator) používá pouze 1 (auto)transformátor s přepínatelnými odbočkami, který dokáže napětí podle potřeby jak zvyšovat (boost), tak snižovat (buck).",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-273",
       "origNum": "273",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Složení olověného akumulátoru",
-      "type": "selfcheck",
-      "answers": [
-        "Pb – PbO2 (akumulátor typu VRLA – Valve Regulated Lead Acid)"
-      ],
+      "type": "single",
       "hint": "Vzpomeň si na chemickou značku olova a jeho oxidu na elektrodách a na zkratku bezúdržbové ventilem řízené baterie ze slidu 130.",
-      "explanation": "V UPS se používají bezúdržbové olověné akumulátory typu VRLA (Valve Regulated Lead Acid — AGM nebo gelové) s elektrodami Pb a PbO2, které mají řízený ventil a minimalizují vývin plynů."
+      "explanation": "V UPS se používají bezúdržbové olověné akumulátory typu VRLA (Valve Regulated Lead Acid — AGM nebo gelové) s elektrodami Pb a PbO2, které mají řízený ventil a minimalizují vývin plynů.",
+      "options": [
+        "Ni – Cd (nikl-kadmiový akumulátor)",
+        "Li – FePO4 (lithium-železo-fosfátový akumulátor)",
+        "Pb – PbO2 (akumulátor typu VRLA – Valve Regulated Lead Acid)",
+        "Zn – MnO2 (zinko-manganový primární článek)"
+      ],
+      "correct": [
+        2
+      ]
     },
     {
       "id": "q-323",
@@ -3861,15 +4368,23 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "157",
       "subtopic": "22-32. Smerovani",
       "question": "K čemu se využívá statické směrování: (+)",
-      "type": "selfcheck",
-      "answers": [
+      "type": "multi",
+      "hint": "Přemýšlej, kdy nechceš, aby se router spoléhal na automatické protokoly — třeba u výchozí brány, tajných sítí nebo speciálních pravidel.",
+      "explanation": "Statické směrování se v praxi nasazuje cíleně: pro nastavení implicitní cesty (default route), pro směry schválně neinzerované (např. u firewallů), pro speciální směrovací politiky a jako ochrana proti falešným či chybným směrovacím informacím.",
+      "options": [
         "jako obrana proti nekorektním směrovacím informacím",
+        "pro automatické zjišťování výpadků vzdálených linek v reálném čase",
         "pro zavedení směrů, které nejsou inzerovány",
         "pro definování tzv. implicitních cest",
+        "pro periodickou výměnu link-state databází mezi routery",
         "pro implementaci speciálních směrovacích politik"
       ],
-      "hint": "Přemýšlej, kdy nechceš, aby se router spoléhal na automatické protokoly — třeba u výchozí brány, tajných sítí nebo speciálních pravidel.",
-      "explanation": "Statické směrování se v praxi nasazuje cíleně: pro nastavení implicitní cesty (default route), pro směry schválně neinzerované (např. u firewallů), pro speciální směrovací politiky a jako ochrana proti falešným či chybným směrovacím informacím."
+      "correct": [
+        0,
+        2,
+        3,
+        5
+      ]
     },
     {
       "id": "q-158",
@@ -3894,15 +4409,23 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "159",
       "subtopic": "22-32. Smerovani",
       "question": "Směrovací tabulka routeru může obsahovat:",
-      "type": "selfcheck",
-      "answers": [
+      "type": "multi",
+      "hint": "Vybav si sloupce směrovací tabulky: kam paket míří (síť, konkrétní stroj, přímo připojená síť) a kudy se tam dostane.",
+      "explanation": "Směrovací tabulka obsahuje záznamy o cílových sítích, přímo připojených sítích i případně konkrétních uzlech (host-specific route) spolu s adresou nejbližšího směrovače (next hop), přes který má paket pokračovat.",
+      "options": [
+        "MAC adresu cílového počítače ve vzdálené síti",
         "adresu cílové sítě",
         "adresu cílového počítače",
         "adresu nejbližšího směrovače",
+        "číslo TCP/UDP portu cílové aplikace",
         "adresu sítě, na kterou je router přímo připojen"
       ],
-      "hint": "Vybav si sloupce směrovací tabulky: kam paket míří (síť, konkrétní stroj, přímo připojená síť) a kudy se tam dostane.",
-      "explanation": "Směrovací tabulka obsahuje záznamy o cílových sítích, přímo připojených sítích i případně konkrétních uzlech (host-specific route) spolu s adresou nejbližšího směrovače (next hop), přes který má paket pokračovat."
+      "correct": [
+        1,
+        2,
+        3,
+        5
+      ]
     },
     {
       "id": "q-160",
@@ -4059,13 +4582,18 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "168",
       "subtopic": "22-32. Smerovani",
       "question": "Jaký typ ICMP zprávy posílá router odesílajícímu hostovi v případě, že na paket není schopen uplatnit žádnou položku ze směrovací tabulky",
-      "type": "input",
-      "accepted": [
-        "Destination Unreachable"
-      ],
-      "displayAnswer": "Destination Unreachable",
+      "type": "single",
       "hint": "Když router paket zahodí, protože nezná cestu (nemá ani default route), pošle anglickou hlášku, že „cíl je nedosažitelný“.",
-      "explanation": "Pokud v tabulce neexistuje žádná odpovídající položka ani implicitní cesta (default route), router paket zahodí a odešle odesílateli chybovou zprávu ICMP Destination Unreachable."
+      "explanation": "Pokud v tabulce neexistuje žádná odpovídající položka ani implicitní cesta (default route), router paket zahodí a odešle odesílateli chybovou zprávu ICMP Destination Unreachable.",
+      "options": [
+        "Time Exceeded",
+        "Redirect",
+        "Destination Unreachable",
+        "Echo Reply"
+      ],
+      "correct": [
+        2
+      ]
     },
     {
       "id": "q-169",
@@ -4085,12 +4613,18 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "215",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Směřovací tabulky routerů se v Internetu naplňují nejčastěji",
-      "type": "selfcheck",
-      "answers": [
-        "Dynamicky pomocí routovacího protokolu"
-      ],
+      "type": "single",
       "hint": "Představ si, že by správci museli ručně přepisovat tabulky pro statisíce sítí při každém výpadku kabelu.",
-      "explanation": "V rozsáhlém a neustále se měnícím prostředí Internetu se směrovací tabulky plní a aktualizují převážně dynamicky pomocí směrovacích protokolů (jako OSPF, IS-IS, BGP), které umí automaticky reagovat na výpadky."
+      "explanation": "V rozsáhlém a neustále se měnícím prostředí Internetu se směrovací tabulky plní a aktualizují převážně dynamicky pomocí směrovacích protokolů (jako OSPF, IS-IS, BGP), které umí automaticky reagovat na výpadky.",
+      "options": [
+        "Ručně administrátorem u všech směrovačů v Internetu",
+        "Dynamicky pomocí routovacího protokolu",
+        "Pomocí protokolu ARP při každém odeslání paketu",
+        "Stahováním tabulek ze serverů DNS"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-224",
@@ -4187,13 +4721,16 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "232",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Dnes je možné téměř vždy si ponechat IP adresu při přechodu mezi providery Internetu:",
-      "type": "input",
-      "accepted": [
+      "type": "single",
+      "hint": "Přemýšlej, jak funguje agregace CIDR u poskytovatelů — patří běžné IP adresy zákazníkovi, nebo bloku jeho ISP?",
+      "explanation": "Kvůli hierarchické agregaci směrovacích tabulek pomocí CIDR jsou IP adresy vázány na místo připojení (blok přidělený konkrétnímu providerovi). Při změně ISP si proto běžný zákazník původní IP adresy ponechat nemůže.",
+      "options": [
+        "Pravda",
         "Nepravda"
       ],
-      "displayAnswer": "Nepravda",
-      "hint": "Přemýšlej, jak funguje agregace CIDR u poskytovatelů — patří běžné IP adresy zákazníkovi, nebo bloku jeho ISP?",
-      "explanation": "Kvůli hierarchické agregaci směrovacích tabulek pomocí CIDR jsou IP adresy vázány na místo připojení (blok přidělený konkrétnímu providerovi). Při změně ISP si proto běžný zákazník původní IP adresy ponechat nemůže."
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-233",
@@ -4221,63 +4758,96 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "236",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Co musí udělat router po obdržení datového paketu od odesílajícího hosta, když zjistí, že neleží na nejvhodnější cestě k cílovému hostu (předpokládejme, že na síť s odesílajícím počítačem je připojen více jak jeden router)",
-      "type": "selfcheck",
-      "answers": [
-        "Data přepošle jinému vhodnějšímu směrovači a upozorní odesílatele, aby příště posílal data přes jiný router"
-      ],
+      "type": "single",
       "hint": "Router nesmí paket zahodit, když cestu zná — musí zařídit doručení hned teď a zároveň zabránit tomu, aby se chyba opakovala.",
-      "explanation": "Router nejprve sám zajistí doručení tak, že paket přepošle vhodnějšímu směrovači na stejné síti, a současně odešle odesílateli zprávu ICMP Redirect, aby si upravil směrovací tabulku a příště posílal data rovnou správně."
+      "explanation": "Router nejprve sám zajistí doručení tak, že paket přepošle vhodnějšímu směrovači na stejné síti, a současně odešle odesílateli zprávu ICMP Redirect, aby si upravil směrovací tabulku a příště posílal data rovnou správně.",
+      "options": [
+        "Paket okamžitě zahodí a odešle zprávu ICMP Destination Unreachable",
+        "Data přepošle jinému vhodnějšímu směrovači a upozorní odesílatele, aby příště posílal data přes jiný router",
+        "Paket vrátí zpět odesílateli beze změny a požádá o nové odeslání",
+        "Paket rozešle všesměrově (broadcastem) do celé lokální sítě"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-238",
       "origNum": "238",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Jaká je dnes nejtypičtější topologie používaná v Internetu mezi autonomními systémy",
-      "type": "input",
-      "accepted": [
-        "Neomezená"
-      ],
-      "displayAnswer": "Neomezená",
+      "type": "single",
       "hint": "Dnešní autonomní systémy už nemusí tvořit přísný strom — mohou se propojovat prakticky křížem krážem (např. peeringem).",
-      "explanation": "Moderní Internet mezi autonomními systémy využívá neomezenou (obecnou) topologii, která umožňuje přímý peering i více alternativních páteřních cest bez omezení na původní stromovou strukturu."
+      "explanation": "Moderní Internet mezi autonomními systémy využívá neomezenou (obecnou) topologii, která umožňuje přímý peering i více alternativních páteřních cest bez omezení na původní stromovou strukturu.",
+      "options": [
+        "Stromová",
+        "Kruhová",
+        "Neomezená",
+        "Sběrnicová"
+      ],
+      "correct": [
+        2
+      ]
     },
     {
       "id": "q-254",
       "origNum": "254",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Na přímém doručování se podílí:",
-      "type": "selfcheck",
-      "answers": [
-        "Přijímající počítač, který je na stejné LAN jako odesílající počítač + Odesílající počítač"
-      ],
+      "type": "multi",
       "hint": "Když jsou dva počítače ve stejné lokální síti, potřebují ke komunikaci nějakého prostředníka na 3. vrstvě?",
-      "explanation": "Při přímém doručování mají odesílatel i příjemce shodnou síťovou část IP adresy (jsou na stejné LAN), takže odesílatel zjistí MAC adresu cíle (např. přes ARP) a pošle rámec přímo příjemci bez účasti směrovače."
+      "explanation": "Při přímém doručování mají odesílatel i příjemce shodnou síťovou část IP adresy (jsou na stejné LAN), takže odesílatel zjistí MAC adresu cíle (např. přes ARP) a pošle rámec přímo příjemci bez účasti směrovače.",
+      "options": [
+        "Výchozí brána (směrovač)",
+        "Odesílající počítač",
+        "Směrovač v cílové síti",
+        "Přijímající počítač, který je na stejné LAN jako odesílající počítač",
+        "DNS server"
+      ],
+      "correct": [
+        1,
+        3
+      ]
     },
     {
       "id": "q-265",
       "origNum": "265",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Propojení směrovaní mezi různými VLANy může být pomocí",
-      "type": "selfcheck",
-      "answers": [
-        "Směrovače (routeru)",
-        "L3 přepínač s aktivovaným směrováním nad L2 přepínači připojenými do TRUNKu + L3 přepínače s aktivovaným směrováním"
-      ],
+      "type": "multi",
       "hint": "Vzpomeň si na zařízení pracující na 3. vrstvě OSI, která umí směrovat mezi oddělenými virtuálními sítěmi.",
-      "explanation": "Směrování mezi různými VLAN vyžaduje prvek 3. vrstvy: buď klasický směrovač (router), nebo L3 přepínač s aktivovaným směrováním (samostatně či napojený trunkem na L2 přepínače)."
+      "explanation": "Směrování mezi různými VLAN vyžaduje prvek 3. vrstvy: buď klasický směrovač (router), nebo L3 přepínač s aktivovaným směrováním (samostatně či napojený trunkem na L2 přepínače).",
+      "options": [
+        "Směrovače (routeru)",
+        "Rozbočovače (hubu)",
+        "L3 přepínače s aktivovaným směrováním",
+        "L2 přepínače bez směrovacích funkcí",
+        "L3 přepínače s aktivovaným směrováním nad L2 přepínači připojenými do TRUNKu",
+        "Opakovače (repeateru)"
+      ],
+      "correct": [
+        0,
+        2,
+        4
+      ]
     },
     {
       "id": "q-318",
       "origNum": "318",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Na obrázku je model směrování (šedé obláčky s písmeny jako B C E O a modré obláčky s azbukou)",
-      "type": "input",
-      "accepted": [
-        "v ranném internetu"
-      ],
-      "displayAnswer": "v ranném internetu",
+      "type": "single",
       "hint": "Vybav si schéma ze slidu o 2úrovňové stromové struktuře s páteří a protokoly GGP/EGP z počátků sítě.",
-      "explanation": "Schéma s centrální páteří (core gateways) a podřízenými sítěmi napojenými do stromové struktury znázorňuje model směrování v raném Internetu před zavedením moderních autonomních systémů a BGP."
+      "explanation": "Schéma s centrální páteří (core gateways) a podřízenými sítěmi napojenými do stromové struktury znázorňuje model směrování v raném Internetu před zavedením moderních autonomních systémů a BGP.",
+      "options": [
+        "v moderním Internetu s protokolem BGP",
+        "v raném Internetu",
+        "v lokální síti s protokolem STP",
+        "v mobilní síti UMTS"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-357",
@@ -4578,12 +5148,18 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "174",
       "subtopic": "37. RIP",
       "question": "U protokolu RIP",
-      "type": "selfcheck",
-      "answers": [
-        "Jen sousední směrovače si předávají celé své směrovací tabulky (obsahující \"vzdálenostní vektory\")"
-      ],
+      "type": "single",
       "hint": "Představ si „tichou poštu“: router nezná mapu celé sítě, jen slyší od bezprostředních sousedů jejich kompletní tabulky.",
-      "explanation": "U protokolu RIP (distance-vector) si pouze přímo sousedící směrovače periodicky předávají celé své směrovací tabulky obsahující vzdálenostní vektory, takže žádný router nemá přehled o celé topologii sítě."
+      "explanation": "U protokolu RIP (distance-vector) si pouze přímo sousedící směrovače periodicky předávají celé své směrovací tabulky obsahující vzdálenostní vektory, takže žádný router nemá přehled o celé topologii sítě.",
+      "options": [
+        "Každý směrovač zná kompletní topologii celé sítě a počítá nejkratší cesty Dijkstrovým algoritmem",
+        "Jen sousední směrovače si předávají celé své směrovací tabulky (obsahující \"vzdálenostní vektory\")",
+        "Směrovací tabulky se aktualizují pouze ručně administrátorem",
+        "Směrovače si vyměňují informace pouze při změně stavu linky v rámci jedné oblasti Area 0"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-175",
@@ -4693,26 +5269,32 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "271",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Můžou spolu v jednom AS být RIP a RIP2",
-      "type": "input",
-      "accepted": [
-        "Ano"
-      ],
-      "displayAnswer": "Ano",
+      "type": "single",
       "hint": "Vzpomeň si na zpětnou kompatibilitu — kam RIPv2 schovává svá nová data (masku, next hop) ve zprávě?",
-      "explanation": "RIPv2 byl navržen se zpětnou kompatibilitou a svá rozšířená data ukládá do dříve nevyužitých polí zpráv RIPv1, takže oba protokoly mohou v jednom autonomním systému bez problémů koexistovat."
+      "explanation": "RIPv2 byl navržen se zpětnou kompatibilitou a svá rozšířená data ukládá do dříve nevyužitých polí zpráv RIPv1, takže oba protokoly mohou v jednom autonomním systému bez problémů koexistovat.",
+      "options": [
+        "Ano",
+        "Ne"
+      ],
+      "correct": [
+        0
+      ]
     },
     {
       "id": "q-321",
       "origNum": "321",
       "subtopic": "Doplňková ze zkoušky",
       "question": "OSPF nevyžaduje, aby Area 0 byla páteřní oblastí:",
-      "type": "input",
-      "accepted": [
+      "type": "single",
+      "hint": "Pozor na zápor v otázce a na rozdíl mezi OSPF a IS-IS — který z nich tvoří hvězdici kolem páteřní oblasti 0?",
+      "explanation": "Na rozdíl od IS-IS protokol OSPF striktně vyžaduje existenci páteřní oblasti Area 0 (backbone), na kterou jsou napojeny všechny ostatní oblasti a přes kterou proudí mezioblastní provoz.",
+      "options": [
+        "Pravda",
         "Nepravda"
       ],
-      "displayAnswer": "Nepravda",
-      "hint": "Pozor na zápor v otázce a na rozdíl mezi OSPF a IS-IS — který z nich tvoří hvězdici kolem páteřní oblasti 0?",
-      "explanation": "Na rozdíl od IS-IS protokol OSPF striktně vyžaduje existenci páteřní oblasti Area 0 (backbone), na kterou jsou napojeny všechny ostatní oblasti a přes kterou proudí mezioblastní provoz."
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-322",
@@ -4820,26 +5402,36 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "184",
       "subtopic": "DOPLNEK: UMTS",
       "question": "Jak se jmenuje řídicí stanice základových stanic v síti UMTS",
-      "type": "input",
-      "accepted": [
-        "RNC"
-      ],
-      "displayAnswer": "RNC",
+      "type": "single",
       "hint": "Hledej třípísmennou anglickou zkratku pro „Radio Network Controller“ — obdobu GSM BSC.",
-      "explanation": "RNC (Radio Network Controller) spravuje přidělování rádiových zdrojů, řízení výkonu a handover mezi více stanicemi Node B, čímž v UMTS nahrazuje kontrolér BSC ze sítí GSM."
+      "explanation": "RNC (Radio Network Controller) spravuje přidělování rádiových zdrojů, řízení výkonu a handover mezi více stanicemi Node B, čímž v UMTS nahrazuje kontrolér BSC ze sítí GSM.",
+      "options": [
+        "BSC",
+        "RNC",
+        "MSC",
+        "Node B"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-185",
       "origNum": "185",
       "subtopic": "DOPLNEK: UMTS",
       "question": "Jakou přístupovou metodu používá mobilní síť 3. generace",
-      "type": "input",
-      "accepted": [
-        "WCDMA"
-      ],
-      "displayAnswer": "WCDMA",
+      "type": "single",
       "hint": "Je to širokopásmová („Wideband“) varianta kódového vícenásobného přístupu.",
-      "explanation": "Sítě 3. generace (UMTS) používají přístupovou metodu WCDMA (Wideband Code Division Multiple Access), která rozprostírá signál do širokého 5MHz kanálu a rozlišuje uživatele unikátními kódy."
+      "explanation": "Sítě 3. generace (UMTS) používají přístupovou metodu WCDMA (Wideband Code Division Multiple Access), která rozprostírá signál do širokého 5MHz kanálu a rozlišuje uživatele unikátními kódy.",
+      "options": [
+        "TDMA",
+        "OFDMA",
+        "WCDMA",
+        "CSMA/CA"
+      ],
+      "correct": [
+        2
+      ]
     },
     {
       "id": "q-186",
@@ -4859,75 +5451,110 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "187",
       "subtopic": "DOPLNEK: UMTS",
       "question": "Kolikrát je větší šířka jednoho RK u sítě UMTS ve srovnání se sítí GSM",
-      "type": "input",
-      "accepted": [
-        "25"
-      ],
-      "displayAnswer": "25",
+      "type": "single",
       "hint": "Vyděl šířku kanálu UMTS (5 MHz) šířkou jednoho kanálu GSM (200 kHz = 0,2 MHz).",
-      "explanation": "Jeden rádiový kanál GSM má šířku 200 kHz (0,2 MHz), zatímco kanál UMTS má 5 MHz. Poměr 5 / 0,2 vychází přesně 25×."
+      "explanation": "Jeden rádiový kanál GSM má šířku 200 kHz (0,2 MHz), zatímco kanál UMTS má 5 MHz. Poměr 5 / 0,2 vychází přesně 25×.",
+      "options": [
+        "5",
+        "10",
+        "25",
+        "50"
+      ],
+      "correct": [
+        2
+      ]
     },
     {
       "id": "q-188",
       "origNum": "188",
       "subtopic": "DOPLNEK: UMTS",
       "question": "Která část sítě GSM musí být zcela nahrazena při implementaci sítě UMTS do stávající sítě GSM",
-      "type": "input",
-      "accepted": [
-        "BSS"
-      ],
-      "displayAnswer": "BSS",
+      "type": "single",
       "hint": "Jádro sítě (NSS/GPRS) lze z velké části zachovat a upgradovat, ale celou rádiovou část GSM musíš vyměnit.",
-      "explanation": "Při přechodu z GSM na UMTS se původní rádiový subsystém BSS (BTS + BSC) zcela nahrazuje novou sítí UTRAN (Node B + RNC), protože WCDMA používá zcela jinou rádiovou vrstvu."
+      "explanation": "Při přechodu z GSM na UMTS se původní rádiový subsystém BSS (BTS + BSC) zcela nahrazuje novou sítí UTRAN (Node B + RNC), protože WCDMA používá zcela jinou rádiovou vrstvu.",
+      "options": [
+        "NSS",
+        "OSS",
+        "BSS",
+        "GGSN"
+      ],
+      "correct": [
+        2
+      ]
     },
     {
       "id": "q-189",
       "origNum": "189",
       "subtopic": "DOPLNEK: UMTS",
       "question": "Které metody WCDMA používá mobilní síť UMTS",
-      "type": "selfcheck",
-      "answers": [
-        "FDD + TDD"
-      ],
+      "type": "multi",
       "hint": "Vzpomeň si na oba způsoby, jak v bezdrátové komunikaci oddělit vysílání a příjem — frekvencí i časem.",
-      "explanation": "WCDMA ve standardu UMTS definuje oba duplexní režimy: FDD (párové pásmo, odlišné frekvence pro UL a DL) i TDD (nepárové pásmo, střídání vysílání a příjmu v čase)."
+      "explanation": "WCDMA ve standardu UMTS definuje oba duplexní režimy: FDD (párové pásmo, odlišné frekvence pro UL a DL) i TDD (nepárové pásmo, střídání vysílání a příjmu v čase).",
+      "options": [
+        "FDMA",
+        "FDD",
+        "OFDMA",
+        "TDD",
+        "TDMA"
+      ],
+      "correct": [
+        1,
+        3
+      ]
     },
     {
       "id": "q-190",
       "origNum": "190",
       "subtopic": "DOPLNEK: UMTS",
       "question": "Maximální rychlost pohybu terminálu při používání UMTS v km/h je",
-      "type": "input",
-      "accepted": [
-        "120"
-      ],
-      "displayAnswer": "120",
+      "type": "single",
       "hint": "Představ si rychlost jízdy po dálnici v nižší testové hranici pro stabilní datový přenos.",
-      "explanation": "Dopplerův posuv při vyšších rychlostech zhoršuje příjem WCDMA signálu; tato otázka cílí na konzervativní limit 120 km/h pro spolehlivý provoz. Poznámka: v jiných testových podkladech se uvádí také 220 nebo 250 km/h (viz otázka 286)."
+      "explanation": "Dopplerův posuv při vyšších rychlostech zhoršuje příjem WCDMA signálu; tato otázka cílí na konzervativní limit 120 km/h pro spolehlivý provoz. Poznámka: v jiných testových podkladech se uvádí také 220 nebo 250 km/h (viz otázka 286).",
+      "options": [
+        "60",
+        "120",
+        "350",
+        "500"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-191",
       "origNum": "191",
       "subtopic": "DOPLNEK: UMTS",
       "question": "Na jakém principu pracuje metoda FDD (WCDMA)",
-      "type": "selfcheck",
-      "answers": [
-        "Vysílání a příjem na odlišných frekvencích, párové pásmo"
-      ],
+      "type": "single",
       "hint": "Písmeno „F“ v názvu metody znamená Frequency — zamysli se, co to znamená pro uplink a downlink.",
-      "explanation": "FDD (Frequency Division Duplex) odděluje směr vysílání (uplink) a příjmu (downlink) do dvou samostatných kmitočtových pásem (tzv. párové spektrum), takže oba směry běží současně bez vzájemného rušení."
+      "explanation": "FDD (Frequency Division Duplex) odděluje směr vysílání (uplink) a příjmu (downlink) do dvou samostatných kmitočtových pásem (tzv. párové spektrum), takže oba směry běží současně bez vzájemného rušení.",
+      "options": [
+        "Střídavě vysílání a příjem na stejné frekvenci v nepárovém pásmu",
+        "Vysílání a příjem na odlišných frekvencích, párové pásmo",
+        "Přidělování časových slotů jednotlivým uživatelům na jediné nosné",
+        "Frekvenční přeskakování mezi 200kHz kanály podle klíče SIM"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-192",
       "origNum": "192",
       "subtopic": "DOPLNEK: UMTS",
       "question": "Především k jakému účelu byla vyvinuta síť UMTS",
-      "type": "selfcheck",
-      "answers": [
-        "K rychlým datovým přenosům"
-      ],
+      "type": "single",
       "hint": "2G (GSM) bylo primárně na hlas a SMS; co lidem na přelomu tisíciletí nejvíc chybělo?",
-      "explanation": "Hlavním důvodem vývoje 3G/UMTS byla potřeba výrazně rychlejších mobilních datových přenosů (multimédia, videohovory, mobilní internet), na které už GSM ani GPRS/EDGE kapacitně nestačily."
+      "explanation": "Hlavním důvodem vývoje 3G/UMTS byla potřeba výrazně rychlejších mobilních datových přenosů (multimédia, videohovory, mobilní internet), na které už GSM ani GPRS/EDGE kapacitně nestačily.",
+      "options": [
+        "Výhradně k přenosu analogového hlasu",
+        "K náhradě lokálních ethernetových sítí v budovách",
+        "K rychlým datovým přenosům",
+        "K jednosměrnému televiznímu vysílání"
+      ],
+      "correct": [
+        2
+      ]
     },
     {
       "id": "q-193",
@@ -4954,26 +5581,36 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "194",
       "subtopic": "DOPLNEK: UMTS",
       "question": "UMTS je síť generace:",
-      "type": "input",
-      "accepted": [
-        "3"
-      ],
-      "displayAnswer": "3",
+      "type": "single",
       "hint": "GSM bylo 2G, LTE je 4G — kam přesně zapadá UMTS?",
-      "explanation": "UMTS (Universal Mobile Telecommunications System) je hlavní evropský standard 3. generace (3G) mobilních sítí, který navázal na 2G GSM."
+      "explanation": "UMTS (Universal Mobile Telecommunications System) je hlavní evropský standard 3. generace (3G) mobilních sítí, který navázal na 2G GSM.",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-195",
       "origNum": "195",
       "subtopic": "DOPLNEK: UMTS",
       "question": "Jaká je šířka jednoho RK v MHz u sítě UMTS?",
-      "type": "input",
-      "accepted": [
-        "5"
-      ],
-      "displayAnswer": "5",
+      "type": "single",
       "hint": "Je to 25× více než 200 kHz u GSM — jednociferné číslo v MHz.",
-      "explanation": "Širokopásmový signál WCDMA v síti UMTS využívá rádiový kanál o šířce 5 MHz, což umožňuje vysokou přenosovou kapacitu a sdílení kanálu mnoha uživateli pomocí kódů."
+      "explanation": "Širokopásmový signál WCDMA v síti UMTS využívá rádiový kanál o šířce 5 MHz, což umožňuje vysokou přenosovou kapacitu a sdílení kanálu mnoha uživateli pomocí kódů.",
+      "options": [
+        "0,2",
+        "1,25",
+        "5",
+        "20"
+      ],
+      "correct": [
+        2
+      ]
     },
     {
       "id": "q-196",
@@ -5068,13 +5705,16 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "202",
       "subtopic": "DOPLNEK: WiMax",
       "question": "Všechny verze WiMax vyžadují přímou viditelnost mezi mobilním zařízením a základovou stanicí",
-      "type": "input",
-      "accepted": [
+      "type": "single",
+      "hint": "První verze (10–66 GHz) přímou viditelnost potřebovaly, ale pozdější 802.16a/d/e v nižších pásmech už pracovaly s odrazy.",
+      "explanation": "Pouze původní verze WiMaxu pro vysoká pásma (10–66 GHz) vyžadovala přímou viditelnost (LoS); novější verze pro pásma 2–11 GHz (např. 802.16d/e) využívají OFDM a fungují i bez přímé viditelnosti (NLoS).",
+      "options": [
+        "Pravda",
         "Nepravda"
       ],
-      "displayAnswer": "Nepravda",
-      "hint": "První verze (10–66 GHz) přímou viditelnost potřebovaly, ale pozdější 802.16a/d/e v nižších pásmech už pracovaly s odrazy.",
-      "explanation": "Pouze původní verze WiMaxu pro vysoká pásma (10–66 GHz) vyžadovala přímou viditelnost (LoS); novější verze pro pásma 2–11 GHz (např. 802.16d/e) využívají OFDM a fungují i bez přímé viditelnosti (NLoS)."
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-203",
@@ -5225,26 +5865,38 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "211",
       "subtopic": "DOPLNEK: Dial-up a ISDN",
       "question": "Jaké rychlosti v kb/s má D kanál u ISDN",
-      "type": "selfcheck",
-      "answers": [
-        "16 + 64"
-      ],
+      "type": "multi",
       "hint": "D-kanál má jinou rychlost u malé přípojky BRA a jinou (shodnou s B-kanálem) u velké firemní přípojky PRA.",
-      "explanation": "Signalizační D-kanál má u základní přípojky BRA rychlost 16 kb/s, zatímco u primární přípojky PRA (PRI) má rychlost 64 kb/s, aby zvládl signalizaci pro všech 30 B-kanálů."
+      "explanation": "Signalizační D-kanál má u základní přípojky BRA rychlost 16 kb/s, zatímco u primární přípojky PRA (PRI) má rychlost 64 kb/s, aby zvládl signalizaci pro všech 30 B-kanálů.",
+      "options": [
+        "16",
+        "32",
+        "64",
+        "128",
+        "256"
+      ],
+      "correct": [
+        0,
+        2
+      ]
     },
     {
       "id": "q-212",
       "origNum": "212",
       "subtopic": "DOPLNEK: Dial-up a ISDN",
       "question": "ISDN (Integrated Services Digital Network) PRI (PRA) přípojka má tyto kanály:",
-      "type": "input",
-      "accepted": [
-        "30xB a 1D",
-        "30"
-      ],
-      "displayAnswer": "30xB a 1D",
+      "type": "single",
       "hint": "Evropská primární přípojka (E1) má třicet přenosových kanálů a jeden společný signalizační.",
-      "explanation": "Evropská primární přípojka ISDN PRI/PRA vychází z 2Mb/s rámce E1 a obsahuje 30 nosných B-kanálů (po 64 kb/s) plus 1 signalizační D-kanál (64 kb/s)."
+      "explanation": "Evropská primární přípojka ISDN PRI/PRA vychází z 2Mb/s rámce E1 a obsahuje 30 nosných B-kanálů (po 64 kb/s) plus 1 signalizační D-kanál (64 kb/s).",
+      "options": [
+        "2xB a 1D",
+        "15xB a 1D",
+        "30xB a 1D",
+        "64xB a 2D"
+      ],
+      "correct": [
+        2
+      ]
     },
     {
       "id": "q-225",
@@ -5294,41 +5946,59 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "240",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Jaká je maximální přenosová rychlost HSDPA pro DL řádově v Mb/s",
-      "type": "input",
-      "accepted": [
-        "Desítky"
-      ],
-      "displayAnswer": "Desítky",
+      "type": "single",
       "hint": "HSDPA (3.5G) výrazně zrychlilo základní UMTS (384 kb/s) — běžně nabízelo 7,2 nebo 14,4 Mb/s.",
-      "explanation": "HSDPA (High-Speed Downlink Packet Access) přineslo adaptivní modulaci (16-QAM) a rychlé plánování, čímž zvedlo teoretický downlink až na 14,4 Mb/s (tedy řádově desítky Mb/s)."
+      "explanation": "HSDPA (High-Speed Downlink Packet Access) přineslo adaptivní modulaci (16-QAM) a rychlé plánování, čímž zvedlo teoretický downlink až na 14,4 Mb/s (tedy řádově desítky Mb/s).",
+      "options": [
+        "Jednotky",
+        "Desítky",
+        "Stovky",
+        "Tisíce"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-241",
       "origNum": "241",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Jaká je maximální rychlost pro DL u CDMA Revize A řádově v Mb/s",
-      "type": "input",
-      "accepted": [
-        "Jednotky"
-      ],
-      "displayAnswer": "Jednotky",
+      "type": "single",
       "hint": "CDMA2000 EV-DO Rev. A dosahovalo maxima kolem 3,1 Mb/s — jaký je to řád?",
-      "explanation": "CDMA2000 EV-DO Revize A má maximální teoretickou rychlost stahování 3,1 Mb/s, což spadá řádově do jednotek Mb/s."
+      "explanation": "CDMA2000 EV-DO Revize A má maximální teoretickou rychlost stahování 3,1 Mb/s, což spadá řádově do jednotek Mb/s.",
+      "options": [
+        "Jednotky",
+        "Desítky",
+        "Stovky",
+        "Tisíce"
+      ],
+      "correct": [
+        0
+      ]
     },
     {
       "id": "q-244",
       "origNum": "244",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Které části sítě GSM (po úpravě) se využívají při implementaci sítě UMTS do stávající sítě GSM:",
-      "type": "selfcheck",
-      "answers": [
+      "type": "multi",
+      "hint": "Zatímco BSS se nahradí UTRANem, jádro sítě (hlasové i paketové GPRS uzly) a dohled zůstávají po upgradu v provozu.",
+      "explanation": "Při nasazení UMTS nad stávající GSM/GPRS sítí se po softwarové či hardwarové úpravě znovu využijí prvky jádra sítě — hlasová část NSS, paketové uzly SGSN a GGSN i správní systém OSS.",
+      "options": [
         "GGSN",
+        "BSS",
         "OSS",
         "SGSN",
+        "BTS",
         "NSS"
       ],
-      "hint": "Zatímco BSS se nahradí UTRANem, jádro sítě (hlasové i paketové GPRS uzly) a dohled zůstávají po upgradu v provozu.",
-      "explanation": "Při nasazení UMTS nad stávající GSM/GPRS sítí se po softwarové či hardwarové úpravě znovu využijí prvky jádra sítě — hlasová část NSS, paketové uzly SGSN a GGSN i správní systém OSS."
+      "correct": [
+        0,
+        2,
+        3,
+        5
+      ]
     },
     {
       "id": "q-249",
@@ -5354,63 +6024,94 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "264",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Pomocí kolika 20Mhz kanálů je realizovaná agregovaná kapacita 375 Mb/s u WiMaxu",
-      "type": "input",
-      "accepted": [
-        "5"
-      ],
-      "displayAnswer": "5",
+      "type": "single",
       "hint": "Jeden 20MHz kanál WiMaxu dává kolem 75 Mb/s — kolik jich potřebuješ na 375 Mb/s?",
-      "explanation": "Jeden 20MHz kanál WiMaxu má teoretickou kapacitu přibližně 75 Mb/s, takže spojením (agregací) 5 takových kanálů získáš celkovou kapacitu 5 × 75 = 375 Mb/s."
+      "explanation": "Jeden 20MHz kanál WiMaxu má teoretickou kapacitu přibližně 75 Mb/s, takže spojením (agregací) 5 takových kanálů získáš celkovou kapacitu 5 × 75 = 375 Mb/s.",
+      "options": [
+        "2",
+        "4",
+        "5",
+        "10"
+      ],
+      "correct": [
+        2
+      ]
     },
     {
       "id": "q-270",
       "origNum": "270",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Jakou modulaci používají 3G sítě",
-      "type": "selfcheck",
-      "answers": [
-        "QPSK / 16-QAM / 64-QAM (přístupová metoda WCDMA; v původních testových podkladech chybně uvedeno UMTS)"
-      ],
+      "type": "single",
       "hint": "Jde o kvadraturní fázovou a amplitudovou modulaci (začíná na QPSK a s HSPA přechází na vyšší QAM).",
-      "explanation": "Základní 3G/UMTS používá modulaci QPSK a nadstavby HSPA/HSPA+ přidávají 16-QAM a 64-QAM (přístupovou metodou je WCDMA). Poznámka: v původních testových podkladech byla chybně uvedena odpověď UMTS."
+      "explanation": "Základní 3G/UMTS používá modulaci QPSK a nadstavby HSPA/HSPA+ přidávají 16-QAM a 64-QAM (přístupovou metodou je WCDMA). Poznámka: v původních testových podkladech byla chybně uvedena odpověď UMTS.",
+      "options": [
+        "GMSK (používaná v GSM)",
+        "QPSK / 16-QAM / 64-QAM (přístupová metoda WCDMA)",
+        "8-PSK (používaná v EDGE)",
+        "DBPSK / DQPSK (používaná v IEEE 802.11b)"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-276",
       "origNum": "276",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Na jakém principu pracuje metoda TDD (WCDMA):",
-      "type": "selfcheck",
-      "answers": [
-        "střídavě vysílání a příjem na stejné frekvenci, nepárové pásmo"
-      ],
+      "type": "single",
       "hint": "Písmeno „T“ v TDD znamená Time — oba směry se tedy dělí o čas na jediné frekvenci.",
-      "explanation": "TDD (Time Division Duplex) využívá jediné nepárové frekvenční pásmo a rychle v čase střídá úseky pro vysílání a příjem, což umožňuje pružně měnit poměr mezi downlinkem a uplinkem."
+      "explanation": "TDD (Time Division Duplex) využívá jediné nepárové frekvenční pásmo a rychle v čase střídá úseky pro vysílání a příjem, což umožňuje pružně měnit poměr mezi downlinkem a uplinkem.",
+      "options": [
+        "vysílání a příjem na odlišných frekvencích, párové pásmo",
+        "střídavě vysílání a příjem na stejné frekvenci, nepárové pásmo",
+        "současné vysílání na dvou odlišných polarizacích téže antény",
+        "oddělení směru přenosu pouze pomocí různých rozprostíracích kódů"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-278",
       "origNum": "278",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Které části ISDN (Integrated Services Digital Network) přípojky budete potřebovat pro připojení PC do internetu:",
-      "type": "selfcheck",
-      "answers": [
-        "Telefonní linku",
-        "Ukončovací zařízení NT-I",
-        "ISDN modem"
-      ],
+      "type": "multi",
       "hint": "Jdi po cestě signálu od zdi až k počítači: drát od operátora → krabička ukončující linku → zařízení k PC.",
-      "explanation": "Pro ISDN připojení počítače potřebuješ fyzickou telefonní linku, síťové ukončení NT1 (NT-I), které převádí dvoudrátovou linku na sběrnici S/T, a samotný ISDN modem (terminálový adaptér)."
+      "explanation": "Pro ISDN připojení počítače potřebuješ fyzickou telefonní linku, síťové ukončení NT1 (NT-I), které převádí dvoudrátovou linku na sběrnici S/T, a samotný ISDN modem (terminálový adaptér).",
+      "options": [
+        "Telefonní linku",
+        "ADSL splitter",
+        "Ukončovací zařízení NT-I",
+        "Kabelový modem DOCSIS",
+        "ISDN modem",
+        "Optický převodník ONT"
+      ],
+      "correct": [
+        0,
+        2,
+        4
+      ]
     },
     {
       "id": "q-279",
       "origNum": "279",
       "subtopic": "Doplňková ze zkoušky",
       "question": "U analogové telefonní linky je možné:",
-      "type": "selfcheck",
-      "answers": [
-        "buď jen přenášet data do PC nebo jen telefonovat"
-      ],
+      "type": "single",
       "hint": "Starý dobrý problém z dob vytáčeného internetu: když jsi byl na webu, nikdo se domů nedovolal.",
-      "explanation": "Analogová telefonní linka přenáší pouze jedno hlasové pásmo, takže ji nelze rozdělit na dva nezávislé kanály — v jeden okamžik můžeš buď jen telefonovat, nebo jen přenášet data."
+      "explanation": "Analogová telefonní linka přenáší pouze jedno hlasové pásmo, takže ji nelze rozdělit na dva nezávislé kanály — v jeden okamžik můžeš buď jen telefonovat, nebo jen přenášet data.",
+      "options": [
+        "současně telefonovat i přenášet data rychlostí 128 kb/s",
+        "buď jen přenášet data do PC nebo jen telefonovat",
+        "vést dva nezávislé telefonní hovory současně",
+        "přenášet data po samostatném signalizačním D-kanálu"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-280",
@@ -5430,130 +6131,180 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "282",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Jaká je řádově maximální dosah základové stanice v základní verzi UMTS v km?",
-      "type": "input",
-      "accepted": [
-        "Desítky"
-      ],
-      "displayAnswer": "Desítky",
+      "type": "single",
       "hint": "Konkrétní maximum bývá kolem 30 km — jaký je to řád?",
-      "explanation": "Maximální dosah základové stanice Node B v základní verzi UMTS dosahuje až přibližně 30 km, tedy řádově desítek kilometrů."
+      "explanation": "Maximální dosah základové stanice Node B v základní verzi UMTS dosahuje až přibližně 30 km, tedy řádově desítek kilometrů.",
+      "options": [
+        "Jednotky",
+        "Desítky",
+        "Stovky",
+        "Tisíce"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-283",
       "origNum": "283",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Jaká je maximální teoretická rychlost u UMTS HSPA+ řádově v Mb/s?",
-      "type": "input",
-      "accepted": [
-        "Stovky"
-      ],
-      "displayAnswer": "Stovky",
+      "type": "single",
       "hint": "HSPA+ je nejrychlejší evoluce UMTS a rychlostí už sahá nad 100 Mb/s.",
-      "explanation": "Standard HSPA+ (Evolved HSPA) díky 64-QAM, MIMO a slučování nosných dosahuje teoretických rychlostí přes 100 Mb/s (až 168–336 Mb/s), tedy řádově stovek Mb/s."
+      "explanation": "Standard HSPA+ (Evolved HSPA) díky 64-QAM, MIMO a slučování nosných dosahuje teoretických rychlostí přes 100 Mb/s (až 168–336 Mb/s), tedy řádově stovek Mb/s.",
+      "options": [
+        "Jednotky",
+        "Desítky",
+        "Stovky",
+        "Tisíce"
+      ],
+      "correct": [
+        2
+      ]
     },
     {
       "id": "q-284",
       "origNum": "284",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Který síťový protokol přenáší síť UMTS?",
-      "type": "input",
-      "accepted": [
-        "TCP/IP"
-      ],
-      "displayAnswer": "TCP/IP",
+      "type": "single",
       "hint": "Je to základní rodina protokolů, na které stojí celý dnešní Internet.",
-      "explanation": "Paketová část sítě UMTS je navržena přímo pro přenos internetového provozu, takže přenáší standardní rodinu síťových protokolů TCP/IP."
+      "explanation": "Paketová část sítě UMTS je navržena přímo pro přenos internetového provozu, takže přenáší standardní rodinu síťových protokolů TCP/IP.",
+      "options": [
+        "IPX/SPX",
+        "TCP/IP",
+        "AppleTalk",
+        "NetBEUI"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-286",
       "origNum": "286",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Jaká je maximální rychlost pohybující se stanice u sítě UMTS v km/h?",
-      "type": "input",
-      "accepted": [
-        "220"
-      ],
-      "displayAnswer": "220",
+      "type": "single",
       "hint": "Tato verze otázky míří na vyšší hodnotu — rychlost rychlovlaku (přes dvě stě km/h).",
-      "explanation": "Specifikace UMTS počítají s udržením spojení i v rychlovlacích při rychlostech kolem 220 km/h (při nižší přenosové rychlosti dat). Poznámka: v jiných testových zdrojích se pro stejnou otázku uvádí 250 km/h (a v otázce 190 jen 120 km/h)."
+      "explanation": "Specifikace UMTS počítají s udržením spojení i v rychlovlacích při rychlostech kolem 220 km/h (při nižší přenosové rychlosti dat). Poznámka: v jiných testových zdrojích se pro stejnou otázku uvádí 250 km/h (a v otázce 190 jen 120 km/h).",
+      "options": [
+        "60",
+        "100",
+        "220",
+        "500"
+      ],
+      "correct": [
+        2
+      ]
     },
     {
       "id": "q-287",
       "origNum": "287",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Jaká je maximální rychlost pro DL u CDMA2000 (Code Division Multiple Access) Revize B řádově v Mb/s?",
-      "type": "input",
-      "accepted": [
-        "Desítky"
-      ],
-      "displayAnswer": "Desítky",
+      "type": "single",
       "hint": "Revize A byla v jednotkách Mb/s (3,1), ale Revize B slučuje více nosných a dostává se nad 10 Mb/s (až ~14,7 / 73,5 Mb/s).",
-      "explanation": "CDMA2000 EV-DO Revize B agreguje více 1,25MHz kanálů (typicky 3 a více), čímž zvyšuje maximální rychlost stahování na desítky Mb/s (14,7 Mb/s u 3 kanálů, teoreticky až 73,5 Mb/s)."
+      "explanation": "CDMA2000 EV-DO Revize B agreguje více 1,25MHz kanálů (typicky 3 a více), čímž zvyšuje maximální rychlost stahování na desítky Mb/s (14,7 Mb/s u 3 kanálů, teoreticky až 73,5 Mb/s).",
+      "options": [
+        "Jednotky",
+        "Desítky",
+        "Stovky",
+        "Tisíce"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-288",
       "origNum": "288",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Kterou duplexní metodu používají operátoři v ČR v současné době u sítě UMTS?",
-      "type": "input",
-      "accepted": [
-        "FDD"
-      ],
-      "displayAnswer": "FDD",
+      "type": "single",
       "hint": "Čeští operátoři vydražili párové spektrum kolem 2100 MHz — oddělují směry frekvencí, ne časem.",
-      "explanation": "Všichni operátoři v ČR provozovali UMTS v párovém pásmu 2100 MHz, pro které je určena frekvenční duplexní metoda FDD (oddělené frekvence pro uplink a downlink)."
+      "explanation": "Všichni operátoři v ČR provozovali UMTS v párovém pásmu 2100 MHz, pro které je určena frekvenční duplexní metoda FDD (oddělené frekvence pro uplink a downlink).",
+      "options": [
+        "TDD",
+        "FDD",
+        "HDX",
+        "CSMA"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-289",
       "origNum": "289",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Jak se jmenuje základová stanice v síti UMTS:",
-      "type": "input",
-      "accepted": [
-        "Node B"
-      ],
-      "displayAnswer": "Node B",
+      "type": "single",
       "hint": "Obdoba GSM BTS — „uzel“ s písmenem B.",
-      "explanation": "Základová stanice (vysílač/přijímač na stožáru) se v terminologii 3GPP pro síť UMTS označuje jako Node B."
+      "explanation": "Základová stanice (vysílač/přijímač na stožáru) se v terminologii 3GPP pro síť UMTS označuje jako Node B.",
+      "options": [
+        "BTS",
+        "eNodeB",
+        "Node B",
+        "RNC"
+      ],
+      "correct": [
+        2
+      ]
     },
     {
       "id": "q-291",
       "origNum": "291",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Jaký je řádově maximální dosah základové stanice u připojení do Internetu pomocí CDMA2000 (Code Division Multiple Access):",
-      "type": "input",
-      "accepted": [
+      "type": "single",
+      "hint": "V ČR běželo CDMA v nízkém pásmu 450 MHz, které se šíří daleko podobně jako GSM/UMTS.",
+      "explanation": "Díky provozu v nízkých kmitočtových pásmech (v ČR 450 MHz) mají základové stanice CDMA2000 velmi dobrý dosah — řádově desítky kilometrů (často kolem 20–30 km).",
+      "options": [
+        "Desítky metrů",
+        "Stovky metrů",
+        "Kilometry",
         "Desítky kilometrů"
       ],
-      "displayAnswer": "Desítky kilometrů",
-      "hint": "V ČR běželo CDMA v nízkém pásmu 450 MHz, které se šíří daleko podobně jako GSM/UMTS.",
-      "explanation": "Díky provozu v nízkých kmitočtových pásmech (v ČR 450 MHz) mají základové stanice CDMA2000 velmi dobrý dosah — řádově desítky kilometrů (často kolem 20–30 km)."
+      "correct": [
+        3
+      ]
     },
     {
       "id": "q-296",
       "origNum": "296",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Jak se jmenuje 3 3/4 generace mobilních sítí, kterou používá operátor O2?",
-      "type": "input",
-      "accepted": [
-        "HSUPA"
-      ],
-      "displayAnswer": "HSUPA",
+      "type": "single",
       "hint": "3,5G zrychlilo download (D); 3,75G k němu přidalo rychlý upload (U).",
-      "explanation": "HSUPA (High-Speed Uplink Packet Access) bývá označována jako 3,75G (3 3/4G), protože po zrychlení stahování (HSDPA) přidala rychlý paketový přenos i ve směru k síti (uplink)."
+      "explanation": "HSUPA (High-Speed Uplink Packet Access) bývá označována jako 3,75G (3 3/4G), protože po zrychlení stahování (HSDPA) přidala rychlý paketový přenos i ve směru k síti (uplink).",
+      "options": [
+        "HSDPA",
+        "HSUPA",
+        "EDGE",
+        "LTE"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-297",
       "origNum": "297",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Jak se jmenuje 3 1/2 generace mobilních sítí, kterou používá operátor O2?",
-      "type": "input",
-      "accepted": [
-        "HSDPA"
-      ],
-      "displayAnswer": "HSDPA",
+      "type": "single",
       "hint": "První velké zrychlení UMTS se zaměřilo na směr k uživateli — tedy „Downlink“.",
-      "explanation": "HSDPA (High-Speed Downlink Packet Access) je označována jako 3,5G (3 1/2G), protože výrazně zvýšila rychlost stahování dat v sítích UMTS oproti základnímu Rel-99."
+      "explanation": "HSDPA (High-Speed Downlink Packet Access) je označována jako 3,5G (3 1/2G), protože výrazně zvýšila rychlost stahování dat v sítích UMTS oproti základnímu Rel-99.",
+      "options": [
+        "GPRS",
+        "EDGE",
+        "HSDPA",
+        "HSUPA"
+      ],
+      "correct": [
+        2
+      ]
     },
     {
       "id": "q-299",
@@ -5578,13 +6329,18 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "301",
       "subtopic": "Doplňková ze zkoušky",
       "question": "V jakých frekvenčních pásmech se uskutečňují přenosy v mobilních sítích UMTS v ČR (MHz):",
-      "type": "input",
-      "accepted": [
+      "type": "single",
+      "hint": "Klasické evropské „IMT“ pásmo pro 3G — těsně nad dvěma gigahertzy.",
+      "explanation": "V Evropě včetně ČR bylo pro komerční sítě UMTS primárně vyčleněno licencované pásmo 2100 MHz (1920–1980 MHz uplink a 2110–2170 MHz downlink).",
+      "options": [
+        "450",
+        "900",
+        "1800",
         "2100"
       ],
-      "displayAnswer": "2100",
-      "hint": "Klasické evropské „IMT“ pásmo pro 3G — těsně nad dvěma gigahertzy.",
-      "explanation": "V Evropě včetně ČR bylo pro komerční sítě UMTS primárně vyčleněno licencované pásmo 2100 MHz (1920–1980 MHz uplink a 2110–2170 MHz downlink)."
+      "correct": [
+        3
+      ]
     },
     {
       "id": "q-302",
@@ -5604,65 +6360,86 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "307",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Radiové kanály u WiMaxu je možné slučovat.",
-      "type": "input",
-      "accepted": [
-        "Pravda"
-      ],
-      "displayAnswer": "Pravda",
+      "type": "single",
       "hint": "Vzpomeň si na otázku o pěti 20MHz kanálech pro 375 Mb/s — WiMax umí kanály spojovat pro vyšší rychlost.",
-      "explanation": "WiMax podporuje agregaci (slučování) více rádiových kanálů, aby bylo možné dosáhnout vyšší celkové přenosové kapacity."
+      "explanation": "WiMax podporuje agregaci (slučování) více rádiových kanálů, aby bylo možné dosáhnout vyšší celkové přenosové kapacity.",
+      "options": [
+        "Pravda",
+        "Nepravda"
+      ],
+      "correct": [
+        0
+      ]
     },
     {
       "id": "q-308",
       "origNum": "308",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Radiové kanály u WiMaxu je možné rozdělovat.",
-      "type": "input",
-      "accepted": [
-        "Pravda"
-      ],
-      "displayAnswer": "Pravda",
+      "type": "single",
       "hint": "Šířka kanálu WiMaxu je flexibilní (1,25 až 20 MHz) podle toho, kolik spektra má operátor k dispozici.",
-      "explanation": "Díky škálovatelné technologii SOFDMA lze rádiové kanály WiMaxu pružně dělit na užší podkanály podle dostupného frekvenčního pásma a potřeb sítě."
+      "explanation": "Díky škálovatelné technologii SOFDMA lze rádiové kanály WiMaxu pružně dělit na užší podkanály podle dostupného frekvenčního pásma a potřeb sítě.",
+      "options": [
+        "Pravda",
+        "Nepravda"
+      ],
+      "correct": [
+        0
+      ]
     },
     {
       "id": "q-309",
       "origNum": "309",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Jaká je řádově maximální přenosová rychlost u WiMaxu na jeden 20 MHz kanál v Mb/s:",
-      "type": "input",
-      "accepted": [
-        "desítky"
-      ],
-      "displayAnswer": "desítky",
+      "type": "single",
       "hint": "Kolem 70–75 Mb/s na jeden 20MHz kanál — jaký je to řád?",
-      "explanation": "Jeden 20MHz kanál v síti WiMax poskytuje teoretickou rychlost přibližně 70–75 Mb/s, což představuje řádově desítky Mb/s."
+      "explanation": "Jeden 20MHz kanál v síti WiMax poskytuje teoretickou rychlost přibližně 70–75 Mb/s, což představuje řádově desítky Mb/s.",
+      "options": [
+        "Jednotky",
+        "Desítky",
+        "Stovky",
+        "Tisíce"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-310",
       "origNum": "310",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Jaký je řádově maximální dosah základové stanice u připojení do Internetu pomocí WiMax v otevřeném terénu:",
-      "type": "input",
-      "accepted": [
-        "desítky kilometrů"
-      ],
-      "displayAnswer": "desítky kilometrů",
+      "type": "single",
       "hint": "Konkrétní hodnota pro otevřený terén je až 50 km — vyjádři ji řádově.",
-      "explanation": "V otevřeném terénu s přímou viditelností dosahuje WiMax až kolem 50 km, tedy řádově desítek kilometrů."
+      "explanation": "V otevřeném terénu s přímou viditelností dosahuje WiMax až kolem 50 km, tedy řádově desítek kilometrů.",
+      "options": [
+        "Desítky metrů",
+        "Stovky metrů",
+        "Kilometry",
+        "Desítky kilometrů"
+      ],
+      "correct": [
+        3
+      ]
     },
     {
       "id": "q-311",
       "origNum": "311",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Jaký je řádově maximální dosah základové stanice u připojení do Internetu pomocí WiMax v husté zástavbě:",
-      "type": "input",
-      "accepted": [
-        "kilometry"
-      ],
-      "displayAnswer": "kilometry",
+      "type": "single",
       "hint": "Ve městě je střed intervalu kolem 4 km — jaký je to řád?",
-      "explanation": "V husté zástavbě s překážkami (bez přímé viditelnosti) klesá dosah základové stanice WiMax na jednotky kilometrů (typicky 3–5 km)."
+      "explanation": "V husté zástavbě s překážkami (bez přímé viditelnosti) klesá dosah základové stanice WiMax na jednotky kilometrů (typicky 3–5 km).",
+      "options": [
+        "Desítky metrů",
+        "Stovky metrů",
+        "Kilometry",
+        "Desítky kilometrů"
+      ],
+      "correct": [
+        2
+      ]
     },
     {
       "id": "q-312",
@@ -5706,91 +6483,126 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "250",
       "subtopic": "Doplňková ze zkoušky",
       "question": "LDAP protokol je založen na doporučení",
-      "type": "input",
-      "accepted": [
-        "500"
-      ],
-      "displayAnswer": "500",
+      "type": "single",
       "hint": "Je to známý standard ITU-T pro adresářové služby řady X.xxx — kulatá pětistovka.",
-      "explanation": "LDAP (Lightweight Directory Access Protocol) vznikl jako odlehčený přístupový protokol nad protokolem TCP/IP k adresářovým službám definovaným standardem ITU-T X.500."
+      "explanation": "LDAP (Lightweight Directory Access Protocol) vznikl jako odlehčený přístupový protokol nad protokolem TCP/IP k adresářovým službám definovaným standardem ITU-T X.500.",
+      "options": [
+        "X.25",
+        "X.400",
+        "X.500",
+        "X.509"
+      ],
+      "correct": [
+        2
+      ]
     },
     {
       "id": "q-256",
       "origNum": "256",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Objekt FAI-ST v NDS naší univerzity je typu",
-      "type": "input",
-      "accepted": [
-        "Organizační jednotka"
-      ],
-      "displayAnswer": "Organizační jednotka",
+      "type": "single",
       "hint": "FAI-ST značí fakultu/ústav uvnitř univerzity — jaký kontejnerový objekt NDS se používá pod Organizací?",
-      "explanation": "Ve stromové struktuře NDS na UTB reprezentují fakulty a jejich části (jako FAI-ST) kontejnerové objekty typu Organizační jednotka (OU – Organizational Unit) pod nadřazenou organizací."
+      "explanation": "Ve stromové struktuře NDS na UTB reprezentují fakulty a jejich části (jako FAI-ST) kontejnerové objekty typu Organizační jednotka (OU – Organizational Unit) pod nadřazenou organizací.",
+      "options": [
+        "Organizace",
+        "Organizační jednotka",
+        "Server",
+        "Skupina"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-257",
       "origNum": "257",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Objekt NW-ORION v NDS naší univerzity je typu",
-      "type": "input",
-      "accepted": [
-        "Server"
-      ],
-      "displayAnswer": "Server",
+      "type": "single",
       "hint": "Předpona „NW-“ napovídá, že jde o samotný stroj běžící na NetWare.",
-      "explanation": "Objekt NW-ORION představuje v adresáři NDS fyzický NetWare server (koncový objekt typu Server), který poskytuje síťové a souborové služby."
+      "explanation": "Objekt NW-ORION představuje v adresáři NDS fyzický NetWare server (koncový objekt typu Server), který poskytuje síťové a souborové služby.",
+      "options": [
+        "Organizační jednotka",
+        "Logický disk",
+        "Server",
+        "Tiskový server"
+      ],
+      "correct": [
+        2
+      ]
     },
     {
       "id": "q-258",
       "origNum": "258",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Objekt NW-ORION_DATA v NDS naší univerzity je typu",
-      "type": "input",
-      "accepted": [
-        "Logický disk"
-      ],
-      "displayAnswer": "Logický disk",
+      "type": "single",
       "hint": "Když je za jménem serveru podtržítko a „DATA“ (nebo „SYS“), jde o svazek na tom serveru.",
-      "explanation": "V NDS se svazky (logické disky) na NetWare serveru pojmenovávají ve tvaru <NázevServeru>_<NázevSvazku>, takže NW-ORION_DATA je koncový objekt typu Logický disk (Volume)."
+      "explanation": "V NDS se svazky (logické disky) na NetWare serveru pojmenovávají ve tvaru <NázevServeru>_<NázevSvazku>, takže NW-ORION_DATA je koncový objekt typu Logický disk (Volume).",
+      "options": [
+        "Server",
+        "Logický disk",
+        "Organizační jednotka",
+        "Skupina"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-259",
       "origNum": "259",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Objekt SN: 301 645 920 v NDS naší univerzity je typu",
-      "type": "input",
-      "accepted": [
-        "Serverová licence"
-      ],
-      "displayAnswer": "Serverová licence",
+      "type": "single",
       "hint": "Prefix „SN:“ značí sériové číslo licence; číslo začínající trojkou patří samotnému serveru.",
-      "explanation": "V ukázkovém stromu NDS na UTB představuje objekt SN: 301 645 920 licenční certifikát typu Serverová licence (opravňující k provozu samotného NetWare serveru)."
+      "explanation": "V ukázkovém stromu NDS na UTB představuje objekt SN: 301 645 920 licenční certifikát typu Serverová licence (opravňující k provozu samotného NetWare serveru).",
+      "options": [
+        "Uživatelská licence",
+        "Serverová licence",
+        "Certifikační autorita",
+        "Logický disk"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-260",
       "origNum": "260",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Objekt SN: 405 326 571 v NDS naší univerzity je typu",
-      "type": "input",
-      "accepted": [
-        "Uživatelská licence"
-      ],
-      "displayAnswer": "Uživatelská licence",
+      "type": "single",
       "hint": "Opět sériové číslo licence („SN:“), ale na rozdíl od 301... jde u řady 405... o licence pro připojované lidi.",
-      "explanation": "V ukázkovém stromu NDS na UTB představuje objekt SN: 405 326 571 licenční certifikát typu Uživatelská licence (určující počet současně připojených uživatelů)."
+      "explanation": "V ukázkovém stromu NDS na UTB představuje objekt SN: 405 326 571 licenční certifikát typu Uživatelská licence (určující počet současně připojených uživatelů).",
+      "options": [
+        "Serverová licence",
+        "Skupinová politika",
+        "Uživatelská licence",
+        "Tisková fronta"
+      ],
+      "correct": [
+        2
+      ]
     },
     {
       "id": "q-261",
       "origNum": "261",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Objekt UTB v NDS naší univerzity je typu",
-      "type": "input",
-      "accepted": [
-        "Organizace"
-      ],
-      "displayAnswer": "Organizace",
+      "type": "single",
       "hint": "UTB je celá univerzita — nejvyšší běžný kontejner hned pod kořenem (Root) nebo zemí.",
-      "explanation": "V hierarchii NDS stojí celá instituce (Univerzita Tomáše Bati – UTB) jako kontejnerový objekt typu Organizace (O), do kterého se dále vnořují organizační jednotky."
+      "explanation": "V hierarchii NDS stojí celá instituce (Univerzita Tomáše Bati – UTB) jako kontejnerový objekt typu Organizace (O), do kterého se dále vnořují organizační jednotky.",
+      "options": [
+        "Země",
+        "Organizační jednotka",
+        "Organizace",
+        "Root"
+      ],
+      "correct": [
+        2
+      ]
     },
     {
       "id": "q-329",
@@ -5810,168 +6622,246 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "330",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Jak se jmenuje jádro NetWare na serveru",
-      "type": "input",
-      "accepted": [
-        "SERVER.EXE"
-      ],
-      "displayAnswer": "SERVER.EXE",
+      "type": "single",
       "hint": "NetWare startoval z DOSu spuštěním jediného hlavního EXE souboru s velmi přímočarým názvem.",
-      "explanation": "Jádro operačního systému Novell NetWare se spouští z DOSového prostředí příkazem SERVER.EXE, který převezme kontrolu nad hardwarem a zavede síťový operační systém."
+      "explanation": "Jádro operačního systému Novell NetWare se spouští z DOSového prostředí příkazem SERVER.EXE, který převezme kontrolu nad hardwarem a zavede síťový operační systém.",
+      "options": [
+        "KERNEL.NLM",
+        "NETWARE.SYS",
+        "SERVER.EXE",
+        "NDS.EXE"
+      ],
+      "correct": [
+        2
+      ]
     },
     {
       "id": "q-331",
       "origNum": "331",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Synchronizace času na NetWare",
-      "type": "selfcheck",
-      "answers": [
-        "Je nutná pro časové značky u událostí v NDS",
-        "Udržuje stejný čas na stanicích i přes časová pásma + Udržuje stejný čas na serverech i přes časová pásma + Je nutná pro služby NDS a některé síťové aplikace"
-      ],
+      "type": "multi",
       "hint": "Vzpomeň si, proč distribuovaná databáze NDS potřebuje přesná časová razítka napříč všemi servery i stanicemi.",
-      "explanation": "Synchronizace času v NetWare udržuje jednotný čas na serverech i stanicích napříč časovými pásmy, protože NDS a další síťové služby potřebují přesné časové značky pro správné řazení a replikaci událostí."
+      "explanation": "Synchronizace času v NetWare udržuje jednotný čas na serverech i stanicích napříč časovými pásmy, protože NDS a další síťové služby potřebují přesné časové značky pro správné řazení a replikaci událostí.",
+      "options": [
+        "Je nutná pro časové značky u událostí v NDS",
+        "Vyžaduje, aby všechny servery ležely ve stejném časovém pásmu",
+        "Udržuje stejný čas na stanicích i přes časová pásma",
+        "Udržuje stejný čas na serverech i přes časová pásma",
+        "Slouží pouze k zobrazení času na spořiči obrazovky serveru",
+        "Je nutná pro služby NDS a některé síťové aplikace"
+      ],
+      "correct": [
+        0,
+        2,
+        3,
+        5
+      ]
     },
     {
       "id": "q-332",
       "origNum": "332",
       "subtopic": "Doplňková ze zkoušky",
       "question": "NetWare server je možné z konzoly serveru ovládat pomocí",
-      "type": "selfcheck",
-      "answers": [
-        "Systémové konzoly: riadkovými príkazmi a dialog. Utilitami",
-        "Grafické konzoly (X Server): ConsoleOne, Netware Remote Manager"
-      ],
+      "type": "multi",
       "hint": "Kromě textového příkazového řádku (a NLM utilit) umí novější NetWare i grafické rozhraní s X Serverem.",
-      "explanation": "NetWare server lze ovládat přes textovou systémovou konzolu (řádkové příkazy a dialogové NLM utility) i přes grafickou konzolu (X Server) s nástroji jako ConsoleOne nebo NetWare Remote Manager."
+      "explanation": "NetWare server lze ovládat přes textovou systémovou konzolu (řádkové příkazy a dialogové NLM utility) i přes grafickou konzolu (X Server) s nástroji jako ConsoleOne nebo NetWare Remote Manager.",
+      "options": [
+        "Systémové konzoly: řádkovými příkazy a dialogovými utilitami",
+        "Rozhraní PowerShell integrovaného v jádru NetWare",
+        "Grafické konzoly (X Server): ConsoleOne, NetWare Remote Manager",
+        "Správce služeb Active Directory (ADUC)",
+        "Konfiguračního nástroje systemd-ctl"
+      ],
+      "correct": [
+        0,
+        2
+      ]
     },
     {
       "id": "q-333",
       "origNum": "333",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Každá vývojová verze Windows má odlišného NetWare klienta",
-      "type": "input",
-      "accepted": [
-        "Pravda"
-      ],
-      "displayAnswer": "Pravda",
+      "type": "single",
       "hint": "Rozdíly mezi jádry Windows (9x, NT, 2000/XP, Vista…) vyžadovaly vždy odpovídající síťový klient.",
-      "explanation": "Protože se architektura síťové vrstvy a přihlašování mezi jednotlivými vývojovými větvemi Windows zásadně lišila, dodával Novell pro každou řadu Windows samostatnou verzi NetWare klienta."
+      "explanation": "Protože se architektura síťové vrstvy a přihlašování mezi jednotlivými vývojovými větvemi Windows zásadně lišila, dodával Novell pro každou řadu Windows samostatnou verzi NetWare klienta.",
+      "options": [
+        "Pravda",
+        "Nepravda"
+      ],
+      "correct": [
+        0
+      ]
     },
     {
       "id": "q-334",
       "origNum": "334",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Které základní konfigurační soubory používá vlastní NetWare na serveru",
-      "type": "selfcheck",
-      "answers": [
-        "AUTOEXEC.NCF + STARTUP.NCF"
-      ],
+      "type": "multi",
       "hint": "Jeden se spouští při startu jádra (ovladače disků), druhý po naběhnutí systému (síť a služby) — oba mají třípísmennou příponu pro NetWare Command File.",
-      "explanation": "NetWare používá dva základní konfigurační skripty: STARTUP.NCF (zavádí diskové ovladače a základní parametry při startu) a AUTOEXEC.NCF (konfiguruje jméno serveru, síťové protokoly a spouští NLM služby)."
+      "explanation": "NetWare používá dva základní konfigurační skripty: STARTUP.NCF (zavádí diskové ovladače a základní parametry při startu) a AUTOEXEC.NCF (konfiguruje jméno serveru, síťové protokoly a spouští NLM služby).",
+      "options": [
+        "CONFIG.SYS",
+        "AUTOEXEC.NCF",
+        "SYSTEM.INI",
+        "STARTUP.NCF",
+        "AUTOEXEC.BAT"
+      ],
+      "correct": [
+        1,
+        3
+      ]
     },
     {
       "id": "q-335",
       "origNum": "335",
       "subtopic": "Doplňková ze zkoušky",
       "question": "NetWare na serveru se spouští",
-      "type": "input",
-      "accepted": [
-        "z DOSu"
-      ],
-      "displayAnswer": "z DOSu",
+      "type": "single",
       "hint": "Před naběhnutím SERVER.EXE musí na serveru nejprve nabootovat starý známý diskový operační systém.",
-      "explanation": "NetWare na serveru startuje z malého DOSového oddílu — nejprve naběhne DOS a z něj se spustí jádro SERVER.EXE, které převezme řízení systému."
+      "explanation": "NetWare na serveru startuje z malého DOSového oddílu — nejprve naběhne DOS a z něj se spustí jádro SERVER.EXE, které převezme řízení systému.",
+      "options": [
+        "přímo z BIOSu bez dalšího operačního systému",
+        "z DOSu",
+        "z jádra Linuxu",
+        "z Windows NT"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-336",
       "origNum": "336",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Jaké typy kontejnerových objektů u Novellu od verze 4 znáte",
-      "type": "selfcheck",
-      "answers": [
-        "root",
-        "země",
-        "organizační jednotka + organizace"
-      ],
+      "type": "multi",
       "hint": "Jsou čtyři hlavní „složky“ stromu NDS: kořen, stát, celá firma/škola a její pododdělení.",
-      "explanation": "Od NetWare 4 (zavedení NDS) tvoří hierarchii stromu kontejnerové objekty: Root (kořen), Země (Country – C), Organizace (Organization – O) a Organizační jednotka (Organizational Unit – OU)."
+      "explanation": "Od NetWare 4 (zavedení NDS) tvoří hierarchii stromu kontejnerové objekty: Root (kořen), Země (Country – C), Organizace (Organization – O) a Organizační jednotka (Organizational Unit – OU).",
+      "options": [
+        "Root",
+        "Uživatel",
+        "Země",
+        "Organizace",
+        "Logický disk",
+        "Organizační jednotka"
+      ],
+      "correct": [
+        0,
+        2,
+        3,
+        5
+      ]
     },
     {
       "id": "q-337",
       "origNum": "337",
       "subtopic": "Doplňková ze zkoušky",
       "question": "U kterých souborů vytváří NetWare u klasického souborového systému Turbo FAT",
-      "type": "selfcheck",
-      "answers": [
-        "U souborů větších jak 64 AB"
-      ],
+      "type": "single",
       "hint": "Turbo FAT se zapíná až u větších souborů, které zabírají víc než 64 alokačních jednotek (AB).",
-      "explanation": "U souborů větších než 64 alokačních bloků (AB) vytváří klasický souborový systém NetWare indexovou tabulku Turbo FAT v paměti RAM, aby k jejich blokům nemusel procházet celý řetězec FAT sekvenčně."
+      "explanation": "U souborů větších než 64 alokačních bloků (AB) vytváří klasický souborový systém NetWare indexovou tabulku Turbo FAT v paměti RAM, aby k jejich blokům nemusel procházet celý řetězec FAT sekvenčně.",
+      "options": [
+        "U všech souborů na svazku bez rozdílu",
+        "U souborů větších jak 64 AB",
+        "U souborů menších jak 4 KB",
+        "Pouze u spustitelných souborů .NLM"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-338",
       "origNum": "338",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Síť se softwarem Netware je síť typu client to server",
-      "type": "input",
-      "accepted": [
-        "Pravda"
-      ],
-      "displayAnswer": "Pravda",
+      "type": "single",
       "hint": "NetWare je klasický centrální serverový OS, nikoli peer-to-peer síť.",
-      "explanation": "Síť s Novell NetWare funguje v architektuře klient–server, kde dedikované servery centrálně spravují soubory, tisk, uživatele a adresářové služby pro připojené klientské stanice."
+      "explanation": "Síť s Novell NetWare funguje v architektuře klient–server, kde dedikované servery centrálně spravují soubory, tisk, uživatele a adresářové služby pro připojené klientské stanice.",
+      "options": [
+        "Pravda",
+        "Nepravda"
+      ],
+      "correct": [
+        0
+      ]
     },
     {
       "id": "q-339",
       "origNum": "339",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Jak se jmenuje systémová databáza Netware ve verzi 6",
-      "type": "input",
-      "accepted": [
-        "eDirectory"
-      ],
-      "displayAnswer": "eDirectory",
+      "type": "single",
       "hint": "NDS se ve verzi 6 přejmenovala — před „Directory“ přibylo moderní malé písmeno „e“.",
-      "explanation": "Novell přejmenoval svou adresářovou službu NDS (Novell Directory Services) na eDirectory, která v NetWare 6 slouží jako hlavní multiplatformní adresářová a systémová databáze."
+      "explanation": "Novell přejmenoval svou adresářovou službu NDS (Novell Directory Services) na eDirectory, která v NetWare 6 slouží jako hlavní multiplatformní adresářová a systémová databáze.",
+      "options": [
+        "Bindery",
+        "Active Directory",
+        "eDirectory",
+        "OpenLDAP"
+      ],
+      "correct": [
+        2
+      ]
     },
     {
       "id": "q-340",
       "origNum": "340",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Klasický souborový systém Netware na serveru je založen na technologii",
-      "type": "input",
-      "accepted": [
-        "DET, FAT a turbo FAT"
-      ],
-      "displayAnswer": "DET, FAT a turbo FAT",
+      "type": "single",
       "hint": "Kombinuje tabulku adresářových položek (DET), alokační tabulku (FAT) a její zrychlenou variantu pro velké soubory.",
-      "explanation": "Klasický souborový systém NetWare (NWFS) stojí na tabulce adresářových položek DET (Directory Entry Table), alokační tabulce FAT (File Allocation Table) a indexu Turbo FAT pro rychlý přístup k velkým souborům."
+      "explanation": "Klasický souborový systém NetWare (NWFS) stojí na tabulce adresářových položek DET (Directory Entry Table), alokační tabulce FAT (File Allocation Table) a indexu Turbo FAT pro rychlý přístup k velkým souborům.",
+      "options": [
+        "NTFS, MFT a žurnálování",
+        "DET, FAT a turbo FAT",
+        "Inode, superblok a ext3",
+        "NSS, paměťové fondy a svazky"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-341",
       "origNum": "341",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Které typy souborů jsou spustitelné (strojový kód) nebo proveditelé (dávkové soubory) na NetWare serveru",
-      "type": "selfcheck",
-      "answers": [
-        "NCF",
-        "EXE"
-      ],
+      "type": "multi",
       "hint": "Vzpomeň si na příponu dávkových skriptů NetWare (NetWare Command File) a na klasickou DOSovskou příponu spustitelných programů.",
-      "explanation": "Na NetWare serveru se jako proveditelné dávkové skripty používají soubory .NCF (NetWare Command File) a jako spustitelný strojový kód z DOSového základu soubory .EXE (samotné moduly v běžícím jádru pak mají příponu .NLM)."
+      "explanation": "Na NetWare serveru se jako proveditelné dávkové skripty používají soubory .NCF (NetWare Command File) a jako spustitelný strojový kód z DOSového základu soubory .EXE (samotné moduly v běžícím jádru pak mají příponu .NLM).",
+      "options": [
+        "DLL",
+        "NCF",
+        "INI",
+        "EXE",
+        "CFG"
+      ],
+      "correct": [
+        1,
+        3
+      ]
     },
     {
       "id": "q-342",
       "origNum": "342",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Do které verze doznal Novell Netware zásadních změn ve struktuře",
-      "type": "input",
-      "accepted": [
-        "4"
-      ],
-      "displayAnswer": "4",
+      "type": "single",
       "hint": "Právě v této verzi Novell opustil starou plochou databázi Bindery a přišel se stromovou NDS.",
-      "explanation": "Verze Novell NetWare 4 přinesla největší architektonický zlom — nahradila lokální serverovou databázi Bindery distribuovanou stromovou adresářovou službou NDS (Novell Directory Services)."
+      "explanation": "Verze Novell NetWare 4 přinesla největší architektonický zlom — nahradila lokální serverovou databázi Bindery distribuovanou stromovou adresářovou službou NDS (Novell Directory Services).",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "6"
+      ],
+      "correct": [
+        2
+      ]
     },
     {
       "id": "q-343",
@@ -5991,139 +6881,215 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "origNum": "344",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Licence NetWare 6.x jsou vázány na server",
-      "type": "input",
-      "accepted": [
+      "type": "single",
+      "hint": "V NetWare 6 se licencování přesunulo ze serverů přímo na lidi (uživatelské objekty v eDirectory).",
+      "explanation": "NetWare 6.x zavedl uživatelské licencování (User-based licensing), kde jsou licence vázány na uživatelské účty v eDirectory, nikoli na jednotlivé servery, takže jeden uživatel může bez dalších licencí přistupovat k více serverům.",
+      "options": [
+        "Pravda",
         "Nepravda"
       ],
-      "displayAnswer": "Nepravda",
-      "hint": "V NetWare 6 se licencování přesunulo ze serverů přímo na lidi (uživatelské objekty v eDirectory).",
-      "explanation": "NetWare 6.x zavedl uživatelské licencování (User-based licensing), kde jsou licence vázány na uživatelské účty v eDirectory, nikoli na jednotlivé servery, takže jeden uživatel může bez dalších licencí přistupovat k více serverům."
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-345",
       "origNum": "345",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Jaký algoritmus používá NetWare u tabulky DET pro rychlý odhad umístění adresářové položky",
-      "type": "input",
-      "accepted": [
-        "Hashovací"
-      ],
-      "displayAnswer": "Hashovací",
+      "type": "single",
       "hint": "Jde o matematický výpočet, který ze jména souboru rovnou spočítá přibližnou pozici v tabulce (stejně jako u slovníků v programování).",
-      "explanation": "Pro bleskové vyhledávání v adresářové tabulce DET používá NetWare hashovací algoritmus (directory hashing), který ze jména souboru vypočítá přímý index do paměti bez nutnosti procházet celou tabulku."
+      "explanation": "Pro bleskové vyhledávání v adresářové tabulce DET používá NetWare hashovací algoritmus (directory hashing), který ze jména souboru vypočítá přímý index do paměti bez nutnosti procházet celou tabulku.",
+      "options": [
+        "Binární vyhledávání",
+        "Hashovací",
+        "Bublinkové řazení",
+        "Sekvenční průchod"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-346",
       "origNum": "346",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Jaké typy koncových objektů u Novellu od verze 4 znáte",
-      "type": "selfcheck",
-      "answers": [
+      "type": "multi",
+      "hint": "Listové (koncové) objekty jsou konkrétní lidé, stroje, svazky a tiskové prvky v síti — nic dalšího už do nich nevnoříš.",
+      "explanation": "Koncové (listové) objekty v NDS nemohou obsahovat další objekty a reprezentují konkrétní síťové zdroje: Uživatel, Skupina, Šablona, Server, Logický disk, Tiskárna, Tisková fronta a Tiskový server.",
+      "options": [
         "Tiskárna",
+        "Organizační jednotka",
         "Logický disk",
         "Skupina",
-        "Tisková fronta + Šablona",
-        "Tiskový server + Server",
+        "Tisková fronta",
+        "Šablona",
+        "Organizace",
+        "Tiskový server",
+        "Server",
         "Uživatel"
       ],
-      "hint": "Listové (koncové) objekty jsou konkrétní lidé, stroje, svazky a tiskové prvky v síti — nic dalšího už do nich nevnoříš.",
-      "explanation": "Koncové (listové) objekty v NDS nemohou obsahovat další objekty a reprezentují konkrétní síťové zdroje: Uživatel, Skupina, Šablona, Server, Logický disk, Tiskárna, Tisková fronta a Tiskový server."
+      "correct": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9
+      ]
     },
     {
       "id": "q-347",
       "origNum": "347",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Jaké jsou výhody NDPS pro tisky na NetWare",
-      "type": "selfcheck",
-      "answers": [
-        "Integrace se službami NDS",
-        "Jednoduchá centralizovaná správa tiskových prostředků + Automatická instalace ovladačů tiskáren",
-        "Nové volby pro konfiguraci tiskáren a tisk. Jobů",
-        "Obousměrná výměna informací mezi klienty a tiskárnami + Nezávislost na komunikačním protokolu"
-      ],
+      "type": "multi",
       "hint": "NDPS nahradilo staré tiskové fronty — přineslo hlavně napojení na NDS, centrální správu, automatické ovladače a obousměrnou komunikaci.",
-      "explanation": "NDPS (Novell Distributed Print Services) modernizovalo tisk díky plné integraci do NDS, centralizované správě, automatické instalaci ovladačů na klienty, obousměrné komunikaci s tiskárnou (hlášení chyb/papíru), rozšířenému nastavení úloh a nezávislosti na protokolu."
+      "explanation": "NDPS (Novell Distributed Print Services) modernizovalo tisk díky plné integraci do NDS, centralizované správě, automatické instalaci ovladačů na klienty, obousměrné komunikaci s tiskárnou (hlášení chyb/papíru), rozšířenému nastavení úloh a nezávislosti na protokolu.",
+      "options": [
+        "Integrace se službami NDS",
+        "Jednoduchá centralizovaná správa tiskových prostředků",
+        "Vyžaduje ruční instalaci ovladačů na každé klientské stanici",
+        "Automatická instalace ovladačů tiskáren",
+        "Nové volby pro konfiguraci tiskáren a tiskových úloh",
+        "Podporuje výhradně jednosměrný tisk přes paralelní port LPT",
+        "Obousměrná výměna informací mezi klienty a tiskárnami",
+        "Nezávislost na komunikačním protokolu"
+      ],
+      "correct": [
+        0,
+        1,
+        3,
+        4,
+        6,
+        7
+      ]
     },
     {
       "id": "q-348",
       "origNum": "348",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Správná posloupnost bloků v NetWare NSS souborového systému je",
-      "type": "selfcheck",
-      "answers": [
-        "Fyzické disky – diskové oblasti NSS – paměťové fondy – logické disky"
-      ],
+      "type": "single",
       "hint": "Postupuj od hardwaru nahoru: fyzické disky → oddíly NSS → společný bazén (fond) → finální svazky.",
-      "explanation": "Souborový systém NSS (Novell Storage Services) vrství úložiště od hardwaru k uživateli v pořadí: fyzické disky → diskové oblasti NSS (partitions) → paměťové fondy (pools) → logické disky (volumes), které sdílejí volné místo ve fondu."
+      "explanation": "Souborový systém NSS (Novell Storage Services) vrství úložiště od hardwaru k uživateli v pořadí: fyzické disky → diskové oblasti NSS (partitions) → paměťové fondy (pools) → logické disky (volumes), které sdílejí volné místo ve fondu.",
+      "options": [
+        "Fyzické disky – paměťové fondy – diskové oblasti NSS – logické disky",
+        "Fyzické disky – diskové oblasti NSS – paměťové fondy – logické disky",
+        "Diskové oblasti NSS – fyzické disky – logické disky – paměťové fondy",
+        "Logické disky – paměťové fondy – diskové oblasti NSS – fyzické disky"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-349",
       "origNum": "349",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Z kterých součástí se skládá NetWare klient ODI pro IPX/SPX protokol",
-      "type": "selfcheck",
-      "answers": [
+      "type": "multi",
+      "hint": "Vrstvená architektura ODI odděluje hardware od protokolů: dole ovladač síťovky, uprostřed spojovací vrstva a nahoře virtuální načitatelné moduly.",
+      "explanation": "NetWare klient ODI (Open Data-Link Interface) pro IPX/SPX se skládá ze samostatného ovladače síťové karty (MLID), propojovací vrstvy Link Support Layer (LSL) a virtuálních načitatelných modulů VLM (Virtual Loadable Modules).",
+      "options": [
         "Link Support Layer",
+        "NDIS wrapper pro Windows",
         "VLM moduly",
+        "Bindery emulátor",
         "Samostatný ovladač síťové karty"
       ],
-      "hint": "Vrstvená architektura ODI odděluje hardware od protokolů: dole ovladač síťovky, uprostřed spojovací vrstva a nahoře virtuální načitatelné moduly.",
-      "explanation": "NetWare klient ODI (Open Data-Link Interface) pro IPX/SPX se skládá ze samostatného ovladače síťové karty (MLID), propojovací vrstvy Link Support Layer (LSL) a virtuálních načitatelných modulů VLM (Virtual Loadable Modules)."
+      "correct": [
+        0,
+        2,
+        4
+      ]
     },
     {
       "id": "q-350",
       "origNum": "350",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Uveďte zkraktu novějšího tiskového systému na NetWare",
-      "type": "input",
-      "accepted": [
-        "NDPS"
-      ],
-      "displayAnswer": "NDPS",
+      "type": "single",
       "hint": "Čtyřpísmenná zkratka pro „Novell Distributed Print Services“.",
-      "explanation": "NDPS (Novell Distributed Print Services) je novější distribuovaný tiskový systém v NetWare, který nahradil složitý klasický systém tiskových front a přinesl obousměrnou komunikaci i automatickou distribuci ovladačů."
+      "explanation": "NDPS (Novell Distributed Print Services) je novější distribuovaný tiskový systém v NetWare, který nahradil složitý klasický systém tiskových front a přinesl obousměrnou komunikaci i automatickou distribuci ovladačů.",
+      "options": [
+        "NDS",
+        "NDPS",
+        "NCP",
+        "NWFS"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
       "id": "q-351",
       "origNum": "351",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Abych mohl mít přístup do NetWare svazku z aplikací pod Windows",
-      "type": "selfcheck",
-      "answers": [
-        "Namapovaný na DOSovské písmeno",
-        "Musím mít k němu odpovídající přístupová práva + Musí být namontovaný"
-      ],
+      "type": "multi",
       "hint": "Z pohledu serveru musí svazek běžet (být připojený), musíš mít oprávnění a Windows aplikace potřebují písmeno jednotky (např. F:).",
-      "explanation": "Aby mohla aplikace ve Windows pracovat se svazkem NetWare, musí být svazek na serveru namontovaný (mounted), uživatel k němu musí mít přidělená přístupová práva a na stanici musí být namapovaný na DOSovské písmeno disku."
+      "explanation": "Aby mohla aplikace ve Windows pracovat se svazkem NetWare, musí být svazek na serveru namontovaný (mounted), uživatel k němu musí mít přidělená přístupová práva a na stanici musí být namapovaný na DOSovské písmeno disku.",
+      "options": [
+        "Musí být namapovaný na DOSovské písmeno",
+        "Musí být naformátován souborovým systémem NTFS",
+        "Musím mít k němu odpovídající přístupová práva",
+        "Musí být namontovaný",
+        "Musí být sdílen výhradně přes protokol FTP"
+      ],
+      "correct": [
+        0,
+        2,
+        3
+      ]
     },
     {
       "id": "q-352",
       "origNum": "352",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Jaké výhody má NSS NetWare oproti klasickému souborovému systému",
-      "type": "selfcheck",
-      "answers": [
-        "Nezávislost velikostí RAM na velikosti logických disků + Rychlý přístup k datům bez ohledu na velikost souboru + Přímá podpora dalších souborových systémů",
+      "type": "multi",
+      "hint": "NSS řešilo hlavní slabiny starého NWFS: obří spotřebu RAM, pomalé startování/opravy a pevně rozdělené místo na svazcích.",
+      "explanation": "NSS (Novell Storage Services) na rozdíl od klasického NWFS nevyžaduje nárůst RAM s velikostí disků, umožňuje rychlé montování i opravy, dramaticky zvyšuje limity velikostí a počtu souborů, sdílí volný prostor v paměťových fondech a podporuje moderní média i další souborové systémy.",
+      "options": [
+        "Nezávislost velikosti RAM na velikosti logických disků",
+        "Rychlý přístup k datům bez ohledu na velikost souboru",
+        "Přímá podpora dalších souborových systémů",
+        "Omezení maximální velikosti svazku na 4 GB",
         "Podpora nových generací paměťových médií",
-        "Výrazné zvýšení max. Limitů",
+        "Výrazné zvýšení maximálních limitů",
         "Velmi rychlé montování, odmontování a oprava",
+        "Nutnost načítat celou tabulku FAT do operační paměti",
         "Možnost využít veškerý nevyužitý diskový prostor"
       ],
-      "hint": "NSS řešilo hlavní slabiny starého NWFS: obří spotřebu RAM, pomalé startování/opravy a pevně rozdělené místo na svazcích.",
-      "explanation": "NSS (Novell Storage Services) na rozdíl od klasického NWFS nevyžaduje nárůst RAM s velikostí disků, umožňuje rychlé montování i opravy, dramaticky zvyšuje limity velikostí a počtu souborů, sdílí volný prostor v paměťových fondech a podporuje moderní média i další souborové systémy."
+      "correct": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        8
+      ]
     },
     {
       "id": "q-353",
       "origNum": "353",
       "subtopic": "Doplňková ze zkoušky",
       "question": "Server s NetWare je nededikovaný server",
-      "type": "input",
-      "accepted": [
+      "type": "single",
+      "hint": "Na NetWare serveru se nepracuje jako na běžném kancelářském PC — slouží výhradně k poskytování síťových služeb.",
+      "explanation": "Server s Novell NetWare je dedikovaný (vyhrazený) server, který nelze současně používat jako běžnou pracovní stanici pro uživatelské aplikace; veškerý jeho výkon slouží síťovým službám.",
+      "options": [
+        "Pravda",
         "Nepravda"
       ],
-      "displayAnswer": "Nepravda",
-      "hint": "Na NetWare serveru se nepracuje jako na běžném kancelářském PC — slouží výhradně k poskytování síťových služeb.",
-      "explanation": "Server s Novell NetWare je dedikovaný (vyhrazený) server, který nelze současně používat jako běžnou pracovní stanici pro uživatelské aplikace; veškerý jeho výkon slouží síťovým službám."
+      "correct": [
+        1
+      ]
     }
   ]
 };
