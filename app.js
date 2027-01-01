@@ -697,7 +697,7 @@
   if (savedTheme === 'dark') document.body.classList.add('dark');
   const themeBtn = document.getElementById('themeToggle');
   function syncThemeBtn() {
-    themeBtn.textContent = document.body.classList.contains('dark') ? '☀️ Světlý režim' : '🌙 Tmavý režim';
+    themeBtn.textContent = document.body.classList.contains('dark') ? '☀️ Světlý' : '🌙 Tmavý';
   }
   syncThemeBtn();
   themeBtn.addEventListener('click', () => {
@@ -705,6 +705,178 @@
     localStorage.setItem(THEME_KEY, document.body.classList.contains('dark') ? 'dark' : 'light');
     syncThemeBtn();
   });
+
+  // --- Compact Hash & URL Sync ---
+  const allFcKeys = modules.flatMap(m => m.flashcards.map((_, i) => `${m.id}:${i}`));
+
+  function bytesToBase64Url(bytes) {
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  function base64UrlToBytes(str) {
+    let b64 = str.replace(/-/g, '+').replace(/_/g, '/');
+    while (b64.length % 4) b64 += '=';
+    const bin = atob(b64);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  function encodeProgressHash(st) {
+    // 2 bits per question (0=unseen, 1=correct, 2=wrong) for q-1..q-N
+    const maxQ = allQuestionsFlat.reduce((mx, q) => Math.max(mx, Number(q.origNum) || 0), 386);
+    const qBytes = new Uint8Array(Math.ceil((maxQ * 2) / 8));
+    for (let i = 1; i <= maxQ; i++) {
+      const val = st.answers[`q-${i}`] === 'correct' ? 1 : (st.answers[`q-${i}`] === 'wrong' ? 2 : 0);
+      if (val) {
+        const bitIdx = (i - 1) * 2;
+        qBytes[bitIdx >> 3] |= val << (bitIdx & 7);
+      }
+    }
+    let qLen = qBytes.length;
+    while (qLen > 0 && qBytes[qLen - 1] === 0) qLen--;
+
+    // 1 bit per flashcard
+    const fcBytes = new Uint8Array(Math.ceil(allFcKeys.length / 8));
+    allFcKeys.forEach((k, idx) => {
+      if (st.fcKnown[k]) fcBytes[idx >> 3] |= 1 << (idx & 7);
+    });
+    let fcLen = fcBytes.length;
+    while (fcLen > 0 && fcBytes[fcLen - 1] === 0) fcLen--;
+
+    const qPart = bytesToBase64Url(qBytes.subarray(0, qLen));
+    const fcPart = bytesToBase64Url(fcBytes.subarray(0, fcLen));
+    return fcPart ? `PPS1.${qPart}.${fcPart}` : `PPS1.${qPart}`;
+  }
+
+  function decodeProgressHash(raw) {
+    let s = String(raw || '').trim();
+    const m = s.match(/PPS1\.[A-Za-z0-9_-]*(?:\.[A-Za-z0-9_-]*)?/);
+    if (!m) throw new Error('Neplatný formát hashe (musí začínat na PPS1.).');
+    const parts = m[0].split('.');
+    const qBytes = parts[1] ? base64UrlToBytes(parts[1]) : new Uint8Array(0);
+    const fcBytes = parts[2] ? base64UrlToBytes(parts[2]) : new Uint8Array(0);
+
+    const answers = {};
+    for (let b = 0; b < qBytes.length; b++) {
+      for (let shift = 0; shift < 8; shift += 2) {
+        const val = (qBytes[b] >> shift) & 3;
+        if (val === 1 || val === 2) {
+          const qNum = b * 4 + (shift >> 1) + 1;
+          answers[`q-${qNum}`] = val === 1 ? 'correct' : 'wrong';
+        }
+      }
+    }
+
+    const fcKnown = {};
+    for (let b = 0; b < fcBytes.length; b++) {
+      for (let bit = 0; bit < 8; bit++) {
+        if ((fcBytes[b] >> bit) & 1) {
+          const key = allFcKeys[b * 8 + bit];
+          if (key) fcKnown[key] = true;
+        }
+      }
+    }
+    return { answers, fcKnown };
+  }
+
+  function applyImportedState(imported, mode) {
+    if (mode === 'replace') {
+      state = imported;
+    } else {
+      const mergedAnswers = { ...state.answers };
+      for (const [k, v] of Object.entries(imported.answers)) {
+        if (v === 'correct' || !mergedAnswers[k]) mergedAnswers[k] = v;
+      }
+      state = {
+        answers: mergedAnswers,
+        fcKnown: { ...state.fcKnown, ...imported.fcKnown }
+      };
+    }
+    saveState();
+    buildQuizQueue();
+    renderAll();
+  }
+
+  function showToast(msg) {
+    const el = document.createElement('div');
+    el.className = 'sync-toast';
+    el.textContent = msg;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 3500);
+  }
+
+  const syncModal = document.getElementById('syncModal');
+  const exportInput = document.getElementById('exportHashInput');
+  const importInput = document.getElementById('importHashInput');
+  const syncMsg = document.getElementById('syncMsg');
+
+  function openSyncModal() {
+    exportInput.value = encodeProgressHash(state);
+    importInput.value = '';
+    syncMsg.textContent = '';
+    syncModal.hidden = false;
+  }
+
+  document.getElementById('syncBtn').addEventListener('click', () => {
+    document.getElementById('sidebar').classList.remove('open');
+    openSyncModal();
+  });
+  document.getElementById('closeSyncModal').addEventListener('click', () => { syncModal.hidden = true; });
+  syncModal.addEventListener('click', e => { if (e.target === syncModal) syncModal.hidden = true; });
+
+  async function copyText(txt, okMsg) {
+    try {
+      await navigator.clipboard.writeText(txt);
+      syncMsg.style.color = 'var(--green)';
+      syncMsg.textContent = okMsg;
+    } catch (_) {
+      exportInput.select();
+      document.execCommand('copy');
+      syncMsg.style.color = 'var(--green)';
+      syncMsg.textContent = okMsg;
+    }
+  }
+
+  document.getElementById('copyHashBtn').addEventListener('click', () => {
+    copyText(exportInput.value, '✓ Hash zkopírován do schránky!');
+  });
+
+  document.getElementById('copyLinkBtn').addEventListener('click', () => {
+    const baseUrl = window.location.href.split('#')[0];
+    copyText(`${baseUrl}#sync=${exportInput.value}`, '✓ Přímý sync odkaz zkopírován! Stačí ho otevřít na druhém zařízení.');
+  });
+
+  function handleImport(mode) {
+    try {
+      const parsed = decodeProgressHash(importInput.value);
+      applyImportedState(parsed, mode);
+      exportInput.value = encodeProgressHash(state);
+      const cnt = Object.keys(parsed.answers).length;
+      syncMsg.style.color = 'var(--green)';
+      syncMsg.textContent = mode === 'replace'
+        ? `✓ Pokrok přepsán (${cnt} otázek).`
+        : `✓ Pokrok sloučen (${cnt} otázek z hashe).`;
+    } catch (err) {
+      syncMsg.style.color = 'var(--red)';
+      syncMsg.textContent = '✗ ' + err.message;
+    }
+  }
+
+  document.getElementById('importMergeBtn').addEventListener('click', () => handleImport('merge'));
+  document.getElementById('importReplaceBtn').addEventListener('click', () => handleImport('replace'));
+
+  // Auto-import if opened via #sync=PPS1....
+  if (window.location.hash && window.location.hash.includes('sync=PPS1.')) {
+    try {
+      const parsed = decodeProgressHash(window.location.hash);
+      applyImportedState(parsed, 'merge');
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+      showToast(`✓ Pokrok synchronizován (${Object.keys(parsed.answers).length} otázek)!`);
+    } catch (_) {}
+  }
 
   // Reset
   document.getElementById('resetProgressBtn').addEventListener('click', () => {

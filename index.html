@@ -29,10 +29,44 @@
       <nav class="module-nav" id="activeModulesNav"></nav>
 
       <div class="sidebar-footer">
-        <button class="btn-ghost btn-sm" id="themeToggle" title="Přepnout světlý/tmavý režim">🌙 Tmavý režim</button>
-        <button class="btn-ghost btn-sm danger-text" id="resetProgressBtn" title="Smazat uložený pokrok">↺ Reset</button>
+        <button class="btn-ghost btn-sm" id="syncBtn" title="Synchronizovat pokrok mezi PC a telefonem">🔄 Sync</button>
+        <button class="btn-ghost btn-sm" id="themeToggle" title="Přepnout světlý/tmavý režim">🌙 Tmavý</button>
+        <button class="btn-ghost btn-sm danger-text" id="resetProgressBtn" title="Smazat uložený pokrok">↺</button>
       </div>
     </aside>
+
+    <div class="modal-backdrop" id="syncModal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
+        <div class="modal-header">
+          <h2 id="syncModalTitle" style="margin:0;font-size:18px;">🔄 Synchronizace (PC ↔ telefon)</h2>
+          <button class="btn-ghost btn-sm" id="closeSyncModal" aria-label="Zavřít">✕</button>
+        </div>
+        <p class="lead" style="font-size:13px;margin:6px 0 14px;">
+          Zkopíruj krátký <strong>hash kód</strong> nebo <strong>přímý odkaz</strong> (stačí si ho poslat na telefon a kliknout na něj).
+        </p>
+
+        <label class="sync-label">Tvůj aktuální sync hash:</label>
+        <div class="sync-row">
+          <input type="text" class="text-input sync-code" id="exportHashInput" readonly />
+        </div>
+        <div class="sync-btn-row">
+          <button class="btn-primary btn-sm" id="copyHashBtn">📋 Kopírovat hash</button>
+          <button class="btn-secondary btn-sm" id="copyLinkBtn">🔗 Kopírovat přímý odkaz</button>
+        </div>
+
+        <hr class="sync-divider" />
+
+        <label class="sync-label" for="importHashInput">Načíst hash z jiného zařízení:</label>
+        <div class="sync-row">
+          <input type="text" class="text-input sync-code" id="importHashInput" placeholder="Vlož PPS1.… nebo celý sync odkaz" autocomplete="off" />
+        </div>
+        <div class="sync-btn-row">
+          <button class="btn-primary btn-sm" id="importMergeBtn">✓ Sloučit s mým pokrokem</button>
+          <button class="btn-secondary btn-sm" id="importReplaceBtn">↻ Přepsat vše</button>
+        </div>
+        <div class="sync-msg" id="syncMsg"></div>
+      </div>
+    </div>
 
     <main class="main-content" id="mainContent">
       <header class="topbar">
