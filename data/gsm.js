@@ -228,14 +228,28 @@ window.STUDY_MODULES.push({
 
     <div class="card">
       <h2>🧩 5. Jak poznat 5 typů burstů na obrázku</h2>
-      <p>U zkoušky se objevují 4 obrázky burstů. Stačí se podívat na <strong>prostředek / výrazný prvek</strong> obrázku:</p>
-      <ol>
-        <li><strong>Normální burst:</strong> Symetrický, uprostřed <em>Tréninková sekvence</em>, po stranách <em>SF</em> (Stealing Flags), <em>DATA</em> a <em>TB</em> (začíná na 2).</li>
-        <li><strong>Burst pro kmitočtovou korekci (FCCH):</strong> Jeden obrovský blok s nápisem <strong>Nulové bity</strong> (142 nul) – poznáš na první pohled!</li>
-        <li><strong>Synchronizační burst:</strong> Uprostřed dlouhá <strong>Rozšířená tréninková sekvence</strong> (64 bitů), kolem ní <em>Kódovaná data</em> a <em>TB</em>.</li>
-        <li><strong>Přístupový burst (Access):</strong> Výrazně kratší s velkou <strong>přídavnou ochrannou dobou</strong> na konci (aby se trefil do slotu, když mobil ještě nezná svou vzdálenost od BTS).</li>
-        <li><strong>Prázdný burst (Dummy):</strong> Vyplňuje nevyužité sloty.</li>
-      </ol>
+      <p>U zkoušky se objevují tyto 4 obrázky burstů. Stačí se podívat na <strong>prostředek / výrazný prvek</strong>:</p>
+      <div class="burst-gallery">
+        <div class="burst-item">
+          <div><strong>1. Normální burst:</strong> Symetrický, uprostřed <em>Tréninková sekvence</em>, po stranách <em>SF</em> (Stealing Flags), <em>DATA</em> a <em>TB</em> (začíná na 2).</div>
+          <img class="learn-img" src="images/zkouskaPocitacoveSite_otazky/zkouska_with_imgs-8_1.jpg" alt="Normální burst" loading="lazy" />
+        </div>
+        <div class="burst-item">
+          <div><strong>2. Burst pro kmitočtovou korekci (FCCH):</strong> Jeden obrovský blok s nápisem <strong>Nulové bity</strong> (142 nul) – poznáš na první pohled!</div>
+          <img class="learn-img" src="images/zkouskaPocitacoveSite_otazky/zkouska_with_imgs-8_4.png" alt="Burst pro kmitočtovou korekci" loading="lazy" />
+        </div>
+        <div class="burst-item">
+          <div><strong>3. Synchronizační burst:</strong> Uprostřed dlouhá <strong>Rozšířená tréninková sekvence</strong> (64 bitů), kolem ní <em>Kódovaná data</em> a <em>TB</em>.</div>
+          <img class="learn-img" src="images/zkouskaPocitacoveSite_otazky/zkouska_with_imgs-8_2.jpg" alt="Synchronizační burst" loading="lazy" />
+        </div>
+        <div class="burst-item">
+          <div><strong>4. Přístupový burst (Access):</strong> Výrazně kratší s velkou <strong>přídavnou ochrannou dobou</strong> na konci (aby se trefil do slotu, když mobil ještě nezná svou vzdálenost od BTS).</div>
+          <img class="learn-img" src="images/zkouskaPocitacoveSite_otazky/zkouska_with_imgs-8_3.jpg" alt="Přístupový burst" loading="lazy" />
+        </div>
+        <div class="burst-item">
+          <div><strong>5. Prázdný burst (Dummy):</strong> Vyplňuje nevyužité sloty (nemá samostatný obrázek v testech).</div>
+        </div>
+      </div>
     </div>
   `,
   cheatGroups: [
