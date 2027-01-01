@@ -1048,9 +1048,29 @@ code {
   .quiz-card { padding: 16px 14px; }
   .quiz-question { font-size: 16px; }
   .option-btn { padding: 12px; font-size: 14px; min-height: 46px; }
-  .quiz-actions { gap: 8px; }
-  .quiz-actions button { min-height: 44px; }
-  .quiz-actions .btn-primary { width: 100%; }
+  .quiz-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .quiz-actions button {
+    min-height: 44px;
+    padding: 8px 10px;
+    font-size: 13px;
+    text-align: center;
+    justify-content: center;
+  }
+  .quiz-actions #submitQuizBtn,
+  .quiz-actions #scRevealBtn {
+    grid-column: 1 / -1;
+    width: 100%;
+    font-size: 14px;
+  }
+  .quiz-actions .btn-ghost {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
   .quiz-nav-footer { gap: 10px; }
   .quiz-nav-footer button { flex: 1; min-height: 44px; }
   .next-step-bar { flex-direction: column; align-items: stretch; }
