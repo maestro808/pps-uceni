@@ -675,7 +675,9 @@
   function advanceQuiz(delta) {
     clearAutoNext();
     const isWrongView = viewMode === 'globalWrong' || (viewMode === 'module' && quizFilter === 'wrong');
-    if (isWrongView && quizSubmitted && quizWasCorrect && quizQueue.length > 0) {
+    const isUnseenView = viewMode === 'module' && quizFilter === 'unseen';
+    const shouldRemove = quizSubmitted && quizQueue.length > 0 && ((isWrongView && quizWasCorrect) || isUnseenView);
+    if (shouldRemove) {
       quizQueue.splice(quizPos, 1);
       if (quizQueue.length === 0) {
         quizPos = 0;
@@ -763,7 +765,8 @@
     renderAll();
 
     const isWrongView = viewMode === 'globalWrong' || (viewMode === 'module' && quizFilter === 'wrong');
-    if (quizWasCorrect && autoNext && (quizQueue.length > 1 || isWrongView || viewMode === 'mock')) {
+    const isUnseenView = viewMode === 'module' && quizFilter === 'unseen';
+    if (quizWasCorrect && autoNext && (quizQueue.length > 1 || isWrongView || isUnseenView || viewMode === 'mock')) {
       const delay = q.type === 'selfcheck' ? 400 : 750;
       autoNextTimer = setTimeout(() => {
         autoNextTimer = null;

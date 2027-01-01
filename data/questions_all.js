@@ -2251,7 +2251,7 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "id": "q-319",
       "origNum": "319",
       "subtopic": "Doplňková ze zkoušky",
-      "question": "Na obrázku je struktura sítě: (3 věže na oranžovém podstavci a asi se dívej po Packet switched EPC nahoře)",
+      "question": "Na obrázku je struktura sítě:",
       "type": "single",
       "hint": "Zkratka EPC (Evolved Packet Core) je klíčový poznávací znak čistě paketového jádra 4. generace.",
       "explanation": "Jádro sítě označené jako EPC (Evolved Packet Core) je charakteristickou součástí architektury 4G sítě LTE, která na rozdíl od 2G/3G opustila okruhové přepojování a vše přenáší paketově.",
@@ -2263,6 +2263,9 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       ],
       "correct": [
         3
+      ],
+      "images": [
+        "images/lte_epc_schema.svg"
       ]
     },
     {
@@ -4835,7 +4838,7 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       "id": "q-318",
       "origNum": "318",
       "subtopic": "Doplňková ze zkoušky",
-      "question": "Na obrázku je model směrování (šedé obláčky s písmeny jako B C E O a modré obláčky s azbukou)",
+      "question": "Na obrázku je model směrování:",
       "type": "single",
       "hint": "Vybav si schéma ze slidu o 2úrovňové stromové struktuře s páteří a protokoly GGP/EGP z počátků sítě.",
       "explanation": "Schéma s centrální páteří (core gateways) a podřízenými sítěmi napojenými do stromové struktury znázorňuje model směrování v raném Internetu před zavedením moderních autonomních systémů a BGP.",
@@ -4847,6 +4850,9 @@ window.STUDY_QUESTIONS_BY_MODULE = {
       ],
       "correct": [
         1
+      ],
+      "images": [
+        "images/slide_185_rany_internet.png"
       ]
     },
     {
