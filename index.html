@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Provoz počítačových sítí – Interaktivní učebnice</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon">📡</div>
+        <div>
+          <div class="brand-title">Počítačové sítě</div>
+          <div class="brand-sub">Učebnice + trenažér</div>
+        </div>
+      </div>
+
+      <div class="overall-progress" id="overallProgress"></div>
+
+      <div class="nav-section-label">Aktivní moduly (pilot)</div>
+      <nav class="module-nav" id="activeModulesNav"></nav>
+
+      <div class="nav-section-label">Připraveno k doplnění</div>
+      <div class="upcoming-list" id="upcomingModulesNav"></div>
+
+      <div class="sidebar-footer">
+        <button class="btn-ghost btn-sm" id="themeToggle" title="Přepnout světlý/tmavý režim">🌙 Tmavý režim</button>
+        <button class="btn-ghost btn-sm danger-text" id="resetProgressBtn" title="Smazat uložený pokrok">↺ Reset</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+        <div class="topbar-title-wrap">
+          <span class="module-badge" id="moduleBadge"></span>
+          <h1 id="moduleTitle">Načítání…</h1>
+        </div>
+        <div class="topbar-stats" id="moduleQuickStats"></div>
+      </header>
+
+      <div class="tab-bar" role="tablist">
+        <button class="tab-btn active" data-tab="learn" role="tab">📖 1. Výklad</button>
+        <button class="tab-btn" data-tab="cheatsheet" role="tab">⚡ 2. Tahák</button>
+        <button class="tab-btn" data-tab="flashcards" role="tab">🃏 3. Kartičky</button>
+        <button class="tab-btn" data-tab="quiz" role="tab">🎯 4. Kvíz</button>
+      </div>
+
+      <section class="content-area" id="contentArea"></section>
+    </main>
+  </div>
+
+  <script src="data/dsl.js"></script>
+  <script src="data/gsm.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
