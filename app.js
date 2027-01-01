@@ -154,7 +154,7 @@
       if (st === 'correct') correct++;
       else if (st === 'wrong') wrong++;
     }
-    return { total, correct, wrong, unseen: total - correct - wrong };
+    return { total, correct, wrong, unseen: total - correct - wrong, remaining: total - correct };
   }
 
   function renderSidebar() {
@@ -248,7 +248,7 @@
       document.getElementById('moduleQuickStats').innerHTML = `
         <span class="stat-pill" style="color:var(--green)">✓ ${corr} umím</span>
         <span class="stat-pill" style="color:var(--red)">✗ ${wrg} chyb</span>
-        <span class="stat-pill">${pool.length - corr - wrg} zbývá</span>
+        <span class="stat-pill">${pool.length - corr} zbývá</span>
       `;
       return;
     }
@@ -270,7 +270,7 @@
     document.getElementById('moduleQuickStats').innerHTML = `
       <span class="stat-pill" style="color:var(--green)">✓ ${s.correct} umím</span>
       <span class="stat-pill" style="color:var(--red)">✗ ${s.wrong} k opravě</span>
-      <span class="stat-pill">${s.unseen} zbývá</span>
+      <span class="stat-pill">${s.remaining} zbývá</span>
     `;
 
     document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -417,16 +417,22 @@
     }
     clearMockTimer();
     if (viewMode === 'all') {
-      let list = (allExcludeNetware
+      const base = (allExcludeNetware
         ? allQuestionsFlat.filter(q => q._modId !== 'netware')
         : allQuestionsFlat
       ).map(withShuffledOptions);
+      let list = base;
       if (quizFilter === 'unseen') {
-        list = list.filter(q => !state.answers[q.id]);
+        let fresh = base.filter(q => !state.answers[q.id]);
+        let wrong = base.filter(q => state.answers[q.id] === 'wrong');
+        if (shuffle) { fresh = shuffleArray(fresh); wrong = shuffleArray(wrong); }
+        list = [...fresh, ...wrong];
       } else if (quizFilter === 'wrong') {
-        list = list.filter(q => state.answers[q.id] === 'wrong');
+        list = base.filter(q => state.answers[q.id] === 'wrong');
+        if (shuffle) list = shuffleArray(list);
+      } else if (shuffle) {
+        list = shuffleArray(list);
       }
-      if (shuffle) list = shuffleArray(list);
       quizQueue = list;
       quizPos = 0;
       resetQuestionUI();
@@ -440,13 +446,19 @@
       return;
     }
     const mod = getModule();
-    let list = mod.questions.map(withShuffledOptions);
+    const base = mod.questions.map(withShuffledOptions);
+    let list = base;
     if (quizFilter === 'unseen') {
-      list = list.filter(q => !state.answers[q.id]);
+      let fresh = base.filter(q => !state.answers[q.id]);
+      let wrong = base.filter(q => state.answers[q.id] === 'wrong');
+      if (shuffle) { fresh = shuffleArray(fresh); wrong = shuffleArray(wrong); }
+      list = [...fresh, ...wrong];
     } else if (quizFilter === 'wrong') {
-      list = list.filter(q => state.answers[q.id] === 'wrong');
+      list = base.filter(q => state.answers[q.id] === 'wrong');
+      if (shuffle) list = shuffleArray(list);
+    } else if (shuffle) {
+      list = shuffleArray(list);
     }
-    if (shuffle) list = shuffleArray(list);
     quizQueue = list;
     quizPos = 0;
     resetQuestionUI();
@@ -478,7 +490,7 @@
         <div class="quiz-toolbar">
           <div class="filter-pills">
             <button class="pill-btn ${quizFilter === 'all' ? 'active' : ''}" data-qfilter="all">Vše (${s.total})</button>
-            <button class="pill-btn ${quizFilter === 'unseen' ? 'active' : ''}" data-qfilter="unseen">Zbývá (${s.unseen})</button>
+            <button class="pill-btn ${quizFilter === 'unseen' ? 'active' : ''}" data-qfilter="unseen">Zbývá (${s.remaining})</button>
             <button class="pill-btn ${quizFilter === 'wrong' ? 'active' : ''}" data-qfilter="wrong">Chyby (${s.wrong})</button>
           </div>
           <div class="quiz-toolbar-right">
@@ -506,12 +518,12 @@
         : allQuestionsFlat;
       const tot = pool.length;
       const wrg = pool.filter(q => state.answers[q.id] === 'wrong').length;
-      const uns = pool.filter(q => !state.answers[q.id]).length;
+      const rem = pool.filter(q => state.answers[q.id] !== 'correct').length;
       toolbar = `
         <div class="quiz-toolbar">
           <div class="filter-pills">
             <button class="pill-btn ${quizFilter === 'all' ? 'active' : ''}" data-qfilter="all">Vše (${tot})</button>
-            <button class="pill-btn ${quizFilter === 'unseen' ? 'active' : ''}" data-qfilter="unseen">Zbývá (${uns})</button>
+            <button class="pill-btn ${quizFilter === 'unseen' ? 'active' : ''}" data-qfilter="unseen">Zbývá (${rem})</button>
             <button class="pill-btn ${quizFilter === 'wrong' ? 'active' : ''}" data-qfilter="wrong">Chyby (${wrg})</button>
           </div>
           <div class="quiz-toolbar-right">
@@ -737,15 +749,25 @@
     clearAutoNext();
     const isWrongView = viewMode === 'globalWrong' || ((viewMode === 'module' || viewMode === 'all') && quizFilter === 'wrong');
     const isUnseenView = (viewMode === 'module' || viewMode === 'all') && quizFilter === 'unseen';
-    const shouldRemove = quizSubmitted && quizQueue.length > 0 && ((isWrongView && quizWasCorrect) || isUnseenView);
-    if (shouldRemove) {
-      quizQueue.splice(quizPos, 1);
-      if (quizQueue.length === 0) {
-        quizPos = 0;
-      } else if (delta > 0) {
+    if (quizSubmitted && quizQueue.length > 0 && (isWrongView || isUnseenView)) {
+      if (quizWasCorrect) {
+        quizQueue.splice(quizPos, 1);
+        if (quizQueue.length === 0) {
+          quizPos = 0;
+        } else if (delta > 0) {
+          quizPos = quizPos % quizQueue.length;
+        } else {
+          quizPos = Math.max(0, quizPos - 1);
+        }
+      } else if (isUnseenView && delta > 0) {
+        // Move missed question to the end of the Zbývá queue so it repeats!
+        const [missed] = quizQueue.splice(quizPos, 1);
+        quizQueue.push(withShuffledOptions(missed));
         quizPos = quizPos % quizQueue.length;
-      } else {
-        quizPos = Math.max(0, quizPos - 1);
+      } else if (delta > 0) {
+        quizPos = (quizPos + 1) % quizQueue.length;
+      } else if (quizPos > 0) {
+        quizPos--;
       }
     } else if (quizQueue.length > 0) {
       if (delta > 0) {
