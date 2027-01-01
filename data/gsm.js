@@ -28,7 +28,7 @@ window.STUDY_MODULES.push({
             <tr>
               <td><strong>Evropa: 900 MHz</strong></td>
               <td><strong>124</strong> duplexních RK</td>
-              <td><strong>2 W</strong></td>
+              <td><strong>2 W</strong> (řádově <strong>jednotky W</strong>)</td>
               <td>až <strong>35 km</strong></td>
             </tr>
             <tr>
@@ -119,6 +119,17 @@ window.STUDY_MODULES.push({
           <br/>👉 <em>Testový hit:</em> SMS během probíhajícího hovoru se posílají přes pomalý signalizační kanál <strong>SACCH</strong>!</li>
       </ul>
 
+      <div class="burst-gallery">
+        <div class="burst-item">
+          <div><strong>Struktura signalizačních kanálů:</strong> <strong>51 TDMA rámců</strong> v multirámci (zkratky <em>BCCH, CCCH, FCCH, SCH, SDCCH</em>).</div>
+          <img class="learn-img" src="images/zkouskaPocitacoveSite_otazky/zkouska_with_imgs-6_3.jpg" alt="Struktura signalizačních kanálů GSM" loading="lazy" />
+        </div>
+        <div class="burst-item">
+          <div><strong>Struktura provozního kanálu (TCH):</strong> <strong>26 TDMA rámců</strong> v multirámci (24× <em>TCH</em> + 1× <em>SACCH</em> + 1× <em>Idle</em>).</div>
+          <img class="learn-img" src="images/zkouskaPocitacoveSite_otazky/zkouska_with_imgs-7_1.jpg" alt="Struktura provozního kanálu GSM" loading="lazy" />
+        </div>
+      </div>
+
       <div class="table-wrap">
         <table>
           <thead>
@@ -185,7 +196,7 @@ window.STUDY_MODULES.push({
               <td>—</td>
             </tr>
             <tr>
-              <td><strong>GPRS</strong></td>
+              <td><strong>GPRS</strong><br/><em>General Packet Radio Service</em></td>
               <td><strong>2,5G</strong></td>
               <td><strong>21,4 kb/s</strong></td>
               <td><strong>GMSK</strong></td>
@@ -218,11 +229,13 @@ window.STUDY_MODULES.push({
         </table>
       </div>
 
-      <h3>Skupiny zařízení GPRS (A, B, C)</h3>
+      <h3>Skupiny zařízení GPRS (A, B, C), operátoři a připojení k PC</h3>
       <ul>
         <li><strong>Skupina A (All at once):</strong> Umí přijímat hovory i SMS <strong>současně</strong> s přenosem dat GPRS.</li>
-        <li><strong>Skupina B (Běžné telefony):</strong> Pokud zrovna nepřenáší data, přijme hovor/SMS; <strong>při přenosu dat je nedostupný</strong> (data se pozastaví/přeruší).</li>
-        <li><strong>Skupina C (Card – datové karty):</strong> Při připojení k GPRS je <strong>pro hlasové služby nedostupný</strong> (např. PCMCIA GPRS karty).</li>
+        <li><strong>Skupina B (Běžné telefony):</strong> Pokud zrovna nepřenáší data, přijme hovor/SMS; <strong>při přenosu dat je pro další komunikaci nedostupný</strong> (většina telefonů s GPRS).</li>
+        <li><strong>Skupina C (Card – datové karty):</strong> Při připojení k GPRS je <strong>pro hlasové služby nedostupný</strong> (nikdo se vám nedovolá, např. PCMCIA GPRS karty).</li>
+        <li><strong>Operátoři v ČR s GPRS/EDGE:</strong> <strong>T-Mobile, O2, Vodafone</strong>.</li>
+        <li><strong>Rozhraní mezi mobilním telefonem a PC:</strong> <strong>USB, Bluetooth, IrDA</strong>.</li>
       </ul>
     </div>
 
@@ -256,23 +269,23 @@ window.STUDY_MODULES.push({
     {
       title: 'Pásma, kanály & dosah',
       items: [
-        { label: 'Evropa pásma', value: '900 MHz a 1800 MHz' },
-        { label: 'Amerika pásma', value: '850 MHz a 1900 MHz' },
-        { label: 'Počet RK (900 / 1800 MHz)', value: '124 / 374' },
-        { label: 'Šířka 1 RK', value: '200 kHz' },
-        { label: 'Výkon mobilu (900 / 1800)', value: '2 W / 1 W' },
-        { label: 'Max. rychlost stanice', value: '250 km/h' },
-        { label: 'BTS mezi stejnou frekvencí', value: '2' }
+        { label: 'GSM / vývoj / fáze', value: 'Global System for Mobile Comm. · ETSI · 2G (v ČR 2 ¾)' },
+        { label: 'Evropa / Amerika pásma', value: '900 & 1800 MHz / 850 & 1900 MHz' },
+        { label: 'Počet RK (900 / 1800 MHz)', value: '124 / 374 (šířka 1 RK = 200 kHz)' },
+        { label: 'Výkon mobilu (900 / 1800)', value: '2 W (jednotky W) / 1 W' },
+        { label: 'Max. rychlost stanice', value: '250 km/h (GSM, GPRS i EDGE)' },
+        { label: 'BTS mezi stejnou frekvencí', value: '2' },
+        { label: 'Rozhraní mobil ↔ PC', value: 'USB, Bluetooth, IrDA' }
       ]
     },
     {
       title: 'Rámce & časování',
       items: [
-        { label: 'TS v 1 TDMA rámci', value: '8 TS (1 TS = 1 Burst)' },
-        { label: 'Délka 1 TDMA rámce', value: '4,615 ms' },
-        { label: 'Délka 1 TS', value: '0,577 ms' },
+        { label: 'TS v 1 TDMA rámci', value: '8 TS (1 TS = 1 Burst · 5 typů burstů)' },
+        { label: 'Fyzický kanál určen', value: 'Číslem RK + pořadovým číslem TS' },
+        { label: 'Délka 1 TDMA rámce / 1 TS', value: '4,615 ms (4615 µs) / 0,577 ms (577 µs)' },
         { label: 'Odstup příjem ↔ vysílání', value: '3 TS' },
-        { label: 'Hovorů na 1 RK (FR / HR)', value: '8 / 16' },
+        { label: 'Hovorů na 1 RK (FR / HR)', value: '8 / 16 (HR v každém 2. rámci)' },
         { label: 'Provozní multi / superrámec', value: '26 TDMA / 51 multi' },
         { label: 'Signaliz. multi / superrámec', value: '51 TDMA / 26 multi' },
         { label: 'Superrámců v hyperrámci', value: '2048' }
@@ -281,26 +294,26 @@ window.STUDY_MODULES.push({
     {
       title: 'GPRS, EDGE & Multislot',
       items: [
-        { label: 'GPRS max. na 1 TS / schémata', value: '21,4 kb/s · CS1–CS4' },
-        { label: 'EDGE max. na 1 TS / schémata', value: '59,2 kb/s · MCS1–MCS9' },
-        { label: 'HSCSD max. na 1 TS / tř. 4-5', value: '14,4 kb/s · 4 TS' },
-        { label: 'Modulace GMSK / 8-PSK', value: '1 bit / 3 bity' },
-        { label: 'Třída 8 (DL / UL / sum)', value: '4 / 1 / 5 (4+1)' },
-        { label: 'Třída 10 (DL / UL / sum)', value: '4 / 2 / 5 (4+1, 3+2)' },
-        { label: 'Třída 12 (DL / UL / sum)', value: '4 / 4 / 5' },
-        { label: 'Třída 32 (DL / UL / sum)', value: '5 / 3 / 6' }
+        { label: 'GPRS (General Packet Radio S.)', value: '21,4 kb/s na 1 TS · CS1–CS4 · GMSK' },
+        { label: 'EDGE', value: '59,2 kb/s na 1 TS · MCS1–MCS9 · GMSK + 8-PSK' },
+        { label: 'HSCSD', value: '14,4 kb/s na 1 TS · tř. 4–5 = 4 TS (desítky kb/s)' },
+        { label: 'Priorita služeb GSM', value: 'Hovory/CSD → HSCSD → GPRS/EDGE' },
+        { label: 'Běžné EDGE třídy (max 5 TS)', value: '8 (4+1), 10 (4+1, 3+2), 12 (4+1, 3+2, 2+3, 1+4)' },
+        { label: 'Třída 32 (DL / UL / sum)', value: '5 / 3 / 6' },
+        { label: 'Skupiny GPRS A / B / C', value: 'A: obojí naráz · B: při datech nedostupný · C: bez hlasu' },
+        { label: 'Operátoři GPRS/EDGE v ČR', value: 'T-Mobile, O2, Vodafone (protokol TCP/IP)' }
       ]
     },
     {
       title: 'Architektura & kanály',
       items: [
-        { label: 'BSS', value: 'BTS + BSC' },
-        { label: 'NSS', value: 'MSC, HLR, VLR, AuC, EiR, SMSC' },
-        { label: 'OSS', value: 'OMC + ADC + NMC' },
-        { label: 'Paketové uzly', value: 'SGSN + GGSN' },
+        { label: 'Systém GSM tvoří', value: 'Celulární systém GSM + operátoři + ext. sítě' },
+        { label: 'BSS / NSS', value: 'BTS+BSC / MSC, HLR, VLR, AuC, EiR, SMSC' },
+        { label: 'OSS / Paketové uzly', value: 'OMC+ADC+NMC / SGSN+GGSN' },
+        { label: 'Logické kanály', value: 'Provozní (TCH/F, TCH/H) + Signalizační (BCCH, CCCH, DCCH)' },
         { label: 'SMS během hovoru', value: 'SACCH' },
         { label: 'Signalizační kanál v rámci', value: 'TS0, RK C0' },
-        { label: 'Protokol GPRS / EDGE', value: 'TCP/IP' }
+        { label: '5 typů burstů', value: 'Normální, synchr., přístupový, kmit. korekce, prázdný' }
       ]
     }
   ],

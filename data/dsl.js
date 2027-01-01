@@ -162,6 +162,8 @@ window.STUDY_MODULES.push({
         { label: 'Rychlost DL (od nejnižší)', value: 'ADSL → ADSL+ → ADSL++ → VDSL → VDSL2' },
         { label: 'Frekvence (od nejnižší)', value: 'PSTN → ISDN → DSL UL → DSL DL' },
         { label: 'Výbava doma pro ADSL', value: 'DSL modem + splitter' },
+        { label: 'Hlas + data u ADSL', value: 'Současně a nepřerušovaně' },
+        { label: 'ISDN + ADSL současně', value: 'Jen některé verze: ADSL, ADSL2+, ADSL2++' },
         { label: 'Typ přenosu VDSL/VDSL2', value: 'Asymetrický i symetrický' },
         { label: 'Vyšší rychlost DSL ⇒ vzdálenost', value: 'Zkracuje se' },
         { label: 'Novější ADSL zvyšují hlavně', value: 'Downlink (DL)' }
