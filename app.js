@@ -472,13 +472,16 @@
           ? '✅ Správně!'
           : '❌ Ne úplně – uloženo do chyb k opravě:';
       const ansLine = q.type === 'input'
-        ? `<div style="margin-bottom:6px;"><strong>Správná odpověď:</strong> <code>${escapeHtml(q.displayAnswer)}</code></div>`
+        ? `<div style="margin-bottom:4px;"><strong>Správná odpověď:</strong> <code>${escapeHtml(q.displayAnswer)}</code></div>`
         : '';
+      const expText = (q.type === 'input' && q.explanation)
+        ? q.explanation.replace(/^Správná odpověď je „[^“]*“\.\s*/, '').trim()
+        : (q.explanation || '').trim();
       expHtml = `
         <div class="explanation-box ${boxCls}">
           <div class="explanation-title">${title}</div>
           ${ansLine}
-          <div>${escapeHtml(q.explanation)}</div>
+          ${expText ? `<div>${escapeHtml(expText)}</div>` : ''}
         </div>
       `;
     }
