@@ -12,10 +12,11 @@
     <aside class="sidebar" id="sidebar">
       <div class="brand">
         <div class="brand-icon">📡</div>
-        <div>
+        <div style="flex:1;min-width:0;">
           <div class="brand-title">Počítačové sítě</div>
           <div class="brand-sub">Kompletní učebnice · 386 otázek</div>
         </div>
+        <button class="btn-ghost btn-sm sidebar-close-btn" id="sidebarCloseBtn" aria-label="Zavřít menu">✕</button>
       </div>
 
       <div class="overall-progress" id="overallProgress"></div>
@@ -34,6 +35,8 @@
         <button class="btn-ghost btn-sm danger-text" id="resetProgressBtn" title="Smazat uložený pokrok">↺</button>
       </div>
     </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
 
     <div class="modal-backdrop" id="syncModal" hidden>
       <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
@@ -79,10 +82,10 @@
       </header>
 
       <div class="tab-bar" id="tabBar" role="tablist">
-        <button class="tab-btn active" data-tab="learn" role="tab">📖 1. Výklad</button>
-        <button class="tab-btn" data-tab="cheatsheet" role="tab">⚡ 2. Tahák</button>
-        <button class="tab-btn" data-tab="flashcards" role="tab">🃏 3. Kartičky</button>
-        <button class="tab-btn" data-tab="quiz" role="tab">🎯 4. Kvíz</button>
+        <button class="tab-btn active" data-tab="learn" role="tab"><span class="tab-ico">📖</span><span class="tab-lbl">1. Výklad</span></button>
+        <button class="tab-btn" data-tab="cheatsheet" role="tab"><span class="tab-ico">⚡</span><span class="tab-lbl">2. Tahák</span></button>
+        <button class="tab-btn" data-tab="flashcards" role="tab"><span class="tab-ico">🃏</span><span class="tab-lbl">3. Kartičky</span></button>
+        <button class="tab-btn" data-tab="quiz" role="tab"><span class="tab-ico">🎯</span><span class="tab-lbl">4. Kvíz</span></button>
       </div>
 
       <section class="content-area" id="contentArea"></section>

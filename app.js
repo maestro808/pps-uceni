@@ -130,7 +130,7 @@
         fcFlipped = false;
         quizFilter = 'all';
         buildQuizQueue();
-        document.getElementById('sidebar').classList.remove('open');
+        setSidebarOpen(false);
         renderAll();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
@@ -140,7 +140,7 @@
   function renderHeader() {
     const tabBar = document.getElementById('tabBar');
     if (viewMode === 'mock') {
-      tabBar.style.display = 'none';
+      tabBar.hidden = true;
       document.getElementById('moduleBadge').textContent = 'Zkouška nanečisto';
       document.getElementById('moduleTitle').textContent = '25 náhodných otázek ze všech okruhů';
       const done = quizQueue.filter(q => state.answers[q.id] === 'correct').length;
@@ -151,7 +151,7 @@
       return;
     }
     if (viewMode === 'globalWrong') {
-      tabBar.style.display = 'none';
+      tabBar.hidden = true;
       document.getElementById('moduleBadge').textContent = 'Oprava chyb';
       document.getElementById('moduleTitle').textContent = 'Všechny moje chyby napříč okruhy';
       document.getElementById('moduleQuickStats').innerHTML = `
@@ -160,7 +160,7 @@
       return;
     }
 
-    tabBar.style.display = 'flex';
+    tabBar.hidden = false;
     const mod = getModule();
     const s = getModuleStats(mod);
     document.getElementById('moduleBadge').textContent = mod.badge;
@@ -667,10 +667,18 @@
     btn.addEventListener('click', () => switchTab(btn.dataset.tab));
   });
 
+  const sidebarEl = document.getElementById('sidebar');
+  const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+
+  function setSidebarOpen(open) {
+    sidebarEl.classList.toggle('open', open);
+    sidebarBackdrop.hidden = !open;
+  }
+
   document.getElementById('mockExamBtn').addEventListener('click', () => {
     viewMode = 'mock';
     buildQuizQueue(true);
-    document.getElementById('sidebar').classList.remove('open');
+    setSidebarOpen(false);
     renderAll();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
@@ -678,19 +686,18 @@
   document.getElementById('globalWrongBtn').addEventListener('click', () => {
     viewMode = 'globalWrong';
     buildQuizQueue();
-    document.getElementById('sidebar').classList.remove('open');
+    setSidebarOpen(false);
     renderAll();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
   document.getElementById('menuToggle').addEventListener('click', e => {
     e.stopPropagation();
-    document.getElementById('sidebar').classList.toggle('open');
+    setSidebarOpen(!sidebarEl.classList.contains('open'));
   });
 
-  document.getElementById('mainContent').addEventListener('click', () => {
-    document.getElementById('sidebar').classList.remove('open');
-  });
+  document.getElementById('sidebarCloseBtn').addEventListener('click', () => setSidebarOpen(false));
+  sidebarBackdrop.addEventListener('click', () => setSidebarOpen(false));
 
   // Theme
   const savedTheme = localStorage.getItem(THEME_KEY);
@@ -821,7 +828,7 @@
   }
 
   document.getElementById('syncBtn').addEventListener('click', () => {
-    document.getElementById('sidebar').classList.remove('open');
+    setSidebarOpen(false);
     openSyncModal();
   });
   document.getElementById('closeSyncModal').addEventListener('click', () => { syncModal.hidden = true; });
