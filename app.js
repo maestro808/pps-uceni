@@ -475,6 +475,12 @@
     if (viewMode === 'mock' && mockFinished) {
       const sumPts = Object.values(mockScores).reduce((a, b) => a + b, 0);
       const passed = sumPts >= 15;
+      const grade = sumPts >= 21.5 ? 'A'
+        : sumPts >= 19.5 ? 'B'
+        : sumPts >= 18 ? 'C'
+        : sumPts >= 16.5 ? 'D'
+        : sumPts >= 15 ? 'E'
+        : 'F';
       const pct = Math.round((sumPts / 25) * 100);
       const fullCnt = Object.values(mockScores).filter(v => v >= 1).length;
       const partCnt = Object.values(mockScores).filter(v => v > 0 && v < 1).length;
@@ -485,15 +491,18 @@
         <div class="card" style="text-align:center;padding:28px 20px;">
           ${mockTimeExpired ? '<div style="color:var(--amber);font-weight:700;margin-bottom:6px;">⏰ Limit 30:00 vypršel – test byl automaticky uzavřen</div>' : ''}
           <h2 style="justify-content:center;font-size:22px;color:${passed ? 'var(--green)' : 'var(--red)'};">
-            ${passed ? '🎉 PROŠEL JSI ZKOUŠKOU!' : '❌ ZATÍM NEPROŠEL (potřeba ≥ 15 b)'}
+            ${passed ? `🎉 PROŠEL JSI – ZNÁMKA ${grade}!` : '❌ NEPROŠEL – ZNÁMKA F (potřeba ≥ 15 b)'}
           </h2>
           <div style="font-size:34px;font-weight:800;margin:10px 0 4px;">
             ${sumPts.toFixed(2).replace('.', ',')} / 25,00 b
           </div>
-          <p class="lead" style="margin-bottom:18px;">
+          <p class="lead" style="margin-bottom:14px;">
             Úspěšnost <strong>${pct} %</strong> · Čas: <strong>${formatMMSS(elapsed)}</strong><br/>
             Plný bod: <strong>${fullCnt}</strong> · Částečný: <strong>${partCnt}</strong> · 0 bodů: <strong>${zeroCnt}</strong>
           </p>
+          <div style="font-size:12px;color:var(--text-muted);margin-bottom:18px;">
+            Stupnice UTB: <strong>A</strong> ≥ 21,5 · <strong>B</strong> ≥ 19,5 · <strong>C</strong> ≥ 18 · <strong>D</strong> ≥ 16,5 · <strong>E</strong> ≥ 15 · <strong>F</strong> &lt; 15
+          </div>
           <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
             <button class="btn-primary" id="retryMockBtn">🎲 Spustit novou zkoušku (25)</button>
             <button class="btn-secondary" id="reviewWrongAfterMockBtn">🔥 Projít moje chyby</button>
