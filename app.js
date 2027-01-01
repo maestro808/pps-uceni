@@ -38,6 +38,9 @@
   let quizInTolerance = false;
   let quizShowHint = false;
   let selfcheckShown = false;
+  let mockScores = {}; // q.id -> 0..1 for current 25-question mock exam
+  let mockFinished = false;
+  let mockIncludeNetware = false;
   let autoNext = localStorage.getItem(AUTO_NEXT_KEY) !== 'false';
   let autoNextTimer = null;
 
@@ -158,12 +161,15 @@
     const tabBar = document.getElementById('tabBar');
     if (viewMode === 'mock') {
       tabBar.hidden = true;
-      document.getElementById('moduleBadge').textContent = 'Zkouška nanečisto';
-      document.getElementById('moduleTitle').textContent = '25 náhodných otázek ze všech okruhů';
-      const done = quizQueue.filter(q => state.answers[q.id] === 'correct').length;
+      document.getElementById('moduleBadge').textContent = 'Zkouška nanečisto (cíl ≥ 15 b)';
+      document.getElementById('moduleTitle').textContent = '25 náhodných otázek (bodování UTB)';
+      const answeredCnt = Object.keys(mockScores).length;
+      const sumPts = Object.values(mockScores).reduce((a, b) => a + b, 0);
+      const ptsStr = sumPts.toFixed(2).replace('.', ',');
+      const passColor = sumPts >= 15 ? 'var(--green)' : 'var(--text)';
       document.getElementById('moduleQuickStats').innerHTML = `
-        <span class="stat-pill">Otázka ${Math.min(quizPos + 1, quizQueue.length)} / ${quizQueue.length}</span>
-        <span class="stat-pill" style="color:var(--green)">✓ ${done} správně</span>
+        <span class="stat-pill">Zodpovězeno ${answeredCnt} / ${quizQueue.length}</span>
+        <span class="stat-pill" style="color:${passColor}">Body: ${ptsStr} / 25</span>
       `;
       return;
     }
@@ -319,7 +325,12 @@
 
   function buildQuizQueue(shuffle = false) {
     if (viewMode === 'mock') {
-      quizQueue = shuffleArray(allQuestionsFlat).slice(0, 25);
+      const pool = mockIncludeNetware
+        ? allQuestionsFlat
+        : allQuestionsFlat.filter(q => q._modId !== 'netware');
+      quizQueue = shuffleArray(pool).slice(0, 25);
+      mockScores = {};
+      mockFinished = false;
       quizPos = 0;
       resetQuestionUI();
       return;
@@ -382,7 +393,10 @@
     } else if (viewMode === 'mock') {
       toolbar = `
         <div class="quiz-toolbar">
-          <span style="font-size:13px;color:var(--text-muted);">Mix 25 náhodných otázek</span>
+          <label class="fc-toggle-label">
+            <input type="checkbox" id="mockNetwareChk" ${mockIncludeNetware ? 'checked' : ''} />
+            <span>Včetně NetWare</span>
+          </label>
           <div class="quiz-toolbar-right">
             ${autoBtnHtml}
             <button class="btn-primary btn-sm" id="newMockBtn">🎲 Nových 25</button>
@@ -394,6 +408,33 @@
         <div class="quiz-toolbar">
           <span style="font-size:13px;color:var(--text-muted);">Oprava chyb</span>
           <div class="quiz-toolbar-right">${autoBtnHtml}</div>
+        </div>
+      `;
+    }
+
+    if (viewMode === 'mock' && mockFinished) {
+      const sumPts = Object.values(mockScores).reduce((a, b) => a + b, 0);
+      const passed = sumPts >= 15;
+      const pct = Math.round((sumPts / 25) * 100);
+      const fullCnt = Object.values(mockScores).filter(v => v >= 1).length;
+      const partCnt = Object.values(mockScores).filter(v => v > 0 && v < 1).length;
+      const zeroCnt = quizQueue.length - fullCnt - partCnt;
+      return `
+        ${toolbar}
+        <div class="card" style="text-align:center;padding:28px 20px;">
+          <h2 style="justify-content:center;font-size:22px;color:${passed ? 'var(--green)' : 'var(--red)'};">
+            ${passed ? '🎉 PROŠEL JSI ZKOUŠKOU!' : '❌ ZATÍM NEPROŠEL (potřeba ≥ 15 b)'}
+          </h2>
+          <div style="font-size:34px;font-weight:800;margin:10px 0 4px;">
+            ${sumPts.toFixed(2).replace('.', ',')} / 25,00 b
+          </div>
+          <p class="lead" style="margin-bottom:18px;">
+            Úspěšnost <strong>${pct} %</strong> · Plný bod: <strong>${fullCnt}</strong> · Částečný: <strong>${partCnt}</strong> · 0 bodů: <strong>${zeroCnt}</strong>
+          </p>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+            <button class="btn-primary" id="retryMockBtn">🎲 Spustit novou zkoušku (25)</button>
+            <button class="btn-secondary" id="reviewWrongAfterMockBtn">🔥 Projít moje chyby</button>
+          </div>
         </div>
       `;
     }
@@ -553,7 +594,7 @@
 
         <div class="quiz-nav-footer">
           <button class="btn-secondary" id="prevQBtn" ${quizPos === 0 ? 'disabled style="opacity:0.45"' : ''}>← Předchozí</button>
-          <button class="btn-primary" id="nextQBtn">${quizPos + 1 < quizQueue.length ? 'Další otázka →' : 'Zpět na 1. otázku ↻'}</button>
+          <button class="btn-primary" id="nextQBtn">${quizPos + 1 < quizQueue.length ? 'Další otázka →' : (viewMode === 'mock' ? '🏁 Vyhodnotit zkoušku' : 'Zpět na 1. otázku ↻')}</button>
         </div>
       </div>
     `;
@@ -573,7 +614,11 @@
       }
     } else if (quizQueue.length > 0) {
       if (delta > 0) {
-        quizPos = (quizPos + 1) % quizQueue.length;
+        if (viewMode === 'mock' && quizPos + 1 >= quizQueue.length) {
+          mockFinished = true;
+        } else {
+          quizPos = (quizPos + 1) % quizQueue.length;
+        }
       } else if (quizPos > 0) {
         quizPos--;
       }
@@ -637,11 +682,15 @@
       state.answers[q.id] = quizWasCorrect ? 'correct' : 'wrong';
     }
 
+    if (viewMode === 'mock') {
+      mockScores[q.id] = quizLastScore;
+    }
+
     saveState();
     renderAll();
 
     const isWrongView = viewMode === 'globalWrong' || (viewMode === 'module' && quizFilter === 'wrong');
-    if (quizWasCorrect && autoNext && (quizQueue.length > 1 || isWrongView)) {
+    if (quizWasCorrect && autoNext && (quizQueue.length > 1 || isWrongView || viewMode === 'mock')) {
       const delay = q.type === 'selfcheck' ? 400 : 750;
       autoNextTimer = setTimeout(() => {
         autoNextTimer = null;
@@ -674,6 +723,23 @@
 
     document.getElementById('newMockBtn')?.addEventListener('click', () => {
       buildQuizQueue(true);
+      renderAll();
+    });
+
+    document.getElementById('mockNetwareChk')?.addEventListener('change', e => {
+      mockIncludeNetware = e.target.checked;
+      buildQuizQueue(true);
+      renderAll();
+    });
+
+    document.getElementById('retryMockBtn')?.addEventListener('click', () => {
+      buildQuizQueue(true);
+      renderAll();
+    });
+
+    document.getElementById('reviewWrongAfterMockBtn')?.addEventListener('click', () => {
+      viewMode = 'globalWrong';
+      buildQuizQueue();
       renderAll();
     });
 
