@@ -9,36 +9,41 @@
   <meta name="apple-mobile-web-app-title" content="PPS Učení" />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icons/icon-192.png" />
-  <title>Provoz počítačových sítí – Interaktivní učebnice</title>
-  <link rel="stylesheet" href="styles.css?v=3.5" />
+  <title>Interaktivní učebnice & Trenažér</title>
+  <link rel="stylesheet" href="styles.css?v=4.0" />
 </head>
 <body>
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
       <div class="brand">
-        <div class="brand-icon">📡</div>
+        <div class="brand-icon" id="brandIcon">📡</div>
         <div style="flex:1;min-width:0;">
-          <div class="brand-title">Počítačové sítě</div>
-          <div class="brand-sub">Kompletní učebnice · 386 otázek</div>
+          <div class="brand-title" id="brandTitle">Počítačové sítě</div>
+          <div class="brand-sub" id="brandSub">Načítání…</div>
         </div>
         <button class="btn-ghost btn-sm sidebar-close-btn" id="sidebarCloseBtn" aria-label="Zavřít menu">✕</button>
+      </div>
+
+      <div class="subject-switcher" id="subjectSwitcher" hidden>
+        <label class="subject-switcher-lbl" for="subjectSelect">Předmět</label>
+        <select class="subject-select" id="subjectSelect"></select>
       </div>
 
       <div class="overall-progress" id="overallProgress"></div>
 
       <div class="quick-modes">
-        <button class="mode-btn" id="mockExamBtn">🎓 Zkouška nanečisto (25)</button>
-        <button class="mode-btn" id="allQuestionsBtn">📚 Všechny otázky (386)</button>
+        <button class="mode-btn" id="mockExamBtn">🎓 Zkouška nanečisto</button>
+        <button class="mode-btn" id="allQuestionsBtn">📚 Všechny otázky</button>
         <button class="mode-btn" id="globalWrongBtn">🔥 Všechny moje chyby (<span id="globalWrongCount">0</span>)</button>
       </div>
 
-      <div class="nav-section-label">Všechny okruhy (17 modulů)</div>
+      <div class="nav-section-label" id="modulesSectionLabel">Všechny okruhy</div>
       <nav class="module-nav" id="activeModulesNav"></nav>
 
       <div class="sidebar-footer">
         <div class="sync-ver-wrap">
           <button class="btn-ghost btn-sm" id="syncBtn" title="Synchronizovat pokrok mezi PC a telefonem">🔄 Sync</button>
-          <span class="app-version" id="appVersion" title="Verze aplikace">v3.5</span>
+          <span class="app-version" id="appVersion" title="Verze aplikace">v4.0</span>
         </div>
         <button class="btn-ghost btn-sm" id="themeToggle" title="Přepnout světlý/tmavý režim">🌙 Tmavý</button>
         <button class="btn-ghost btn-sm danger-text" id="resetProgressBtn" title="Smazat uložený pokrok">↺</button>
@@ -101,12 +106,7 @@
     </main>
   </div>
 
-  <script src="data/questions_all.js?v=3.1"></script>
-  <script src="data/part1_access.js?v=3.5"></script>
-  <script src="data/dsl.js?v=3.5"></script>
-  <script src="data/gsm.js?v=3.5"></script>
-  <script src="data/part2_services.js?v=3.5"></script>
-  <script src="data/part3_sec_routing.js?v=3.5"></script>
-  <script src="app.js?v=3.5"></script>
+  <script src="data/subjects.js?v=4.0"></script>
+  <script src="app.js?v=4.0"></script>
 </body>
 </html>

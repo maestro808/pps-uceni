@@ -111,6 +111,38 @@ body {
 .brand-title { font-weight: 700; font-size: 16px; }
 .brand-sub { font-size: 12px; color: var(--text-muted); }
 
+.subject-switcher {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.subject-switcher[hidden] {
+  display: none;
+}
+
+.subject-switcher-lbl {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.subject-select {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
 .overall-progress {
   margin: 14px 0 10px;
   padding: 12px;
