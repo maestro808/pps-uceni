@@ -34,6 +34,8 @@
   let quizSubmitted = false;
   let quizWasCorrect = false;
   let quizWasRevealed = false;
+  let quizLastScore = 0; // 0..1 exact Moodle score
+  let quizInTolerance = false;
   let quizShowHint = false;
   let selfcheckShown = false;
   let autoNext = localStorage.getItem(AUTO_NEXT_KEY) !== 'false';
@@ -349,6 +351,8 @@
     quizSubmitted = false;
     quizWasCorrect = false;
     quizWasRevealed = false;
+    quizLastScore = 0;
+    quizInTolerance = false;
     quizShowHint = false;
     selfcheckShown = false;
   }
@@ -419,8 +423,15 @@
     let bodyHtml = '';
     if (q.type === 'single' || q.type === 'multi') {
       const isMulti = q.type === 'multi';
+      const isBool = !isMulti && q.options.length === 2 &&
+        ['ano', 'ne', 'pravda', 'nepravda'].includes(normalizeText(q.options[0]));
+      const typeHint = isMulti
+        ? 'Vyberte alespoň jednu odpověď · 0–1 b (částečné bodování jako v testu).'
+        : isBool
+          ? 'Logická otázka (Pravda / Nepravda) · 1 b (kliknutím se rovnou vyhodnotí).'
+          : 'Vyberte jednu odpověď · 1 b (kliknutím se rovnou vyhodnotí).';
       bodyHtml = `
-        <div class="quiz-type-note">${isMulti ? 'Více správných odpovědí – vyber všechny správné a klikni na Ověřit.' : 'Jedna správná odpověď – kliknutím se rovnou vyhodnotí.'}</div>
+        <div class="quiz-type-note">${typeHint}</div>
         <div class="options-list">
           ${q.options.map((opt, idx) => {
             let cls = '';
@@ -445,8 +456,9 @@
         </div>
       `;
     } else if (q.type === 'input') {
+      const isNumQ = q.accepted && q.accepted.some(a => /^-?\d+([.,]\d+)?$/.test(String(a).trim()));
       bodyHtml = `
-        <div class="quiz-type-note">Písemná odpověď – napiš číslo, zkratku nebo slovo (na velikosti písmen ani tečce/čárce nezáleží).</div>
+        <div class="quiz-type-note">${isNumQ ? 'Číselná odpověď · 1 b (desetinná čárka/tečka, u větších čísel tolerance ±25 %).' : 'Slovní odpověď / zkratka · 1 b (bez ohledu na velikost písmen).'}</div>
         <div class="input-answer-row">
           <input type="text" class="text-input" id="quizTextInput" placeholder="Napiš odpověď…" value="${escapeHtml(quizInputVal)}" ${quizSubmitted ? 'disabled' : ''} autocomplete="off" />
           ${!quizSubmitted ? '<button class="btn-primary" id="submitQuizBtn">Ověřit</button>' : ''}
@@ -495,12 +507,18 @@
 
     let expHtml = '';
     if (quizSubmitted) {
-      const boxCls = quizWasRevealed ? 'is-reveal' : (quizWasCorrect ? '' : 'is-wrong');
+      const isPartial = !quizWasRevealed && !quizWasCorrect && quizLastScore > 0;
+      const boxCls = quizWasRevealed ? 'is-reveal' : (quizWasCorrect ? '' : (isPartial ? 'is-partial' : 'is-wrong'));
+      const ptsStr = quizLastScore.toFixed(2).replace('.', ',');
       const title = quizWasRevealed
-        ? '📖 Řešení (zařazeno do „Chyby k opravě“, ať si to pak zopakuješ)'
+        ? '📖 Řešení (0,00 b · zařazeno do chyb)'
         : quizWasCorrect
-          ? (autoNext ? '✅ Správně! Přecházím na další…' : '✅ Správně!')
-          : '❌ Ne úplně – uloženo do chyb k opravě:';
+          ? (quizInTolerance
+              ? `✅ V toleranci ±25 % (1,00 b)!`
+              : (autoNext ? '✅ Správně (1,00 b)! Přecházím na další…' : '✅ Správně (1,00 b)!'))
+          : isPartial
+            ? `🟡 Částečně správně: ${ptsStr} / 1,00 b (uloženo do chyb k dopilování)`
+            : '❌ Špatně (0,00 b) – uloženo do chyb:';
       const ansLine = q.type === 'input'
         ? `<div style="margin-bottom:4px;"><strong>Správná odpověď:</strong> <code>${escapeHtml(q.displayAnswer)}</code></div>`
         : '';
@@ -569,21 +587,53 @@
     const q = quizQueue[quizPos];
     quizSubmitted = true;
     quizWasRevealed = revealOnly;
+    quizLastScore = 0;
+    quizInTolerance = false;
 
     if (q.type === 'selfcheck') {
       quizWasCorrect = Boolean(selfcheckCorrect);
+      quizLastScore = quizWasCorrect ? 1 : 0;
       state.answers[q.id] = quizWasCorrect ? 'correct' : 'wrong';
     } else if (revealOnly) {
       quizWasCorrect = false;
+      quizLastScore = 0;
       state.answers[q.id] = 'wrong';
-    } else if (q.type === 'single' || q.type === 'multi') {
-      const sel = [...quizSelected].sort((a, b) => a - b);
-      const corr = [...q.correct].sort((a, b) => a - b);
-      quizWasCorrect = sel.length === corr.length && sel.every((v, i) => v === corr[i]);
+    } else if (q.type === 'single') {
+      const sel = [...quizSelected];
+      quizWasCorrect = sel.length === 1 && q.correct.includes(sel[0]);
+      quizLastScore = quizWasCorrect ? 1 : 0;
+      state.answers[q.id] = quizWasCorrect ? 'correct' : 'wrong';
+    } else if (q.type === 'multi') {
+      const totalCorrect = q.correct.length;
+      const totalWrong = q.options.length - totalCorrect;
+      let pickedCorrect = 0;
+      let pickedWrong = 0;
+      quizSelected.forEach(idx => {
+        if (q.correct.includes(idx)) pickedCorrect++;
+        else pickedWrong++;
+      });
+      const rawScore = (totalCorrect ? pickedCorrect / totalCorrect : 0) - (totalWrong ? pickedWrong / totalWrong : 0);
+      quizLastScore = Math.max(0, Math.round(rawScore * 100) / 100);
+      quizWasCorrect = pickedCorrect === totalCorrect && pickedWrong === 0;
       state.answers[q.id] = quizWasCorrect ? 'correct' : 'wrong';
     } else if (q.type === 'input') {
       const norm = normalizeText(quizInputVal);
-      quizWasCorrect = q.accepted.some(a => normalizeText(a) === norm);
+      const exactMatch = q.accepted.some(a => normalizeText(a) === norm);
+      if (exactMatch) {
+        quizWasCorrect = true;
+        quizLastScore = 1;
+      } else {
+        // Check ±25% numeric tolerance for numeric answers >= 10
+        const userNum = Number(norm);
+        const targetNums = q.accepted
+          .map(a => Number(normalizeText(a)))
+          .filter(n => Number.isFinite(n) && Math.abs(n) >= 10);
+        const tolMatch = Number.isFinite(userNum) && norm !== '' &&
+          targetNums.some(t => Math.abs(userNum - t) <= Math.abs(t) * 0.25);
+        quizWasCorrect = tolMatch;
+        quizInTolerance = tolMatch;
+        quizLastScore = tolMatch ? 1 : 0;
+      }
       state.answers[q.id] = quizWasCorrect ? 'correct' : 'wrong';
     }
 

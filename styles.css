@@ -1038,6 +1038,11 @@ code {
   background: var(--red-soft);
 }
 
+.explanation-box.is-partial {
+  border-left-color: var(--amber);
+  background: var(--amber-soft);
+}
+
 .explanation-box.is-reveal {
   border-left-color: var(--accent);
   background: var(--accent-soft);
