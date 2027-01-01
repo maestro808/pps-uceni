@@ -68,8 +68,12 @@
     return String(str || '')
       .trim()
       .toLowerCase()
-      .replace(/\s+/g, ' ')
-      .replace(',', '.');
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[–—−]/g, '-')
+      .replace(/\s*-\s*/g, '-')
+      .replace(/,/g, '.')
+      .replace(/\s+/g, ' ');
   }
 
   function escapeHtml(s) {
