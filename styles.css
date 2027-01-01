@@ -52,6 +52,7 @@ body {
 .app-shell {
   display: flex;
   min-height: 100vh;
+  min-height: 100dvh;
 }
 
 /* Sidebar */
@@ -1092,10 +1093,7 @@ code {
     gap: 4px;
   }
   .tab-bar {
-    position: sticky;
-    top: env(safe-area-inset-top, 0px);
-    z-index: 20;
-    padding: 2px 0 0;
+    padding: 0;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 0;

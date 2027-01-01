@@ -562,6 +562,7 @@
     }
     resetQuestionUI();
     renderAll();
+    window.scrollTo(0, 0);
   }
 
   function submitQuiz(revealOnly = false, selfcheckCorrect = null) {
@@ -605,6 +606,7 @@
         quizFilter = btn.dataset.qfilter;
         buildQuizQueue();
         renderContent();
+        window.scrollTo(0, 0);
       });
     });
 
