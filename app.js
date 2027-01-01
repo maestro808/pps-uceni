@@ -755,6 +755,35 @@
   document.getElementById('sidebarCloseBtn').addEventListener('click', () => setSidebarOpen(false));
   sidebarBackdrop.addEventListener('click', () => setSidebarOpen(false));
 
+  // Swipe gestures for mobile sidebar drawer
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let touchIgnore = false;
+
+  document.addEventListener('touchstart', e => {
+    if (e.touches.length !== 1) return;
+    const t = e.touches[0];
+    touchStartX = t.clientX;
+    touchStartY = t.clientY;
+    // Don't hijack horizontal scrolling inside wide tables or SVG diagrams
+    const scrollBox = e.target.closest('.table-wrap, .diagram-box');
+    touchIgnore = Boolean(scrollBox && scrollBox.scrollWidth > scrollBox.clientWidth + 4);
+  }, { passive: true });
+
+  document.addEventListener('touchend', e => {
+    if (touchIgnore || e.changedTouches.length !== 1) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - touchStartX;
+    const dy = t.clientY - touchStartY;
+    if (Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.35) return;
+    const isOpen = sidebarEl.classList.contains('open');
+    if (dx > 55 && !isOpen) {
+      setSidebarOpen(true);
+    } else if (dx < -55 && isOpen) {
+      setSidebarOpen(false);
+    }
+  }, { passive: true });
+
   // Theme
   const savedTheme = localStorage.getItem(THEME_KEY);
   if (savedTheme === 'dark') document.body.classList.add('dark');
