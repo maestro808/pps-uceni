@@ -2,6 +2,7 @@
   const STORAGE_KEY = 'pps_study_progress_v2';
   const THEME_KEY = 'pps_study_theme';
   const AUTO_NEXT_KEY = 'pps_study_auto_next';
+  const NAV_KEY = 'pps_study_nav_v1';
 
   const qByMod = window.STUDY_QUESTIONS_BY_MODULE || {};
   const modules = (window.STUDY_MODULES || [])
@@ -17,17 +18,23 @@
   );
 
   let state = loadState();
-  let viewMode = 'module'; // 'module' | 'mock' | 'all' | 'globalWrong'
-  let currentModuleId = modules[0]?.id || null;
-  let currentTab = 'learn';
-  let allExcludeNetware = false;
+  let savedNav = {};
+  try { savedNav = JSON.parse(localStorage.getItem(NAV_KEY) || '{}'); } catch (_) {}
+  let viewMode = ['module', 'all', 'globalWrong'].includes(savedNav.viewMode) ? savedNav.viewMode : 'module';
+  let currentModuleId = modules.some(m => m.id === savedNav.currentModuleId)
+    ? savedNav.currentModuleId
+    : (modules[0]?.id || null);
+  let currentTab = ['learn', 'cheatsheet', 'flashcards', 'quiz'].includes(savedNav.currentTab)
+    ? savedNav.currentTab
+    : 'learn';
+  let allExcludeNetware = Boolean(savedNav.allExcludeNetware);
 
   // Local transient UI state
   let cheatMasked = false;
   let fcIndex = 0;
   let fcFlipped = false;
   let fcShowKnown = false;
-  let quizFilter = 'all'; // all | unseen | wrong
+  let quizFilter = ['all', 'unseen', 'wrong'].includes(savedNav.quizFilter) ? savedNav.quizFilter : 'all';
   let quizQueue = [];
   let quizPos = 0;
   let quizSelected = new Set();
@@ -862,6 +869,7 @@
     container.querySelectorAll('[data-qfilter]').forEach(btn => {
       btn.addEventListener('click', () => {
         quizFilter = btn.dataset.qfilter;
+        saveNav();
         buildQuizQueue();
         renderContent();
         window.scrollTo(0, 0);
@@ -1059,12 +1067,27 @@
     viewMode = 'module';
     currentTab = tab;
     if (tab === 'quiz') buildQuizQueue();
+    saveNav();
     renderHeader();
     renderContent();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  function saveNav() {
+    try {
+      const toSave = {
+        viewMode: viewMode === 'mock' ? 'module' : viewMode,
+        currentModuleId,
+        currentTab,
+        quizFilter,
+        allExcludeNetware
+      };
+      localStorage.setItem(NAV_KEY, JSON.stringify(toSave));
+    } catch (_) {}
+  }
+
   function renderAll() {
+    saveNav();
     renderSidebar();
     renderHeader();
     renderContent();
