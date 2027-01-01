@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>Provoz počítačových sítí – Interaktivní učebnice</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -13,17 +14,19 @@
         <div class="brand-icon">📡</div>
         <div>
           <div class="brand-title">Počítačové sítě</div>
-          <div class="brand-sub">Učebnice + trenažér</div>
+          <div class="brand-sub">Kompletní učebnice · 386 otázek</div>
         </div>
       </div>
 
       <div class="overall-progress" id="overallProgress"></div>
 
-      <div class="nav-section-label">Aktivní moduly (pilot)</div>
-      <nav class="module-nav" id="activeModulesNav"></nav>
+      <div class="quick-modes">
+        <button class="mode-btn" id="mockExamBtn">🎓 Zkouška nanečisto (25)</button>
+        <button class="mode-btn" id="globalWrongBtn">🔥 Všechny moje chyby (<span id="globalWrongCount">0</span>)</button>
+      </div>
 
-      <div class="nav-section-label">Připraveno k doplnění</div>
-      <div class="upcoming-list" id="upcomingModulesNav"></div>
+      <div class="nav-section-label">Všechny okruhy (17 modulů)</div>
+      <nav class="module-nav" id="activeModulesNav"></nav>
 
       <div class="sidebar-footer">
         <button class="btn-ghost btn-sm" id="themeToggle" title="Přepnout světlý/tmavý režim">🌙 Tmavý režim</button>
@@ -31,7 +34,7 @@
       </div>
     </aside>
 
-    <main class="main-content">
+    <main class="main-content" id="mainContent">
       <header class="topbar">
         <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
         <div class="topbar-title-wrap">
@@ -41,7 +44,7 @@
         <div class="topbar-stats" id="moduleQuickStats"></div>
       </header>
 
-      <div class="tab-bar" role="tablist">
+      <div class="tab-bar" id="tabBar" role="tablist">
         <button class="tab-btn active" data-tab="learn" role="tab">📖 1. Výklad</button>
         <button class="tab-btn" data-tab="cheatsheet" role="tab">⚡ 2. Tahák</button>
         <button class="tab-btn" data-tab="flashcards" role="tab">🃏 3. Kartičky</button>
@@ -52,8 +55,12 @@
     </main>
   </div>
 
+  <script src="data/questions_all.js"></script>
+  <script src="data/part1_access.js"></script>
   <script src="data/dsl.js"></script>
   <script src="data/gsm.js"></script>
+  <script src="data/part2_services.js"></script>
+  <script src="data/part3_sec_routing.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -2,9 +2,10 @@ window.STUDY_MODULES = window.STUDY_MODULES || [];
 
 window.STUDY_MODULES.push({
   id: 'gsm',
-  badge: 'Modul 2 · Okruh 6',
+  order: 4,
+  badge: 'Okruh 6',
   title: 'GSM, GPRS a EDGE',
-  shortTitle: 'GSM / GPRS / EDGE',
+  shortTitle: '4. GSM / GPRS / EDGE',
   subtitle: 'Pásma, FDM + TDM, rámce a hierarchie, kanály, architektura sítě, datové přenosy a typy burstů.',
   learnHtml: `
     <div class="card">

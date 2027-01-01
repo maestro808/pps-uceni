@@ -1,28 +1,22 @@
 (function () {
-  const STORAGE_KEY = 'pps_study_progress_v1';
+  const STORAGE_KEY = 'pps_study_progress_v2';
   const THEME_KEY = 'pps_study_theme';
 
-  const UPCOMING_MODULES = [
-    '1. Multiplexy (TDM, FDM, CDM)',
-    '2. Agregace, FUP a QoS',
-    '5. CATV (kabelový internet)',
-    '7. LTE a 5G',
-    '9. Ethernet přes 230 V (PLC)',
-    '10–12. DNS a BIND',
-    '14. DHCP',
-    '15. Elektronická pošta',
-    '16. NAT a PAT',
-    '17. VLAN',
-    '18. VPN',
-    '19. Firewally',
-    '20. UPS',
-    '21. Síťové příkazy',
-    '22–40. Směrování (RIP, OSPF, BGP)',
-    'Doplňky: UMTS, WiMax, ISDN'
-  ];
+  const qByMod = window.STUDY_QUESTIONS_BY_MODULE || {};
+  const modules = (window.STUDY_MODULES || [])
+    .slice()
+    .sort((a, b) => (a.order || 99) - (b.order || 99))
+    .map(m => ({
+      ...m,
+      questions: qByMod[m.id] || m.questions || []
+    }));
 
-  const modules = window.STUDY_MODULES || [];
+  const allQuestionsFlat = modules.flatMap(m =>
+    m.questions.map(q => ({ ...q, _modTitle: m.shortTitle, _modId: m.id }))
+  );
+
   let state = loadState();
+  let viewMode = 'module'; // 'module' | 'mock' | 'globalWrong'
   let currentModuleId = modules[0]?.id || null;
   let currentTab = 'learn';
 
@@ -39,6 +33,7 @@
   let quizWasCorrect = false;
   let quizWasRevealed = false;
   let quizShowHint = false;
+  let selfcheckShown = false;
 
   function loadState() {
     try {
@@ -66,6 +61,13 @@
       .replace(',', '.');
   }
 
+  function escapeHtml(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
   function getModuleStats(mod) {
     const total = mod.questions.length;
     let correct = 0;
@@ -79,17 +81,18 @@
   }
 
   function renderSidebar() {
-    // Overall progress
-    let allTotal = 0, allCorrect = 0;
+    let allTotal = 0, allCorrect = 0, allWrong = 0;
     modules.forEach(m => {
       const s = getModuleStats(m);
       allTotal += s.total;
       allCorrect += s.correct;
+      allWrong += s.wrong;
     });
     const pct = allTotal ? Math.round((allCorrect / allTotal) * 100) : 0;
+
     document.getElementById('overallProgress').innerHTML = `
       <div style="display:flex;justify-content:space-between;font-weight:600;">
-        <span>Zvládnuté otázky</span>
+        <span>Celkový pokrok</span>
         <span>${allCorrect} / ${allTotal} (${pct}%)</span>
       </div>
       <div class="progress-bar-track">
@@ -97,11 +100,14 @@
       </div>
     `;
 
-    // Active modules
+    document.getElementById('globalWrongCount').textContent = allWrong;
+    document.getElementById('mockExamBtn').classList.toggle('active', viewMode === 'mock');
+    document.getElementById('globalWrongBtn').classList.toggle('active', viewMode === 'globalWrong');
+
     const nav = document.getElementById('activeModulesNav');
     nav.innerHTML = modules.map(m => {
       const s = getModuleStats(m);
-      const isActive = m.id === currentModuleId;
+      const isActive = viewMode === 'module' && m.id === currentModuleId;
       return `
         <button class="module-nav-btn ${isActive ? 'active' : ''}" data-mod="${m.id}">
           <div class="module-nav-top">
@@ -109,7 +115,7 @@
             <span>${s.correct}/${s.total}</span>
           </div>
           <div class="module-nav-meta">
-            <span>${m.questions.length} otázek · ${m.flashcards.length} kartiček</span>
+            <span>${m.questions.length} ot. · ${m.flashcards.length} kart.</span>
             ${s.wrong ? `<span style="color:var(--red)">${s.wrong} chyb</span>` : ''}
           </div>
         </button>
@@ -118,22 +124,43 @@
 
     nav.querySelectorAll('.module-nav-btn').forEach(btn => {
       btn.addEventListener('click', () => {
+        viewMode = 'module';
         currentModuleId = btn.dataset.mod;
         fcIndex = 0;
         fcFlipped = false;
+        quizFilter = 'all';
         buildQuizQueue();
         document.getElementById('sidebar').classList.remove('open');
         renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     });
-
-    // Upcoming modules
-    document.getElementById('upcomingModulesNav').innerHTML = UPCOMING_MODULES.map(
-      name => `<div class="upcoming-item"><span>${name}</span><span>🔒</span></div>`
-    ).join('');
   }
 
   function renderHeader() {
+    const tabBar = document.getElementById('tabBar');
+    if (viewMode === 'mock') {
+      tabBar.style.display = 'none';
+      document.getElementById('moduleBadge').textContent = 'Zkouška nanečisto';
+      document.getElementById('moduleTitle').textContent = '25 náhodných otázek ze všech okruhů';
+      const done = quizQueue.filter(q => state.answers[q.id] === 'correct').length;
+      document.getElementById('moduleQuickStats').innerHTML = `
+        <span class="stat-pill">Otázka ${Math.min(quizPos + 1, quizQueue.length)} / ${quizQueue.length}</span>
+        <span class="stat-pill" style="color:var(--green)">✓ ${done} správně</span>
+      `;
+      return;
+    }
+    if (viewMode === 'globalWrong') {
+      tabBar.style.display = 'none';
+      document.getElementById('moduleBadge').textContent = 'Oprava chyb';
+      document.getElementById('moduleTitle').textContent = 'Všechny moje chyby napříč okruhy';
+      document.getElementById('moduleQuickStats').innerHTML = `
+        <span class="stat-pill" style="color:var(--red)">${quizQueue.length} k procvičení</span>
+      `;
+      return;
+    }
+
+    tabBar.style.display = 'flex';
     const mod = getModule();
     const s = getModuleStats(mod);
     document.getElementById('moduleBadge').textContent = mod.badge;
@@ -153,7 +180,7 @@
     return `
       ${mod.learnHtml}
       <div class="next-step-bar">
-        <span style="color:var(--text-muted);font-size:14px;">Přečteno? Zkus si zakrýt hodnoty v taháku nebo rovnou kartičky.</span>
+        <span style="color:var(--text-muted);font-size:14px;">Přečteno? Ověř si klíčová čísla v taháku nebo běž rovnou na kvíz.</span>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
           <button class="btn-secondary" id="goCheatBtn">⚡ Přejít na tahák</button>
           <button class="btn-primary" id="goQuizBtn">🎯 Rovnou na kvíz (${mod.questions.length} otázek)</button>
@@ -233,7 +260,29 @@
     `;
   }
 
+  function shuffleArray(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
   function buildQuizQueue(shuffle = false) {
+    if (viewMode === 'mock') {
+      quizQueue = shuffleArray(allQuestionsFlat).slice(0, 25);
+      quizPos = 0;
+      resetQuestionUI();
+      return;
+    }
+    if (viewMode === 'globalWrong') {
+      quizQueue = allQuestionsFlat.filter(q => state.answers[q.id] === 'wrong');
+      if (shuffle) quizQueue = shuffleArray(quizQueue);
+      quizPos = 0;
+      resetQuestionUI();
+      return;
+    }
     const mod = getModule();
     let list = [...mod.questions];
     if (quizFilter === 'unseen') {
@@ -241,12 +290,7 @@
     } else if (quizFilter === 'wrong') {
       list = list.filter(q => state.answers[q.id] === 'wrong');
     }
-    if (shuffle) {
-      for (let i = list.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [list[i], list[j]] = [list[j], list[i]];
-      }
-    }
+    if (shuffle) list = shuffleArray(list);
     quizQueue = list;
     quizPos = 0;
     resetQuestionUI();
@@ -259,28 +303,42 @@
     quizWasCorrect = false;
     quizWasRevealed = false;
     quizShowHint = false;
+    selfcheckShown = false;
   }
 
-  function renderQuizTab(mod) {
-    const s = getModuleStats(mod);
-    const toolbar = `
-      <div class="quiz-toolbar">
-        <div class="filter-pills">
-          <button class="pill-btn ${quizFilter === 'all' ? 'active' : ''}" data-qfilter="all">Všechny (${s.total})</button>
-          <button class="pill-btn ${quizFilter === 'unseen' ? 'active' : ''}" data-qfilter="unseen">Neprobrané (${s.unseen})</button>
-          <button class="pill-btn ${quizFilter === 'wrong' ? 'active' : ''}" data-qfilter="wrong">Chyby k opravě (${s.wrong})</button>
+  function renderQuizUI() {
+    const isMod = viewMode === 'module';
+    const mod = getModule();
+    const s = isMod ? getModuleStats(mod) : null;
+
+    let toolbar = '';
+    if (isMod) {
+      toolbar = `
+        <div class="quiz-toolbar">
+          <div class="filter-pills">
+            <button class="pill-btn ${quizFilter === 'all' ? 'active' : ''}" data-qfilter="all">Všechny (${s.total})</button>
+            <button class="pill-btn ${quizFilter === 'unseen' ? 'active' : ''}" data-qfilter="unseen">Neprobrané (${s.unseen})</button>
+            <button class="pill-btn ${quizFilter === 'wrong' ? 'active' : ''}" data-qfilter="wrong">Chyby k opravě (${s.wrong})</button>
+          </div>
+          <button class="btn-secondary btn-sm" id="shuffleQuizBtn">🔀 Zamíchat pořadí</button>
         </div>
-        <button class="btn-secondary btn-sm" id="shuffleQuizBtn">🔀 Zamíchat pořadí</button>
-      </div>
-    `;
+      `;
+    } else if (viewMode === 'mock') {
+      toolbar = `
+        <div class="quiz-toolbar">
+          <span style="font-size:14px;color:var(--text-muted);">Mix 25 náhodných otázek z celé databáze.</span>
+          <button class="btn-primary btn-sm" id="newMockBtn">🎲 Vygenerovat nových 25 otázek</button>
+        </div>
+      `;
+    }
 
     if (!quizQueue.length) {
       return `
         ${toolbar}
         <div class="card" style="text-align:center;padding:36px;">
           <h2 style="justify-content:center;">🎉 Tady už nic nezbývá!</h2>
-          <p class="lead">V tomto filtru nemáš žádné další otázky.</p>
-          <button class="btn-primary" id="showAllQuizBtn">Zobrazit všechny otázky (${s.total})</button>
+          <p class="lead">${viewMode === 'globalWrong' ? 'Nemáš žádné neopravené chyby.' : 'V tomto filtru nemáš žádné další otázky.'}</p>
+          ${isMod ? `<button class="btn-primary" id="showAllQuizBtn">Zobrazit všechny otázky (${s.total})</button>` : ''}
         </div>
       `;
     }
@@ -288,10 +346,13 @@
     const q = quizQueue[quizPos];
     const prevStatus = state.answers[q.id];
     const statusBadge = prevStatus === 'correct'
-      ? '<span style="color:var(--green);font-weight:700;">✓ Už jsi dal správně</span>'
+      ? '<span style="color:var(--green);font-weight:700;">✓ Už umíš</span>'
       : prevStatus === 'wrong'
         ? '<span style="color:var(--red);font-weight:700;">✗ Minule chyba</span>'
         : '<span>Nová otázka</span>';
+
+    const imgs = q.images || (q.image ? [q.image] : []);
+    const imgsHtml = imgs.map(src => `<img class="quiz-image" src="${src}" alt="Obrázek k otázce" />`).join('');
 
     let bodyHtml = '';
     if (q.type === 'single' || q.type === 'multi') {
@@ -315,7 +376,7 @@
             return `
               <button class="option-btn ${cls}" data-opt="${idx}" ${quizSubmitted ? 'disabled' : ''}>
                 <span class="option-check">${mark}</span>
-                <span>${opt}</span>
+                <span>${escapeHtml(opt)}</span>
               </button>
             `;
           }).join('')}
@@ -323,24 +384,51 @@
       `;
     } else if (q.type === 'input') {
       bodyHtml = `
-        <div class="quiz-type-note">Písemná odpověď – napiš číslo nebo zkratku (na velikosti písmen ani tečce/čárce nezáleží).</div>
+        <div class="quiz-type-note">Písemná odpověď – napiš číslo, zkratku nebo slovo (na velikosti písmen ani tečce/čárce nezáleží).</div>
         <div class="input-answer-row">
-          <input type="text" class="text-input" id="quizTextInput" placeholder="Napiš odpověď…" value="${quizInputVal.replace(/"/g, '&quot;')}" ${quizSubmitted ? 'disabled' : ''} autocomplete="off" />
+          <input type="text" class="text-input" id="quizTextInput" placeholder="Napiš odpověď…" value="${escapeHtml(quizInputVal)}" ${quizSubmitted ? 'disabled' : ''} autocomplete="off" />
           ${!quizSubmitted ? '<button class="btn-primary" id="submitQuizBtn">Ověřit</button>' : ''}
         </div>
       `;
+    } else if (q.type === 'selfcheck') {
+      bodyHtml = `
+        <div class="quiz-type-note">Otevřená otázka – zkus si odpověď nejdřív vybavit v hlavě a pak ji odhal.</div>
+        ${selfcheckShown ? `
+          <div class="selfcheck-box">
+            <div style="font-size:12px;text-transform:uppercase;color:var(--accent);font-weight:700;">Vzorová odpověď:</div>
+            <ul>
+              ${q.answers.map(a => `<li>${escapeHtml(a)}</li>`).join('')}
+            </ul>
+          </div>
+        ` : ''}
+      `;
     }
 
-    const actionsHtml = !quizSubmitted ? `
-      <div class="quiz-actions">
-        ${q.type !== 'input' ? `<button class="btn-primary" id="submitQuizBtn" ${quizSelected.size === 0 ? 'disabled style="opacity:0.55;cursor:not-allowed;"' : ''}>Ověřit odpověď</button>` : ''}
-        <button class="btn-secondary" id="hintBtn">💡 Nápověda</button>
-        <button class="btn-ghost" id="revealBtn">🤷 Nevím – ukaž a vysvětli</button>
-      </div>
-    ` : '';
+    let actionsHtml = '';
+    if (!quizSubmitted) {
+      if (q.type === 'selfcheck') {
+        actionsHtml = !selfcheckShown
+          ? `<div class="quiz-actions">
+               <button class="btn-primary" id="scRevealBtn">👁️ Ukázat vzorovou odpověď</button>
+               <button class="btn-secondary" id="hintBtn">💡 Nápověda</button>
+             </div>`
+          : `<div class="quiz-actions">
+               <button class="btn-primary" id="scKnowBtn" style="background:var(--green)">✓ Věděl jsem</button>
+               <button class="btn-secondary" id="scDontKnowBtn" style="border-color:var(--red);color:var(--red)">✗ Nevěděl jsem (zařadit do chyb)</button>
+             </div>`;
+      } else {
+        actionsHtml = `
+          <div class="quiz-actions">
+            ${q.type !== 'input' ? `<button class="btn-primary" id="submitQuizBtn" ${quizSelected.size === 0 ? 'disabled style="opacity:0.55;cursor:not-allowed;"' : ''}>Ověřit odpověď</button>` : ''}
+            <button class="btn-secondary" id="hintBtn">💡 Nápověda</button>
+            <button class="btn-ghost" id="revealBtn">🤷 Nevím – ukaž řešení</button>
+          </div>
+        `;
+      }
+    }
 
     const hintHtml = quizShowHint && !quizSubmitted ? `
-      <div class="hint-box"><strong>💡 Nápověda:</strong> ${q.hint}</div>
+      <div class="hint-box"><strong>💡 Nápověda:</strong> ${escapeHtml(q.hint)}</div>
     ` : '';
 
     let expHtml = '';
@@ -350,29 +438,31 @@
         ? '📖 Řešení (zařazeno do „Chyby k opravě“, ať si to pak zopakuješ)'
         : quizWasCorrect
           ? '✅ Správně!'
-          : '❌ Ne úplně – mrkni na vysvětlení:';
+          : '❌ Ne úplně – uloženo do chyb k opravě:';
       const ansLine = q.type === 'input'
-        ? `<div style="margin-bottom:6px;"><strong>Správná odpověď:</strong> <code>${q.displayAnswer}</code></div>`
+        ? `<div style="margin-bottom:6px;"><strong>Správná odpověď:</strong> <code>${escapeHtml(q.displayAnswer)}</code></div>`
         : '';
       expHtml = `
         <div class="explanation-box ${boxCls}">
           <div class="explanation-title">${title}</div>
           ${ansLine}
-          <div>${q.explanation}</div>
+          <div>${escapeHtml(q.explanation)}</div>
         </div>
       `;
     }
+
+    const topicLabel = q._modTitle ? `${q._modTitle} · test #${q.origNum}` : `${q.subtopic} · test #${q.origNum}`;
 
     return `
       ${toolbar}
       <div class="quiz-card">
         <div class="quiz-meta">
-          <span class="quiz-topic-tag">${q.subtopic} · test #${q.origNum}</span>
+          <span class="quiz-topic-tag">${escapeHtml(topicLabel)}</span>
           <span>Otázka <strong>${quizPos + 1} / ${quizQueue.length}</strong> · ${statusBadge}</span>
         </div>
 
-        <h2 class="quiz-question">${q.question}</h2>
-        ${q.image ? `<img class="quiz-image" src="${q.image}" alt="Obrázek k otázce" />` : ''}
+        <h2 class="quiz-question" style="white-space:pre-line;">${escapeHtml(q.question)}</h2>
+        ${imgsHtml}
         ${bodyHtml}
         ${actionsHtml}
         ${hintHtml}
@@ -386,12 +476,15 @@
     `;
   }
 
-  function submitQuiz(revealOnly = false) {
+  function submitQuiz(revealOnly = false, selfcheckCorrect = null) {
     const q = quizQueue[quizPos];
     quizSubmitted = true;
     quizWasRevealed = revealOnly;
 
-    if (revealOnly) {
+    if (q.type === 'selfcheck') {
+      quizWasCorrect = Boolean(selfcheckCorrect);
+      state.answers[q.id] = quizWasCorrect ? 'correct' : 'wrong';
+    } else if (revealOnly) {
       quizWasCorrect = false;
       state.answers[q.id] = 'wrong';
     } else if (q.type === 'single' || q.type === 'multi') {
@@ -409,10 +502,104 @@
     renderAll();
   }
 
+  function bindQuizHandlers(container) {
+    container.querySelectorAll('[data-qfilter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        quizFilter = btn.dataset.qfilter;
+        buildQuizQueue();
+        renderContent();
+      });
+    });
+
+    document.getElementById('shuffleQuizBtn')?.addEventListener('click', () => {
+      buildQuizQueue(true);
+      renderContent();
+    });
+
+    document.getElementById('newMockBtn')?.addEventListener('click', () => {
+      buildQuizQueue(true);
+      renderAll();
+    });
+
+    document.getElementById('showAllQuizBtn')?.addEventListener('click', () => {
+      quizFilter = 'all';
+      buildQuizQueue();
+      renderContent();
+    });
+
+    const q = quizQueue[quizPos];
+    if (!q) return;
+
+    container.querySelectorAll('.option-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (quizSubmitted) return;
+        const idx = Number(btn.dataset.opt);
+        if (q.type === 'single') {
+          quizSelected = new Set([idx]);
+        } else {
+          if (quizSelected.has(idx)) quizSelected.delete(idx);
+          else quizSelected.add(idx);
+        }
+        renderContent();
+      });
+    });
+
+    const inputEl = document.getElementById('quizTextInput');
+    if (inputEl) {
+      inputEl.focus();
+      inputEl.addEventListener('input', e => { quizInputVal = e.target.value; });
+      inputEl.addEventListener('keydown', e => {
+        if (e.key === 'Enter' && !quizSubmitted && quizInputVal.trim()) {
+          submitQuiz(false);
+        }
+      });
+    }
+
+    document.getElementById('submitQuizBtn')?.addEventListener('click', () => {
+      if (q.type === 'input' && !quizInputVal.trim()) return;
+      if ((q.type === 'single' || q.type === 'multi') && quizSelected.size === 0) return;
+      submitQuiz(false);
+    });
+
+    document.getElementById('scRevealBtn')?.addEventListener('click', () => {
+      selfcheckShown = true;
+      renderContent();
+    });
+    document.getElementById('scKnowBtn')?.addEventListener('click', () => submitQuiz(false, true));
+    document.getElementById('scDontKnowBtn')?.addEventListener('click', () => submitQuiz(false, false));
+
+    document.getElementById('hintBtn')?.addEventListener('click', () => {
+      quizShowHint = true;
+      renderContent();
+    });
+
+    document.getElementById('revealBtn')?.addEventListener('click', () => submitQuiz(true));
+
+    document.getElementById('prevQBtn')?.addEventListener('click', () => {
+      if (quizPos > 0) {
+        quizPos--;
+        resetQuestionUI();
+        renderAll();
+      }
+    });
+
+    document.getElementById('nextQBtn')?.addEventListener('click', () => {
+      quizPos = (quizPos + 1) % quizQueue.length;
+      resetQuestionUI();
+      renderAll();
+    });
+  }
+
   function renderContent() {
-    const mod = getModule();
     const container = document.getElementById('contentArea');
 
+    if (viewMode !== 'module' || currentTab === 'quiz') {
+      container.innerHTML = renderQuizUI();
+      bindQuizHandlers(container);
+      return;
+    }
+
+    const mod = getModule();
     if (currentTab === 'learn') {
       container.innerHTML = renderLearnTab(mod);
       document.getElementById('goCheatBtn')?.addEventListener('click', () => switchTab('cheatsheet'));
@@ -457,90 +644,13 @@
         fcFlipped = false;
         renderContent();
       });
-    } else if (currentTab === 'quiz') {
-      container.innerHTML = renderQuizTab(mod);
-
-      container.querySelectorAll('[data-qfilter]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          quizFilter = btn.dataset.qfilter;
-          buildQuizQueue();
-          renderContent();
-        });
-      });
-
-      document.getElementById('shuffleQuizBtn')?.addEventListener('click', () => {
-        buildQuizQueue(true);
-        renderContent();
-      });
-
-      document.getElementById('showAllQuizBtn')?.addEventListener('click', () => {
-        quizFilter = 'all';
-        buildQuizQueue();
-        renderContent();
-      });
-
-      const q = quizQueue[quizPos];
-      if (q) {
-        container.querySelectorAll('.option-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            if (quizSubmitted) return;
-            const idx = Number(btn.dataset.opt);
-            if (q.type === 'single') {
-              quizSelected = new Set([idx]);
-            } else {
-              if (quizSelected.has(idx)) quizSelected.delete(idx);
-              else quizSelected.add(idx);
-            }
-            renderContent();
-          });
-        });
-
-        const inputEl = document.getElementById('quizTextInput');
-        if (inputEl) {
-          inputEl.focus();
-          inputEl.addEventListener('input', e => { quizInputVal = e.target.value; });
-          inputEl.addEventListener('keydown', e => {
-            if (e.key === 'Enter' && !quizSubmitted && quizInputVal.trim()) {
-              submitQuiz(false);
-            }
-          });
-        }
-
-        document.getElementById('submitQuizBtn')?.addEventListener('click', () => {
-          if (q.type === 'input' && !quizInputVal.trim()) return;
-          if ((q.type === 'single' || q.type === 'multi') && quizSelected.size === 0) return;
-          submitQuiz(false);
-        });
-
-        document.getElementById('hintBtn')?.addEventListener('click', () => {
-          quizShowHint = true;
-          renderContent();
-        });
-
-        document.getElementById('revealBtn')?.addEventListener('click', () => {
-          submitQuiz(true);
-        });
-
-        document.getElementById('prevQBtn')?.addEventListener('click', () => {
-          if (quizPos > 0) {
-            quizPos--;
-            resetQuestionUI();
-            renderContent();
-          }
-        });
-
-        document.getElementById('nextQBtn')?.addEventListener('click', () => {
-          quizPos = (quizPos + 1) % quizQueue.length;
-          resetQuestionUI();
-          renderContent();
-        });
-      }
     }
   }
 
   function switchTab(tab) {
+    viewMode = 'module';
     currentTab = tab;
-    if (tab === 'quiz' && !quizQueue.length) buildQuizQueue();
+    if (tab === 'quiz') buildQuizQueue();
     renderHeader();
     renderContent();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -557,8 +667,29 @@
     btn.addEventListener('click', () => switchTab(btn.dataset.tab));
   });
 
-  document.getElementById('menuToggle').addEventListener('click', () => {
+  document.getElementById('mockExamBtn').addEventListener('click', () => {
+    viewMode = 'mock';
+    buildQuizQueue(true);
+    document.getElementById('sidebar').classList.remove('open');
+    renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  document.getElementById('globalWrongBtn').addEventListener('click', () => {
+    viewMode = 'globalWrong';
+    buildQuizQueue();
+    document.getElementById('sidebar').classList.remove('open');
+    renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  document.getElementById('menuToggle').addEventListener('click', e => {
+    e.stopPropagation();
     document.getElementById('sidebar').classList.toggle('open');
+  });
+
+  document.getElementById('mainContent').addEventListener('click', () => {
+    document.getElementById('sidebar').classList.remove('open');
   });
 
   // Theme
@@ -585,16 +716,14 @@
     }
   });
 
-  // Keyboard shortcut for flashcards
   document.addEventListener('keydown', e => {
-    if (currentTab === 'flashcards' && e.code === 'Space' && document.activeElement.tagName !== 'BUTTON') {
+    if (viewMode === 'module' && currentTab === 'flashcards' && e.code === 'Space' && document.activeElement.tagName !== 'BUTTON') {
       e.preventDefault();
       fcFlipped = !fcFlipped;
       renderContent();
     }
   });
 
-  // Init
   buildQuizQueue();
   renderAll();
 })();

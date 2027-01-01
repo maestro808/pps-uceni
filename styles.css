@@ -91,11 +91,56 @@ body {
 .brand-sub { font-size: 12px; color: var(--text-muted); }
 
 .overall-progress {
-  margin: 16px 0;
+  margin: 14px 0 10px;
   padding: 12px;
   background: var(--surface-alt);
   border-radius: 10px;
   font-size: 13px;
+}
+
+.quick-modes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.mode-btn {
+  width: 100%;
+  text-align: left;
+  padding: 9px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.mode-btn:hover, .mode-btn.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.selfcheck-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-top: 12px;
+}
+
+.selfcheck-box ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+.selfcheck-box li {
+  margin-bottom: 4px;
+  font-weight: 600;
 }
 
 .progress-bar-track {

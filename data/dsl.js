@@ -2,9 +2,10 @@ window.STUDY_MODULES = window.STUDY_MODULES || [];
 
 window.STUDY_MODULES.push({
   id: 'dsl',
-  badge: 'Modul 1 · Okruh 3',
+  order: 2,
+  badge: 'Okruh 3',
   title: 'DSL (ADSL, SDSL, VDSL2)',
-  shortTitle: 'DSL (ADSL / VDSL2)',
+  shortTitle: '2. DSL (ADSL / VDSL2)',
   subtitle: 'Trvalé připojení po telefonní lince, frekvenční pásma, splitter, DSLAM a generace DSL.',
   learnHtml: `
     <div class="card">
