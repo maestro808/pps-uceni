@@ -390,7 +390,7 @@
     if (q.type === 'single' || q.type === 'multi') {
       const isMulti = q.type === 'multi';
       bodyHtml = `
-        <div class="quiz-type-note">${isMulti ? 'Více správných odpovědí – vyber všechny správné a klikni na Ověřit.' : 'Jedna správná odpověď.'}</div>
+        <div class="quiz-type-note">${isMulti ? 'Více správných odpovědí – vyber všechny správné a klikni na Ověřit.' : 'Jedna správná odpověď – kliknutím se rovnou vyhodnotí.'}</div>
         <div class="options-list">
           ${q.options.map((opt, idx) => {
             let cls = '';
@@ -451,7 +451,7 @@
       } else {
         actionsHtml = `
           <div class="quiz-actions">
-            ${q.type !== 'input' ? `<button class="btn-primary" id="submitQuizBtn" ${quizSelected.size === 0 ? 'disabled style="opacity:0.55;cursor:not-allowed;"' : ''}>Ověřit odpověď</button>` : ''}
+            ${q.type === 'multi' ? `<button class="btn-primary" id="submitQuizBtn" ${quizSelected.size === 0 ? 'disabled style="opacity:0.55;cursor:not-allowed;"' : ''}>Ověřit odpověď</button>` : ''}
             <button class="btn-secondary" id="hintBtn">💡 Nápověda</button>
             <button class="btn-ghost" id="revealBtn">🤷 Nevím – ukaž řešení</button>
           </div>
@@ -568,11 +568,12 @@
         const idx = Number(btn.dataset.opt);
         if (q.type === 'single') {
           quizSelected = new Set([idx]);
+          submitQuiz(false);
         } else {
           if (quizSelected.has(idx)) quizSelected.delete(idx);
           else quizSelected.add(idx);
+          renderContent();
         }
-        renderContent();
       });
     });
 
