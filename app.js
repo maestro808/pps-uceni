@@ -17,9 +17,10 @@
   );
 
   let state = loadState();
-  let viewMode = 'module'; // 'module' | 'mock' | 'globalWrong'
+  let viewMode = 'module'; // 'module' | 'mock' | 'all' | 'globalWrong'
   let currentModuleId = modules[0]?.id || null;
   let currentTab = 'learn';
+  let allExcludeNetware = false;
 
   // Local transient UI state
   let cheatMasked = false;
@@ -178,6 +179,7 @@
 
     document.getElementById('globalWrongCount').textContent = allWrong;
     document.getElementById('mockExamBtn').classList.toggle('active', viewMode === 'mock');
+    document.getElementById('allQuestionsBtn').classList.toggle('active', viewMode === 'all');
     document.getElementById('globalWrongBtn').classList.toggle('active', viewMode === 'globalWrong');
 
     const nav = document.getElementById('activeModulesNav');
@@ -228,6 +230,25 @@
         <span class="stat-pill" id="mockTimerPill" style="color:${timerColor}">⏱️ ${formatMMSS(mockSecondsLeft)}</span>
         <span class="stat-pill">${answeredCnt} / ${quizQueue.length}</span>
         <span class="stat-pill" style="color:${passColor}">${ptsStr} / 25 b</span>
+      `;
+      return;
+    }
+    if (viewMode === 'all') {
+      tabBar.hidden = true;
+      const pool = allExcludeNetware
+        ? allQuestionsFlat.filter(q => q._modId !== 'netware')
+        : allQuestionsFlat;
+      let corr = 0, wrg = 0;
+      pool.forEach(q => {
+        if (state.answers[q.id] === 'correct') corr++;
+        else if (state.answers[q.id] === 'wrong') wrg++;
+      });
+      document.getElementById('moduleBadge').textContent = 'Maraton';
+      document.getElementById('moduleTitle').textContent = `Všechny otázky za sebou (${pool.length})`;
+      document.getElementById('moduleQuickStats').innerHTML = `
+        <span class="stat-pill" style="color:var(--green)">✓ ${corr} umím</span>
+        <span class="stat-pill" style="color:var(--red)">✗ ${wrg} chyb</span>
+        <span class="stat-pill">${pool.length - corr - wrg} zbývá</span>
       `;
       return;
     }
@@ -395,6 +416,22 @@
       return;
     }
     clearMockTimer();
+    if (viewMode === 'all') {
+      let list = (allExcludeNetware
+        ? allQuestionsFlat.filter(q => q._modId !== 'netware')
+        : allQuestionsFlat
+      ).map(withShuffledOptions);
+      if (quizFilter === 'unseen') {
+        list = list.filter(q => !state.answers[q.id]);
+      } else if (quizFilter === 'wrong') {
+        list = list.filter(q => state.answers[q.id] === 'wrong');
+      }
+      if (shuffle) list = shuffleArray(list);
+      quizQueue = list;
+      quizPos = 0;
+      resetQuestionUI();
+      return;
+    }
     if (viewMode === 'globalWrong') {
       quizQueue = allQuestionsFlat.filter(q => state.answers[q.id] === 'wrong').map(withShuffledOptions);
       if (shuffle) quizQueue = shuffleArray(quizQueue);
@@ -460,6 +497,30 @@
           <div class="quiz-toolbar-right">
             ${autoBtnHtml}
             <button class="btn-primary btn-sm" id="newMockBtn">🎲 Nových 25</button>
+          </div>
+        </div>
+      `;
+    } else if (viewMode === 'all') {
+      const pool = allExcludeNetware
+        ? allQuestionsFlat.filter(q => q._modId !== 'netware')
+        : allQuestionsFlat;
+      const tot = pool.length;
+      const wrg = pool.filter(q => state.answers[q.id] === 'wrong').length;
+      const uns = pool.filter(q => !state.answers[q.id]).length;
+      toolbar = `
+        <div class="quiz-toolbar">
+          <div class="filter-pills">
+            <button class="pill-btn ${quizFilter === 'all' ? 'active' : ''}" data-qfilter="all">Vše (${tot})</button>
+            <button class="pill-btn ${quizFilter === 'unseen' ? 'active' : ''}" data-qfilter="unseen">Zbývá (${uns})</button>
+            <button class="pill-btn ${quizFilter === 'wrong' ? 'active' : ''}" data-qfilter="wrong">Chyby (${wrg})</button>
+          </div>
+          <div class="quiz-toolbar-right">
+            <label class="fc-toggle-label" style="margin-right:2px;">
+              <input type="checkbox" id="allNoNetwareChk" ${allExcludeNetware ? 'checked' : ''} />
+              <span>Bez NetWare</span>
+            </label>
+            ${autoBtnHtml}
+            <button class="btn-secondary btn-sm shuffle-btn" id="shuffleQuizBtn" title="Zamíchat pořadí">🔀 <span class="shuffle-lbl">Zamíchat</span></button>
           </div>
         </div>
       `;
@@ -674,8 +735,8 @@
 
   function advanceQuiz(delta) {
     clearAutoNext();
-    const isWrongView = viewMode === 'globalWrong' || (viewMode === 'module' && quizFilter === 'wrong');
-    const isUnseenView = viewMode === 'module' && quizFilter === 'unseen';
+    const isWrongView = viewMode === 'globalWrong' || ((viewMode === 'module' || viewMode === 'all') && quizFilter === 'wrong');
+    const isUnseenView = (viewMode === 'module' || viewMode === 'all') && quizFilter === 'unseen';
     const shouldRemove = quizSubmitted && quizQueue.length > 0 && ((isWrongView && quizWasCorrect) || isUnseenView);
     if (shouldRemove) {
       quizQueue.splice(quizPos, 1);
@@ -764,8 +825,8 @@
     saveState();
     renderAll();
 
-    const isWrongView = viewMode === 'globalWrong' || (viewMode === 'module' && quizFilter === 'wrong');
-    const isUnseenView = viewMode === 'module' && quizFilter === 'unseen';
+    const isWrongView = viewMode === 'globalWrong' || ((viewMode === 'module' || viewMode === 'all') && quizFilter === 'wrong');
+    const isUnseenView = (viewMode === 'module' || viewMode === 'all') && quizFilter === 'unseen';
     if (quizWasCorrect && autoNext && (quizQueue.length > 1 || isWrongView || isUnseenView || viewMode === 'mock')) {
       const delay = q.type === 'selfcheck' ? 400 : 750;
       autoNextTimer = setTimeout(() => {
@@ -815,6 +876,12 @@
 
     document.getElementById('reviewWrongAfterMockBtn')?.addEventListener('click', () => {
       viewMode = 'globalWrong';
+      buildQuizQueue();
+      renderAll();
+    });
+
+    document.getElementById('allNoNetwareChk')?.addEventListener('change', e => {
+      allExcludeNetware = e.target.checked;
       buildQuizQueue();
       renderAll();
     });
@@ -997,6 +1064,15 @@
   document.getElementById('mockExamBtn').addEventListener('click', () => {
     viewMode = 'mock';
     buildQuizQueue(true);
+    setSidebarOpen(false);
+    renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  document.getElementById('allQuestionsBtn').addEventListener('click', () => {
+    viewMode = 'all';
+    quizFilter = 'all';
+    buildQuizQueue(false);
     setSidebarOpen(false);
     renderAll();
     window.scrollTo({ top: 0, behavior: 'smooth' });

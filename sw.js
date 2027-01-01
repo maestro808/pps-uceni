@@ -1,9 +1,9 @@
-const CACHE_NAME = 'pps-uceni-v3.1';
+const CACHE_NAME = 'pps-uceni-v3.2';
 const PRECACHE_URLS = [
   "./",
   "./index.html",
-  "./styles.css?v=3.1",
-  "./app.js?v=3.1",
+  "./styles.css?v=3.2",
+  "./app.js?v=3.2",
   "./manifest.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
