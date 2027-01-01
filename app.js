@@ -40,9 +40,65 @@
   let selfcheckShown = false;
   let mockScores = {}; // q.id -> 0..1 for current 25-question mock exam
   let mockFinished = false;
+  let mockTimeExpired = false;
   let mockIncludeNetware = false;
+  let mockSecondsLeft = 30 * 60;
+  let mockTimerId = null;
   let autoNext = localStorage.getItem(AUTO_NEXT_KEY) !== 'false';
   let autoNextTimer = null;
+
+  function clearMockTimer() {
+    if (mockTimerId) {
+      clearInterval(mockTimerId);
+      mockTimerId = null;
+    }
+  }
+
+  function formatMMSS(sec) {
+    const s = Math.max(0, sec);
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+  }
+
+  function startMockTimer() {
+    clearMockTimer();
+    mockSecondsLeft = 30 * 60;
+    mockTimeExpired = false;
+    mockTimerId = setInterval(() => {
+      if (viewMode !== 'mock' || mockFinished) {
+        clearMockTimer();
+        return;
+      }
+      mockSecondsLeft--;
+      const el = document.getElementById('mockTimerPill');
+      if (el) {
+        el.textContent = `⏱️ ${formatMMSS(mockSecondsLeft)}`;
+        el.style.color = mockSecondsLeft <= 60 ? 'var(--red)' : (mockSecondsLeft <= 300 ? 'var(--amber)' : '');
+      }
+      if (mockSecondsLeft <= 0) {
+        clearMockTimer();
+        clearAutoNext();
+        mockFinished = true;
+        mockTimeExpired = true;
+        renderAll();
+      }
+    }, 1000);
+  }
+
+  function withShuffledOptions(q) {
+    if ((q.type !== 'single' && q.type !== 'multi') || !q.options || q.options.length <= 2) {
+      return q;
+    }
+    const idxs = q.options.map((_, i) => i);
+    for (let i = idxs.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [idxs[i], idxs[j]] = [idxs[j], idxs[i]];
+    }
+    const newOptions = idxs.map(i => q.options[i]);
+    const newCorrect = q.correct.map(oldIdx => idxs.indexOf(oldIdx)).sort((a, b) => a - b);
+    return { ...q, options: newOptions, correct: newCorrect };
+  }
 
   function clearAutoNext() {
     if (autoNextTimer) {
@@ -167,9 +223,11 @@
       const sumPts = Object.values(mockScores).reduce((a, b) => a + b, 0);
       const ptsStr = sumPts.toFixed(2).replace('.', ',');
       const passColor = sumPts >= 15 ? 'var(--green)' : 'var(--text)';
+      const timerColor = mockSecondsLeft <= 60 ? 'var(--red)' : (mockSecondsLeft <= 300 ? 'var(--amber)' : '');
       document.getElementById('moduleQuickStats').innerHTML = `
-        <span class="stat-pill">Zodpovězeno ${answeredCnt} / ${quizQueue.length}</span>
-        <span class="stat-pill" style="color:${passColor}">Body: ${ptsStr} / 25</span>
+        <span class="stat-pill" id="mockTimerPill" style="color:${timerColor}">⏱️ ${formatMMSS(mockSecondsLeft)}</span>
+        <span class="stat-pill">${answeredCnt} / ${quizQueue.length}</span>
+        <span class="stat-pill" style="color:${passColor}">${ptsStr} / 25 b</span>
       `;
       return;
     }
@@ -328,22 +386,24 @@
       const pool = mockIncludeNetware
         ? allQuestionsFlat
         : allQuestionsFlat.filter(q => q._modId !== 'netware');
-      quizQueue = shuffleArray(pool).slice(0, 25);
+      quizQueue = shuffleArray(pool).slice(0, 25).map(withShuffledOptions);
       mockScores = {};
       mockFinished = false;
       quizPos = 0;
       resetQuestionUI();
+      startMockTimer();
       return;
     }
+    clearMockTimer();
     if (viewMode === 'globalWrong') {
-      quizQueue = allQuestionsFlat.filter(q => state.answers[q.id] === 'wrong');
+      quizQueue = allQuestionsFlat.filter(q => state.answers[q.id] === 'wrong').map(withShuffledOptions);
       if (shuffle) quizQueue = shuffleArray(quizQueue);
       quizPos = 0;
       resetQuestionUI();
       return;
     }
     const mod = getModule();
-    let list = [...mod.questions];
+    let list = mod.questions.map(withShuffledOptions);
     if (quizFilter === 'unseen') {
       list = list.filter(q => !state.answers[q.id]);
     } else if (quizFilter === 'wrong') {
@@ -419,9 +479,11 @@
       const fullCnt = Object.values(mockScores).filter(v => v >= 1).length;
       const partCnt = Object.values(mockScores).filter(v => v > 0 && v < 1).length;
       const zeroCnt = quizQueue.length - fullCnt - partCnt;
+      const elapsed = 30 * 60 - mockSecondsLeft;
       return `
         ${toolbar}
         <div class="card" style="text-align:center;padding:28px 20px;">
+          ${mockTimeExpired ? '<div style="color:var(--amber);font-weight:700;margin-bottom:6px;">⏰ Limit 30:00 vypršel – test byl automaticky uzavřen</div>' : ''}
           <h2 style="justify-content:center;font-size:22px;color:${passed ? 'var(--green)' : 'var(--red)'};">
             ${passed ? '🎉 PROŠEL JSI ZKOUŠKOU!' : '❌ ZATÍM NEPROŠEL (potřeba ≥ 15 b)'}
           </h2>
@@ -429,7 +491,8 @@
             ${sumPts.toFixed(2).replace('.', ',')} / 25,00 b
           </div>
           <p class="lead" style="margin-bottom:18px;">
-            Úspěšnost <strong>${pct} %</strong> · Plný bod: <strong>${fullCnt}</strong> · Částečný: <strong>${partCnt}</strong> · 0 bodů: <strong>${zeroCnt}</strong>
+            Úspěšnost <strong>${pct} %</strong> · Čas: <strong>${formatMMSS(elapsed)}</strong><br/>
+            Plný bod: <strong>${fullCnt}</strong> · Částečný: <strong>${partCnt}</strong> · 0 bodů: <strong>${zeroCnt}</strong>
           </p>
           <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
             <button class="btn-primary" id="retryMockBtn">🎲 Spustit novou zkoušku (25)</button>
@@ -616,6 +679,7 @@
       if (delta > 0) {
         if (viewMode === 'mock' && quizPos + 1 >= quizQueue.length) {
           mockFinished = true;
+          clearMockTimer();
         } else {
           quizPos = (quizPos + 1) % quizQueue.length;
         }
@@ -890,6 +954,7 @@
 
   function switchTab(tab) {
     clearAutoNext();
+    clearMockTimer();
     viewMode = 'module';
     currentTab = tab;
     if (tab === 'quiz') buildQuizQueue();
