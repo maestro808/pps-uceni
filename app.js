@@ -1,6 +1,7 @@
 (function () {
   const STORAGE_KEY = 'pps_study_progress_v2';
   const THEME_KEY = 'pps_study_theme';
+  const AUTO_NEXT_KEY = 'pps_study_auto_next';
 
   const qByMod = window.STUDY_QUESTIONS_BY_MODULE || {};
   const modules = (window.STUDY_MODULES || [])
@@ -35,6 +36,15 @@
   let quizWasRevealed = false;
   let quizShowHint = false;
   let selfcheckShown = false;
+  let autoNext = localStorage.getItem(AUTO_NEXT_KEY) !== 'false';
+  let autoNextTimer = null;
+
+  function clearAutoNext() {
+    if (autoNextTimer) {
+      clearTimeout(autoNextTimer);
+      autoNextTimer = null;
+    }
+  }
 
   function loadState() {
     try {
@@ -329,6 +339,7 @@
   }
 
   function resetQuestionUI() {
+    clearAutoNext();
     quizSelected = new Set();
     quizInputVal = '';
     quizSubmitted = false;
@@ -343,6 +354,8 @@
     const mod = getModule();
     const s = isMod ? getModuleStats(mod) : null;
 
+    const autoBtnHtml = `<button class="auto-next-btn ${autoNext ? 'active' : ''}" id="autoNextToggleBtn" title="Automaticky přejít na další otázku po správné odpovědi">⚡ Auto${autoNext ? ' ✓' : ''}</button>`;
+
     let toolbar = '';
     if (isMod) {
       toolbar = `
@@ -352,14 +365,27 @@
             <button class="pill-btn ${quizFilter === 'unseen' ? 'active' : ''}" data-qfilter="unseen">Zbývá (${s.unseen})</button>
             <button class="pill-btn ${quizFilter === 'wrong' ? 'active' : ''}" data-qfilter="wrong">Chyby (${s.wrong})</button>
           </div>
-          <button class="btn-secondary btn-sm shuffle-btn" id="shuffleQuizBtn" title="Zamíchat pořadí">🔀 <span class="shuffle-lbl">Zamíchat</span></button>
+          <div class="quiz-toolbar-right">
+            ${autoBtnHtml}
+            <button class="btn-secondary btn-sm shuffle-btn" id="shuffleQuizBtn" title="Zamíchat pořadí">🔀 <span class="shuffle-lbl">Zamíchat</span></button>
+          </div>
         </div>
       `;
     } else if (viewMode === 'mock') {
       toolbar = `
         <div class="quiz-toolbar">
-          <span style="font-size:14px;color:var(--text-muted);">Mix 25 náhodných otázek z celé databáze.</span>
-          <button class="btn-primary btn-sm" id="newMockBtn">🎲 Vygenerovat nových 25 otázek</button>
+          <span style="font-size:13px;color:var(--text-muted);">Mix 25 náhodných otázek</span>
+          <div class="quiz-toolbar-right">
+            ${autoBtnHtml}
+            <button class="btn-primary btn-sm" id="newMockBtn">🎲 Nových 25</button>
+          </div>
+        </div>
+      `;
+    } else if (viewMode === 'globalWrong') {
+      toolbar = `
+        <div class="quiz-toolbar">
+          <span style="font-size:13px;color:var(--text-muted);">Oprava chyb</span>
+          <div class="quiz-toolbar-right">${autoBtnHtml}</div>
         </div>
       `;
     }
@@ -469,7 +495,7 @@
       const title = quizWasRevealed
         ? '📖 Řešení (zařazeno do „Chyby k opravě“, ať si to pak zopakuješ)'
         : quizWasCorrect
-          ? '✅ Správně!'
+          ? (autoNext ? '✅ Správně! Přecházím na další…' : '✅ Správně!')
           : '❌ Ne úplně – uloženo do chyb k opravě:';
       const ansLine = q.type === 'input'
         ? `<div style="margin-bottom:4px;"><strong>Správná odpověď:</strong> <code>${escapeHtml(q.displayAnswer)}</code></div>`
@@ -535,6 +561,16 @@
 
     saveState();
     renderAll();
+
+    if (quizWasCorrect && autoNext && quizQueue.length > 1) {
+      const delay = q.type === 'selfcheck' ? 400 : 750;
+      autoNextTimer = setTimeout(() => {
+        autoNextTimer = null;
+        quizPos = (quizPos + 1) % quizQueue.length;
+        resetQuestionUI();
+        renderAll();
+      }, delay);
+    }
   }
 
   function bindQuizHandlers(container) {
@@ -544,6 +580,13 @@
         buildQuizQueue();
         renderContent();
       });
+    });
+
+    document.getElementById('autoNextToggleBtn')?.addEventListener('click', () => {
+      autoNext = !autoNext;
+      localStorage.setItem(AUTO_NEXT_KEY, String(autoNext));
+      if (!autoNext) clearAutoNext();
+      renderContent();
     });
 
     document.getElementById('shuffleQuizBtn')?.addEventListener('click', () => {
@@ -708,6 +751,7 @@
   }
 
   function switchTab(tab) {
+    clearAutoNext();
     viewMode = 'module';
     currentTab = tab;
     if (tab === 'quiz') buildQuizQueue();
@@ -991,6 +1035,13 @@
       renderContent();
     }
   });
+
+  // Register PWA Service Worker (only over http/https)
+  if ('serviceWorker' in navigator && /^https?:$/.test(window.location.protocol)) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
 
   buildQuizQueue();
   renderAll();
