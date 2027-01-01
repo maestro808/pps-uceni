@@ -258,6 +258,19 @@ for p in parts:
         by_mod.setdefault(mod_id, []).append(q_obj)
         total += 1
 
+exp_path = os.path.join(OUT_DIR, 'data', 'explanations.json')
+if os.path.isfile(exp_path):
+    with open(exp_path, encoding='utf-8') as ef:
+        exp_map = json.load(ef)
+    for qs_list in by_mod.values():
+        for q_obj in qs_list:
+            e = exp_map.get(q_obj['id'])
+            if e:
+                if e.get('hint'):
+                    q_obj['hint'] = e['hint']
+                if e.get('explanation'):
+                    q_obj['explanation'] = e['explanation']
+
 with open(OUT_JS, 'w', encoding='utf-8') as f:
     f.write('// Automaticky vygenerováno z testy/testy_komplet.md\n')
     f.write('window.STUDY_QUESTIONS_BY_MODULE = ')
